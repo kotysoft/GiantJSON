@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline developer tools on Android: JWT, timestamps, hashes, mock API | GiantJSON Viewer+</title>
+<meta name="description" content="Offline developer tools in GiantJSON Viewer+ for Android: JWT decoder with HS256 and RS256 verification, timestamp converter, URL encoder, hash generator, JSON Schema validation, mock API server, sample JSON generator.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/features/developer-tools/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/features/developer-tools/">
+<meta property="og:title" content="Offline developer tools on Android: JWT, timestamps, hashes, mock API">
+<meta property="og:description" content="Offline developer tools in GiantJSON Viewer+ for Android: JWT decoder with HS256 and RS256 verification, timestamp converter, URL encoder, hash generator, JSON Schema validation, mock API server, sample JSON generator.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offline developer tools on Android: JWT, timestamps, hashes, mock API">
+<meta name="twitter:description" content="Offline developer tools in GiantJSON Viewer+ for Android: JWT decoder with HS256 and RS256 verification, timestamp converter, URL encoder, hash generator, JSON Schema validation, mock API server, sample JSON generator.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://giantjson.com/features/"}, {"@type": "ListItem", "position": 3, "name": "Developer tools", "item": "https://giantjson.com/features/developer-tools/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/" aria-current="page">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=header&amp;utm_campaign=developer_tools&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dheader%26utm_campaign%3Ddeveloper_tools" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li aria-current="page">Developer tools</li></ol></nav>
+<div class="content">
+<section class="page-hero"><div class="wrap page-hero-grid">
+<div>
+<span class="eyebrow">Developer tools</span>
+<h1>Offline developer tools that live next to your JSON</h1>
+<p class="lead">The Tools screen of GiantJSON Viewer+ collects the small jobs that usually end in an online tool: decode a JWT, convert a timestamp, hash a file, validate against a schema, mock an endpoint, generate test data. They run on the device, so a production token is never pasted into a web page.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=developer_tools&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Ddeveloper_tools" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
+<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+</div>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/tools-540.webp" srcset="/assets/img/shots/tools-540.webp 540w, /assets/img/shots/tools-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="The Tools screen: Transform JSON, Compare Files, Schema Validation, Mock API Server, JWT Decoder, Timestamp Converter, URL Encoder, Hash Generator, Sample Generator and About" fetchpriority="high"></div></figure>
+</div></section>
+<div class="wrap">
+
+<section>
+<h2>The tools</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>What it does</th><th></th></tr></thead>
+<tbody>
+<tr><th>Sample Generator</th><td>Creates JSON test files from 1 MB to 100 GB: 12 templates or your own JSON Schema; pretty, minified or JSONL.</td><td><span class="tag tag-free">Free</span></td></tr>
+<tr><th>Compare Files</th><td><a href="/features/compare-json/">Structural diff</a> of two JSON or NDJSON files.</td><td>Free up to 1 MB each</td></tr>
+<tr><th>Transform JSON</th><td>Prettify, minify or unescape a JSON file into a new file. Unescape handles JSON escaped up to 30 levels deep.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>Schema Validation</th><td>Checks a JSON file against a JSON Schema and lists every error with its message, JSONPath and position; the list can be exported.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>Mock API Server</th><td>Serves endpoints from the phone: path, method, status code, headers and a response file, with a live directory page and request log.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>JWT Decoder</th><td>Header, payload and signature, readable dates and an expiry badge. Verifies HS256 and RS256 with keys stored on the device.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>Timestamp Converter</th><td>Epoch seconds, milliseconds, microseconds or nanoseconds and about 20 date formats, to UTC, local time, ISO 8601 and relative time.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>URL Encoder</th><td>Encode, decode and parse a URL into its parts and query parameters.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>Hash Generator</th><td>MD5, SHA-1, SHA-256 and SHA-512 of text or a file of any size, HMAC, and a check against an expected hash.</td><td><span class="tag tag-pro">PRO</span></td></tr>
+</tbody></table></div>
+<div class="shots">
+<figure class="phone"><div class="device"><img src="/assets/img/shots/jwt-decoder-540.webp" srcset="/assets/img/shots/jwt-decoder-540.webp 540w, /assets/img/shots/jwt-decoder-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="JWT Decoder with a sample token: header with HS256, payload with sub, name, role, iss, iat and exp with readable UTC dates, and a badge that says the token is valid for 353 days" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/timestamp-540.webp" srcset="/assets/img/shots/timestamp-540.webp 540w, /assets/img/shots/timestamp-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Timestamp Converter with 1796083200 entered: seconds, milliseconds, UTC, local time and ISO 8601 rows, detected as seconds" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/mock-api-540.webp" srcset="/assets/img/shots/mock-api-540.webp 540w, /assets/img/shots/mock-api-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Mock API Server with three endpoints: GET /v1/orders returning 200, POST /v1/cart returning 201 and GET /v1/health returning 204, on port 8080" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/sample-generator-540.webp" srcset="/assets/img/shots/sample-generator-540.webp 540w, /assets/img/shots/sample-generator-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Sample Generator on the Templates tab: a preview of the Users / People template, format Pretty, target size 10 MB and a GENERATE button" loading="lazy" decoding="async"></div></figure>
+</div>
+</section>
+
+<section>
+<h2>Tools that appear on a value</h2>
+<p>In Browser Mode the app recognizes what a value is and offers the matching tool on it:</p>
+<ul>
+<li>A JWT opens in the JWT Decoder, a Unix timestamp or a date in the Timestamp Converter (PRO)</li>
+<li>A hex color opens <strong>Color Detail</strong> with HEX, RGB, HSL, HSV and CMYK values (free)</li>
+<li>Base64 data is recognized as an image, PDF, archive, audio, video or font; it can be previewed and saved as a file of up to 300 MB (free)</li>
+<li>A long text value opens in a full-screen reader and can be saved as its own file (free)</li>
+</ul>
+</section>
+
+<section id="hosted-web-tools">
+<h2>Hosted Web Tools: use them from your computer <span class="tag tag-pro">PRO</span></h2>
+<figure class="illus"><svg viewBox="0 0 760 240" role="img" aria-labelledby="wt-t wt-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, 'Segoe UI', Roboto, sans-serif">
+<title id="wt-t">Hosted Web Tools</title>
+<desc id="wt-d">The phone runs a small web page. A computer on the same local network opens it in a browser with a 6-digit PIN. Nothing goes through the internet.</desc>
+<rect x="40" y="24" width="124" height="196" rx="20" fill="#000" stroke="#3d434b" stroke-width="4"/>
+<text x="102" y="62" fill="#f2f4f6" font-size="13" font-weight="700" text-anchor="middle">Web Tools</text>
+<rect x="56" y="76" width="92" height="30" rx="7" fill="#12241a" stroke="#2f6b3a"/><text x="102" y="96" fill="#7fd98b" font-size="12" text-anchor="middle">server on</text>
+<text x="102" y="134" fill="#a3a9b1" font-size="11" text-anchor="middle">192.168.1.42:8081</text>
+<text x="102" y="168" fill="#ffc107" font-size="20" font-weight="700" text-anchor="middle" font-family="ui-monospace, Consolas, monospace">PIN</text>
+<text x="102" y="192" fill="#7c838c" font-size="11" text-anchor="middle">6 digits</text>
+<path d="M176 122h150" stroke="#4fc3f7" stroke-width="2.5" stroke-dasharray="6 6"/>
+<path d="M324 113l16 9-16 9z" fill="#4fc3f7"/><path d="M178 113l-16 9 16 9z" fill="#4fc3f7"/>
+<text x="251" y="104" fill="#4fc3f7" font-size="13" font-weight="700" text-anchor="middle">same local network</text>
+<text x="251" y="146" fill="#7c838c" font-size="12" text-anchor="middle">Wi-Fi, USB tethering</text>
+<text x="251" y="162" fill="#7c838c" font-size="12" text-anchor="middle">or USB-C Ethernet</text>
+<rect x="352" y="34" width="368" height="158" rx="12" fill="#15171a" stroke="#3d434b" stroke-width="3"/>
+<rect x="352" y="34" width="368" height="26" rx="12" fill="#1c1f23"/>
+<circle cx="370" cy="47" r="4" fill="#3d434b"/><circle cx="384" cy="47" r="4" fill="#3d434b"/><circle cx="398" cy="47" r="4" fill="#3d434b"/>
+<g font-size="12.5" fill="#c9ced6">
+<rect x="368" y="74" width="104" height="46" rx="8" fill="#1c1f23" stroke="#2b2f35"/><text x="420" y="102" text-anchor="middle">File transfer</text>
+<rect x="484" y="74" width="104" height="46" rx="8" fill="#1c1f23" stroke="#2b2f35"/><text x="536" y="102" text-anchor="middle">Clipboard</text>
+<rect x="600" y="74" width="104" height="46" rx="8" fill="#1c1f23" stroke="#2b2f35"/><text x="652" y="102" text-anchor="middle">JWT</text>
+<rect x="368" y="130" width="104" height="46" rx="8" fill="#1c1f23" stroke="#2b2f35"/><text x="420" y="158" text-anchor="middle">Timestamp</text>
+<rect x="484" y="130" width="104" height="46" rx="8" fill="#1c1f23" stroke="#2b2f35"/><text x="536" y="158" text-anchor="middle">JSON, URL</text>
+<rect x="600" y="130" width="104" height="46" rx="8" fill="#1c1f23" stroke="#2b2f35"/><text x="652" y="158" text-anchor="middle">Hash</text>
+</g>
+<path d="M322 204h428" stroke="#3d434b" stroke-width="4" stroke-linecap="round"/>
+<text x="536" y="228" fill="#a3a9b1" font-size="13" text-anchor="middle">Your computer's browser. No internet needed.</text>
+</svg></figure>
+<p>The phone can serve a small web page to the browser on your computer over the local network. You open the address shown on the phone and enter a 6-digit PIN. It is never reachable from the internet or over mobile data.</p>
+<ul>
+<li><strong>File transfer</strong>: drag files from the computer to the phone with no size limit, or upload with the ready-made curl, PowerShell and Python snippets; download files the phone shared, several at once as a ZIP</li>
+<li><strong>Clipboard</strong> in both directions</li>
+<li><strong>Smart Paste</strong>: paste a JWT, JSON, escaped JSON, a timestamp, an encoded URL or a hash, and the page works out which tool it needs</li>
+</ul>
+<p>Both devices must be on the same network: Wi-Fi, USB tethering or USB-C Ethernet. The connection is plain HTTP inside that network, so use it on networks you trust.</p>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>Can I decode a JWT offline on Android?</h3>
+<p>Yes. The JWT Decoder in GiantJSON Viewer+ decodes and verifies tokens on the device (HS256 and RS256). It is a PRO tool.</p>
+<h3>Can my phone act as a mock API server?</h3>
+<p>Yes. Mock API Server (PRO) answers requests on your local network with the status codes, headers and response files you define. Requests are matched on path and method.</p>
+<h3>How do I get a large test JSON file?</h3>
+<p>The Sample Generator creates one from a template or a JSON Schema, from 1 MB up to 100 GB, for free.</p>
+</section>
+
+<section>
+<h2>Related</h2>
+<ul class="plain-list">
+<li><a href="/docs/sample-json-generator/">Guide: generate sample JSON test data on Android</a></li>
+<li><a href="/docs/format-beautify-json/">Guide: format and beautify minified JSON</a></li>
+<li><a href="/features/api-client/">API client</a></li>
+</ul>
+</section>
+</div>
+</div>
+
+<section class="band">
+<div class="wrap">
+<h2>Get GiantJSON Viewer+</h2>
+<p>Free to install, no ads, no account. Opening and viewing files of any size is free.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=cta&amp;utm_campaign=developer_tools&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcta%26utm_campaign%3Ddeveloper_tools" target="_blank" rel="noopener" data-play="cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a> <a class="btn" href="/pricing/">Free vs PRO</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=footer&amp;utm_campaign=developer_tools&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter%26utm_campaign%3Ddeveloper_tools" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

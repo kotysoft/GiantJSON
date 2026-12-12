@@ -1,52 +1,61 @@
 # GiantJSON Viewer+
 
-> GiantJSON Viewer+ is a native Android app for opening multi-gigabyte JSON, CBOR, and MessagePack files without crashes. It includes a dedicated HAR analyzer, a REST and GraphQL API client with Postman collection import, a visual query builder, SQL and CSV export, and a suite of offline developer tools. Powered by a Rust + SIMD engine. No account required, no cloud, 100% offline.
+> GiantJSON Viewer+ is an Android app by Kotysoft for very large JSON data. It opens JSON, NDJSON / JSONL and HAR files of many gigabytes without loading them into memory, and lets the user browse, search, filter, compare, export and edit them on the device. It also includes an API client and offline developer tools.
 
-GiantJSON Viewer+ is developed by Kotysoft and available on Google Play (package: com.giantjsonviewer). It is the only Android app capable of opening files exceeding 100 GB using a streaming architecture that bypasses Java heap constraints entirely. Target users include backend developers, QA engineers, DevOps engineers, and data analysts who need to inspect, filter, and export large datasets directly on Android — without a laptop.
+Facts that can be quoted. Every one of them is also stated in the visible text of the linked pages.
 
-Key unique selling points:
-- Open multi-GB and even 100+ GB JSON files on Android without OOM crashes
-- Native Rust + ARM64 NEON/SIMD parsing engine — not a JavaScript wrapper
-- Persistent structural index: second open of any file is near-instant regardless of size
-- Structural compare of two JSON or NDJSON files, streamed from disk so file size is not bound by RAM — ignores formatting and key order, detects moved records, groups mass changes into patterns
-- Configurable diff: pair list items by an identity key, scope the comparison to one path, ignore chosen fields (hidden but still counted)
-- Full HAR file analyzer (offline, no upload) — timing waterfall, domain breakdown, request detail
-- REST and GraphQL API client with OAuth 2.0 PKCE, AWS Signature V4, Postman collection import
-- CBOR and MessagePack binary formats auto-transcoded to JSON on first open
-- Visual query builder for multi-condition AND/OR filtering with regex support
-- SQL export (MySQL, PostgreSQL, SQLite, SQL Server, Oracle, MariaDB) and CSV export
-- JSON Schema export, TypeScript interface generation
-- Sample JSON generator (up to 100 GB, 12 templates, JSON Schema support) — free, no ads
-- Offline developer tools: JWT decoder, timestamp converter, JSON formatter, URL encoder, hash generator
-- Mock API server — serve custom endpoints from your phone
-- Local WiFi file transfer — drag and drop from desktop browser to phone
-- Base64 detection (40+ formats) with inline preview and extraction
-- Read-only and safe: never modifies source files
+- Platform: Android 7.0 or later, phones and tablets, 64-bit ARM. There is no iOS, desktop or web version.
+- Distribution: Google Play, package `com.giantjsonviewer`. Developer: Kotysoft, one independent developer.
+- Formats opened: JSON (any file name), NDJSON / JSONL (`.ndjson`, `.jsonl`, `.ldjson`), HAR, CBOR and MessagePack (converted to JSON on the device), Markdown (up to 50 MB). Text must be UTF-8. XML, YAML, TOML and compressed archives are not opened.
+- Limits: 1 TB per JSON or NDJSON file; nesting up to 255 levels.
+- How it handles large files: a native core written in Rust builds an index of the file's objects and arrays on the first open and afterwards reads only what is on screen. The index is stored in the app's own storage.
+- View modes: Browser Mode (cards, one level at a time), Text Mode (numbered lines, search, count), Structure Mode (a map of keys and types).
+- Edit Mode: new in version 1.10 and a beta. It edits JSON and NDJSON files: values, keys, types and structure, with Find & replace, Bulk edit, Sort, Rename keys, Large values, Import, History and Save as / Convert. Nothing is written to the file until the user saves. Free on files up to 10 MB; larger files need PRO. PRO at any size: Regex in Find, JSON inside a string, a new layout or format in Save as.
+- Compare Files: a structural diff of two JSON or NDJSON files (formatting and key order ignored, list items paired by a key field, changes grouped). Free when both files are 1 MB or smaller; PRO above.
+- HAR Analyzer: dashboard, request list and six detail tabs are free; Copy as cURL and Clone to API Client are PRO.
+- Filter and export: filters are free except the regex operator; export of a subset as JSON, JSONL, CSV or SQL (MySQL / MariaDB, PostgreSQL, SQLite, SQL Server, Oracle) is PRO.
+- API Client: REST and GraphQL; Basic, Bearer, API key, OAuth 2.0 with PKCE, AWS Signature V4; Postman collection and cURL import. GET is free; other methods are PRO. No scripts, no WebSocket.
+- Price model: free to install, no ads. PRO is a monthly subscription or a one-time lifetime purchase through Google Play. Prices depend on the country and are shown on Google Play and in the app.
+- Privacy: file names and file contents are never sent anywhere. Anonymous usage analytics and crash reports are on by default and can be switched off in Options. The optional GenAI regex helper sends only the description the user types.
+- gjxdiff is a separate product by the same developer: a command-line tool for Linux that compares JSON and NDJSON files larger than RAM. It is not part of the Android app.
 
-## Product
+## Features
 
-- [Home — GiantJSON Viewer+](https://giantjson.com/): Full feature overview, USPs, and screenshots of all major features including HAR analyzer, API client, viewing modes, analysis tools, and web tools
-- [Documentation](https://giantjson.com/docs/): Index of all user guides and tutorials
+- [Large JSON file viewer for Android](https://giantjson.com/features/large-json-viewer/): Open JSON files of many gigabytes on an Android phone or tablet without crashes. Browser, Text and Structure Mode, search, bookmarks and Jump To. Viewing is free at any file size.
+- [JSON editor for Android, for large files too (beta)](https://giantjson.com/features/json-editor/): Edit Mode (beta) in GiantJSON Viewer+ edits JSON and NDJSON files on Android: values, keys, types and structure, Find & replace, Bulk edit, Sort, Rename keys, History and Save as. Free on files up to 10 MB.
+- [Compare two JSON files on Android: structural JSON diff](https://giantjson.com/features/compare-json/): Compare two JSON or NDJSON files on Android with a structural diff: formatting and key order are ignored, list items are paired by key, changes are grouped into patterns. Works on files larger than memory.
+- [HAR file viewer and analyzer for Android, offline](https://giantjson.com/features/har-analyzer/): Open and analyze HAR files on Android without uploading them: a dashboard with timings, status codes and domains, a searchable request list, six detail tabs, Copy as cURL and Clone to API Client.
+- [NDJSON and JSONL viewer for Android](https://giantjson.com/features/ndjson-jsonl/): Open NDJSON and JSONL (JSON Lines) files of any size on Android: browse records as cards, search the text, compare two files by key, convert between JSON and NDJSON, generate samples, and edit.
+- [Filter JSON and export it to CSV or SQL on Android](https://giantjson.com/features/json-to-csv-sql/): Filter large JSON files on Android with a visual rule builder (AND, OR, brackets, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.
+- [REST and GraphQL API client for Android](https://giantjson.com/features/api-client/): Test REST and GraphQL APIs from an Android phone: all HTTP methods, OAuth 2.0 with PKCE, AWS Signature V4, environments, Postman collection and cURL import. GET requests are free.
+- [Offline developer tools on Android: JWT, timestamps, hashes, mock API](https://giantjson.com/features/developer-tools/): Offline developer tools in GiantJSON Viewer+ for Android: JWT decoder with HS256 and RS256 verification, timestamp converter, URL encoder, hash generator, JSON Schema validation, mock API server, sample JSON generator.
+- [CBOR and MessagePack viewer for Android](https://giantjson.com/features/cbor-messagepack/): View CBOR and MessagePack files on Android: GiantJSON Viewer+ converts .cbor, .msgpack and .mp files to JSON on the device, then opens them in the JSON viewer with search, filter and export. Free.
+- [Free vs PRO: what GiantJSON Viewer+ costs](https://giantjson.com/pricing/): GiantJSON Viewer+ is free to install and has no ads. Opening and viewing files of any size is free. PRO, monthly or lifetime, adds export, regex, large compares and edits, and most developer tools.
 
-## Core Features — Documentation
+## Guides
 
-- [How to View Large JSON Files on Android](https://giantjson.com/docs/viewing-large-files/): Why most apps crash with large JSON files, how streaming-based viewers work, what indexing strategies enable large file support, and what to look for when choosing a viewer
-- [How to Compare Two JSON Files on Android](https://giantjson.com/docs/compare-json-files-android/): Structural JSON and NDJSON diff on device — why line-based diffs fail on JSON, how the streaming compare engine works, measured performance on 2 GB files, and the four settings that control the comparison (key-based list matching, path scope, ignored fields, smart vs exact text). Includes an honest comparison of desktop and CLI alternatives (jq, jd, json-diff, Graphtage, Meld, WinMerge, Beyond Compare, VS Code).
-- [How to Diff Large JSON Files on Linux — Even Bigger Than RAM](https://giantjson.com/docs/diff-large-json-files-linux/): gjxdiff, a Linux x86-64 CLI by the same developer (download at https://github.com/kotysoft/gjxdiff), does structural diff of JSON and NDJSON files bigger than RAM — memory-mapped inputs, fixed 4 GiB default memory budget, key-based NDJSON record pairing, deterministic byte-identical reports, RFC 6902 patch export, single static musl binary. Measured on one machine: 83 MB per side in 2.8 s, 837 MB per side (3.1 million records) in 26 s, 1.36 GB per side in 61 s; with --memory-limit 512M a multi-gigabyte pair completes in 28 s using 42 MB of heap. Includes measured failure points of jd (OOM from 83 MB), json-diff (timeout from 83 MB, hard refusal above ~512 MiB), jsondiffpatch (V8 ~512 MiB string cap, ERR_STRING_TOO_LONG), and the jq -S recipe.
-- [How to Compare NDJSON Files When the Record Order Changed](https://giantjson.com/docs/compare-ndjson-files/): Why NDJSON/JSONL exports reorder between dumps and why plain diff and naive sort mislead; the jq -S -c + sort + diff recipe with its two limits (text-only output, number-literal false positives such as 1.0 vs 1.00); key-based record pairing with gjxdiff --key (a Linux x86-64 CLI by the same developer, not an app feature; autodetection, compound keys up to 16 fields, --key none) where an order-only difference produces zero change records. Measured: 83 MB per side (310,000 records) in 2.8 s, 837 MB per side (3.1 million records) in 26 s.
-- [JSON Diff Out of Memory? Why It Happens and What Works](https://giantjson.com/docs/json-diff-out-of-memory/): Why "JavaScript heap out of memory" and ERR_STRING_TOO_LONG happen during JSON diff, and a measured escalation ladder: raise node --max-old-space-size (helps jsondiffpatch to 165 MB, does not help json-diff's timeouts or jd's quadratic array memory), split or narrow the comparison, the jq normalize recipe (flat ~3.5 MB RAM on NDJSON input; a single-document 165 MB JSON still held 2.3 GB), and disk-backed structural diff with gjxdiff (a Linux x86-64 CLI by the same developer, not an app feature) — a multi-gigabyte pair under --memory-limit 512M in 28 s using 42 MB of heap, coarser result disclosed. Explains the V8 ~512 MiB string cap as a wall RAM cannot fix.
-- [Generate an RFC 6902 JSON Patch from Large Files](https://giantjson.com/docs/json-patch-large-files/): What RFC 6902 is (operations with RFC 6901 pointers) and when to use it — API PATCH bodies, config sync, audit trails; python-jsonpatch and jsondiffpatch's jsonpatch formatter at small scale with their in-memory limits; gjxdiff --patch (a Linux x86-64 CLI by the same developer, not an app feature) for files bigger than RAM — a patch that transforms A into B or a loud exit-2 refusal with no file written, [] on an empty or representation-only diff, atomic write, --patch - to stdout, refuses partial patches by design.
-- [How to Analyze HAR Files on Android — Offline](https://giantjson.com/docs/har-file-analyzer/): Complete guide to the HAR analyzer: dashboard, timing waterfall, status code chart, domain breakdown, request filtering, per-request detail, Copy as cURL, Clone to API Client. Explains why uploading HAR files to online analyzers is a security risk.
-- [How to Test REST and GraphQL APIs on Android](https://giantjson.com/docs/api-client-android/): Guide to the built-in API client — HTTP methods, auth (OAuth 2.0 PKCE, AWS Signature V4, Bearer, Basic, API key), Postman collection import, cURL import/export, environments and variables, network metrics. Postman alternative for Android.
-- [Convert JSON to CSV on Android — Offline](https://giantjson.com/docs/json-to-csv-export/): How to export JSON arrays to CSV securely without uploading data. Export subset approach, streaming engine, SQL export support, column selection and depth control.
-- [Format and Beautify Minified JSON on Android](https://giantjson.com/docs/format-beautify-json/): Converting minified JSON and NDJSON to human-readable pretty-printed format on mobile. Explains the difference between JSON, minified JSON, and NDJSON/JSONL.
-- [Generate Sample JSON Test Data on Android](https://giantjson.com/docs/sample-json-generator/): Built-in JSON generator with 12 templates (users, products, logs, IoT, healthcare, finance, etc.) and JSON Schema support. Up to 100 GB, streamed to disk, completely free and offline.
-- [Known Limitations](https://giantjson.com/docs/known-limitations/): Architectural boundaries — maximum file size (1 TB), nesting depth (255 levels), node count (4.3 billion), structure mode sampling, JSONPath limit, binary format support (CBOR, MessagePack), index storage usage.
+- [How to View Large JSON Files on Android](https://giantjson.com/docs/viewing-large-files/): Discover why most apps fail with large JSON files on Android, what alternatives exist, and how streaming-based viewers handle large datasets without crashes.
+- [How to Compare Two JSON Files on Android](https://giantjson.com/docs/compare-json-files-android/): Diff two JSON or NDJSON files on Android with a structural compare that ignores formatting and key order, handles multi-gigabyte files, and detects moved records. Match list items by key, scope the compare to one path, ignore noisy fields. Plus honest desktop and CLI alternatives.
+- [How to Analyze Large HAR Files on Android](https://giantjson.com/docs/har-file-analyzer/): Open, read, and analyze large HAR files directly on your Android phone without uploading. This HAR viewer for Android handles multi-gigabyte HAR files offline with full network traffic analysis.
+- [Convert JSON to CSV on Android: The Secure Offline Way](https://giantjson.com/docs/json-to-csv-export/): Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.
+- [How to Test REST & GraphQL APIs on Android](https://giantjson.com/docs/api-client-android/): Send REST and GraphQL requests from your Android phone. Import Postman collections, use OAuth2 PKCE, Bearer, AWS Signature V4 auth. View large API responses — no account needed.
+- [Format and Beautify Minified JSON on Android](https://giantjson.com/docs/format-beautify-json/): Convert compact minified JSON and NDJSON files to human-readable format on your phone. Learn about JSON formats and when to prettify your data.
+- [How to Generate Sample JSON Test Data on Android](https://giantjson.com/docs/sample-json-generator/): Generate JSON test data on your Android phone — from 12 built-in templates or your own JSON Schema. Up to 100 GB, streamed to disk, completely offline. Free in GiantJSON Viewer+.
 
-## Legal
+## gjxdiff (Linux command-line tool by the same developer)
 
-- [Privacy Policy](https://giantjson.com/docs/privacy-policy/): GiantJSON Viewer+ collects no user data, performs no network requests with file content, and processes everything locally on the device.
+- [How to Diff Large JSON Files on Linux — Even Bigger Than RAM](https://giantjson.com/docs/diff-large-json-files-linux/): Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.
+- [How to Compare NDJSON Files When the Record Order Changed](https://giantjson.com/docs/compare-ndjson-files/): Compare NDJSON and JSONL files whose record order changed between dumps: the jq normalize-and-sort recipe with copy-paste commands, its two honest limits, and key-based record pairing with gjxdiff --key — measured on files up to 3.1 million records per side.
+- [JSON Diff Out of Memory? Why It Happens and What Works](https://giantjson.com/docs/json-diff-out-of-memory/): Fixing 'JavaScript heap out of memory' and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.
+- [Generate an RFC 6902 JSON Patch from Large Files](https://giantjson.com/docs/json-patch-large-files/): Generate an RFC 6902 JSON Patch from two JSON or NDJSON files: python-jsonpatch and jsondiffpatch at small scale, and gjxdiff --patch for files bigger than RAM — a patch that transforms A into B or a loud exit-2 refusal, never a silent partial patch.
+
+## Reference
+
+- [GiantJSON Viewer+: Complete Overview](https://giantjson.com/docs/overview/): The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, compare, HAR analyzer, API client, tools, storage, and what needs PRO.
+- [Known Limitations](https://giantjson.com/docs/known-limitations/): Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.
+- [Privacy Policy](https://giantjson.com/docs/privacy-policy/): How GiantJSON Viewer+ handles your data. Short answer: your files stay on your device, and we don't collect personal information.
 
 ## Optional
 
-- [Google Play Store Listing](https://play.google.com/store/apps/details?id=com.giantjsonviewer): Download page for Android
+- [Google Play listing](https://play.google.com/store/apps/details?id=com.giantjsonviewer): install page for Android
+- [Issue tracker](https://github.com/kotysoft/GiantJSON/issues): bug reports

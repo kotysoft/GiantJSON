@@ -1,232 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>JSON Diff Out of Memory? Why It Happens and What Works - GiantJSON Viewer+ Docs</title>
-    <meta name="title" content="JSON Diff Out of Memory? Why It Happens and What Works - GiantJSON Viewer+ Docs">
-    <meta name="description"
-        content="Fixing 'JavaScript heap out of memory' and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.">
-    <meta name="keywords"
-        content="json diff out of memory, JavaScript heap out of memory json, node ERR_STRING_TOO_LONG, diff json files too large, json compare crashes, max-old-space-size json diff, compare huge json files">
-    <meta name="author" content="Kotysoft">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://giantjson.com/docs/json-diff-out-of-memory/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://giantjson.com/docs/json-diff-out-of-memory/">
-    <meta property="og:title" content="JSON Diff Out of Memory? Why It Happens and What Works - GiantJSON Viewer+">
-    <meta property="og:description"
-        content="Why JSON diff tools exhaust the heap, when raising Node's memory helps, the V8 string cap that more RAM cannot fix, and measured escalation steps up to a diff that runs in a fixed memory budget.">
-    <meta property="og:image" content="https://giantjson.com/icon.png">
-    <meta property="article:published_time" content="2026-08-04T00:00:00Z">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://giantjson.com/docs/json-diff-out-of-memory/">
-    <meta property="twitter:title" content="JSON Diff Out of Memory? Why It Happens and What Works - GiantJSON Viewer+">
-    <meta property="twitter:description"
-        content="Why JSON diff tools exhaust the heap, when raising Node's memory helps, the V8 string cap that more RAM cannot fix, and measured escalation steps up to a diff that runs in a fixed memory budget.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../docs.css">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-NNVRGYSSNQ');
-    </script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "JSON Diff Out of Memory? Why It Happens and What Works",
-        "description": "Why JSON diff tools crash with JavaScript heap out of memory or ERR_STRING_TOO_LONG, when raising --max-old-space-size helps, the V8 string cap that more RAM cannot fix, and a measured escalation ladder ending at a disk-backed structural diff with a fixed memory budget.",
-        "image": "https://giantjson.com/icon.png",
-        "author": {
-            "@type": "Organization",
-            "name": "Kotysoft"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "GiantJSON Viewer+",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://giantjson.com/icon.png"
-            }
-        },
-        "datePublished": "2026-08-04",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https://giantjson.com/docs/json-diff-out-of-memory/"
-        }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://giantjson.com/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Documentation",
-                "item": "https://giantjson.com/docs/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "JSON Diff Out of Memory? Why It Happens and What Works",
-                "item": "https://giantjson.com/docs/json-diff-out-of-memory/"
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "What does \"JavaScript heap out of memory\" mean during a JSON diff?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "The full message is 'FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory'. It means the Node.js process hit its heap ceiling while building the parsed object trees and diff structures. A parsed JSON tree is many times larger than the file on disk, and a diff needs both trees at once. The ceiling can be raised with node --max-old-space-size, which helps until the workload outgrows physical RAM or hits V8's string cap."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Does raising --max-old-space-size fix JSON diff out-of-memory errors?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Sometimes, and only within a window. On our test machine it is what kept jsondiffpatch working at 83-165 MB per side (at 1.3-3.9 GB of RAM). It does nothing for tools that run out of time first — json-diff exceeded a 15-minute timeout on the 83-165 MB pairs — and nothing against V8's roughly 512 MiB string cap, which stops Node tools from even reading larger files regardless of heap size; at 837 MB json-diff refused the input in 2.40 seconds for exactly that reason."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What causes ERR_STRING_TOO_LONG (\"Cannot create a string longer than 0x1fffffe8 characters\")?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "V8 caps a single JavaScript string at 0x1fffffe8 characters, roughly 512 MiB. readFileSync(path, \"utf8\") must return the whole file as one string, so any Node tool that reads whole files this way fails with Error: Cannot create a string longer than 0x1fffffe8 characters (code ERR_STRING_TOO_LONG) on larger files. It is an engine limit, not a memory limit: adding RAM or raising the heap does not change it."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How do I diff JSON files that are bigger than my RAM?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Use a diff that does not parse the inputs into memory. gjxdiff memory-maps both files and keeps its working state in temporary files under a fixed memory budget, so input size is bounded by disk. Measured on an 8 GiB Linux container: 837 MB per side in 16.5 seconds, 1.36 GB per side in about 46 seconds, and the same multi-gigabyte pair under --memory-limit 512M in 33-37 seconds using 41 MB of heap, with the coarser result disclosed."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Why does a JSON diff crash on one file but work on another of the same size?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Structure matters as much as byte count. Some tools scale with the shape of the data, not just its size: jd's memory grows quadratically with array length in our measurements — growing one array from 500 to 8,000 elements took it from 0.168 seconds and 12.7 MB to 14.15 seconds and 1.1 GB. A file dominated by one huge array can therefore fail where a larger but flatter file succeeds."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I put a hard memory limit on a JSON diff, for CI containers?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "gjxdiff runs under a fixed memory budget of 4 GiB by default, the same on every machine, and --memory-limit sets it explicitly — 512M for a small CI container, more to spend a big machine. The limit is honored as given, and if a tighter budget forces a coarser comparison, every output mode says so; nothing degrades silently. Measured: a multi-gigabyte pair under --memory-limit 512M completed in 33-37 seconds using 41 MB of heap."
-                }
-            }
-        ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Diff Out of Memory? Why It Happens and What Works | GiantJSON Viewer+</title>
+<meta name="description" content="Fixing &#x27;JavaScript heap out of memory&#x27; and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/docs/json-diff-out-of-memory/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/docs/json-diff-out-of-memory/">
+<meta property="og:title" content="JSON Diff Out of Memory? Why It Happens and What Works">
+<meta property="og:description" content="Fixing &#x27;JavaScript heap out of memory&#x27; and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON Diff Out of Memory? Why It Happens and What Works">
+<meta name="twitter:description" content="Fixing &#x27;JavaScript heap out of memory&#x27; and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="article:published_time" content="2026-08-04T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "JSON diff out of memory", "item": "https://giantjson.com/docs/json-diff-out-of-memory/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JSON Diff Out of Memory? Why It Happens and What Works", "description": "Fixing 'JavaScript heap out of memory' and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-08-04", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/json-diff-out-of-memory/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
-
-<body class="docs-page">
-    <!-- Reading Progress Bar -->
-    <div class="docs-progress"></div>
-
-    <!-- Header -->
-    <header class="docs-header">
-        <div class="docs-header-inner">
-            <a href="../" class="docs-logo">
-                <img src="../../icon.png" alt="GiantJSON Viewer+" class="docs-logo-icon">
-                <span>GiantJSON</span>
-                <span class="docs-logo-divider">/</span>
-                <span class="docs-logo-text">Docs</span>
-            </a>
-
-            <div class="docs-search">
-                <input type="text" class="docs-search-input" placeholder="Search documentation..." aria-label="Search">
-            </div>
-
-            <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=header&utm_campaign=article"
-                class="docs-header-cta" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                </svg>
-                <span>Get the App</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="docs-main">
-        <div class="docs-article-layout">
-            <!-- Sidebar -->
-            <aside class="docs-sidebar">
-                <div class="docs-sidebar-title">On This Page</div>
-                <ul class="docs-toc">
-                    <!-- Auto-generated by docs.js -->
-                </ul>
-            </aside>
-
-            <!-- Article Content -->
-            <article class="docs-content">
-                <!-- Breadcrumbs -->
-                <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
-                    <a href="../../">Home</a>
-                    <span>/</span>
-                    <a href="../">Docs</a>
-                    <span>/</span>
-                    <span class="docs-breadcrumbs-current">JSON Diff Out of Memory</span>
-                </nav>
-
-                <!-- Article Header -->
-                <header class="docs-article-header">
-                    <h1>JSON Diff Out of Memory? Why It Happens and What Works</h1>
-                    <div class="docs-article-meta">
-                        <span>10 min read</span>
-                        <span>Updated Aug 5, 2026</span>
-                    </div>
-                </header>
-
-
-                <!-- Article Body -->
-                <div class="docs-article-body">
-                    <p>The diff was working fine on last month's exports. Today's files are bigger, and now the
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/" aria-current="page">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=header&amp;utm_campaign=json_diff_out_of_memory&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dheader%26utm_campaign%3Djson_diff_out_of_memory" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Guides and docs</a></li><li aria-current="page">JSON diff out of memory</li></ol></nav>
+<article class="wrap article">
+<header class="article-head">
+<h1>JSON Diff Out of Memory? Why It Happens and What Works</h1>
+<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 11 min read</p>
+</header>
+<div class="article-grid">
+<aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#why-it-happens">Why JSON Diff Tools Run Out of Memory</a></li><li><a href="#escalation-ladder">The Escalation Ladder</a></li><li><a href="#v8-string-cap">The 512 MiB Wall More RAM Cannot Fix</a></li><li><a href="#on-a-phone">When the File Is on a Phone</a></li><li><a href="#faq">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav></aside>
+<div class="prose">
+<p>The diff was working fine on last month's exports. Today's files are bigger, and now the
                         run ends with this instead of a report:</p>
 
                     <pre><code>FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory</code></pre>
@@ -320,7 +153,7 @@ json-diff items-a.json items-b.json</code></pre>
                         chunks any tool can handle. The caveat: chunking by line number assumes record N is
                         still record N in both files. One inserted or reordered record misaligns every chunk
                         after it. If your records have moved,
-                        <a href="../compare-ndjson-files/">compare NDJSON files by key</a> instead of by
+                        <a href="/docs/compare-ndjson-files/">compare NDJSON files by key</a> instead of by
                         position.</p>
 
                     <h3 id="step-3-jq">Step 3: The jq Recipe for Keyed Data</h3>
@@ -344,13 +177,13 @@ diff a.norm b.norm</code></pre>
                         literals, so
                         <code>1.0</code> versus <code>1.00</code> is flagged as a change. The full treatment,
                         including when the recipe is all you need, is in
-                        <a href="../compare-ndjson-files/">How to Compare NDJSON Files When the Record Order
+                        <a href="/docs/compare-ndjson-files/">How to Compare NDJSON Files When the Record Order
                         Changed</a>.</p>
 
                     <h3 id="step-4-gjxdiff">Step 4: A Disk-Backed Structural Diff</h3>
 
                     <p>When you need a real structural report — paths, operations, move detection — or an
-                        <a href="../json-patch-large-files/">RFC 6902 patch</a>, and the files are past what
+                        <a href="/docs/json-patch-large-files/">RFC 6902 patch</a>, and the files are past what
                         in-memory tools survive, the remaining option is a diff that never builds the trees in
                         RAM. <a href="https://github.com/kotysoft/gjxdiff" target="_blank"
                         rel="noopener">gjxdiff</a> memory-maps both inputs and keeps its working state in
@@ -359,7 +192,7 @@ diff a.norm b.norm</code></pre>
                     <pre><code>gjxdiff a.json b.json > report.ndjson
 gjxdiff --memory-limit 512M a.json b.json    # fit a small container</code></pre>
 
-                    <p>The same benchmark files, gjxdiff 0.8.1, cold runs — the 1.36 GB row ran without the
+                    <p>The same benchmark files, gjxdiff, cold runs — the 1.36 GB row ran without the
                         6 GB per-tool cap used above; its peak sits above that cap. Uncapped control runs of the
                         other rows produced byte-identical output with times and peaks within noise of the capped
                         ones:</p>
@@ -409,8 +242,8 @@ gjxdiff --memory-limit 512M a.json b.json    # fit a small container</code></pre
                         differences it reports four, because the planted move is not surfaced at all under default
                         keyed matching. jsondiffpatch finds all five there and reports the move as a move.</p>
 
-                    <div class="docs-callout">
-                        <div class="docs-callout-title">
+                    <div class="callout">
+                        <div class="callout-title">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                                 <path
                                     d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
@@ -425,7 +258,7 @@ gjxdiff --memory-limit 512M a.json b.json    # fit a small container</code></pre
                     </div>
 
                     <p>The full tool-by-tool comparison — same files, same machine, all five tools — is in
-                        <a href="../diff-large-json-files-linux/">How to Diff Large JSON Files on
+                        <a href="/docs/diff-large-json-files-linux/">How to Diff Large JSON Files on
                         Linux</a>.</p>
 
                     <h2 id="v8-string-cap">The 512 MiB Wall More RAM Cannot Fix</h2>
@@ -453,10 +286,10 @@ gjxdiff --memory-limit 512M a.json b.json    # fit a small container</code></pre
 
                     <p>A related situation with the same root cause: a multi-gigabyte JSON file lands on your
                         Android device, and every viewer app dies trying to load it into memory — the mobile
-                        version of the heap error. <a href="../../">GiantJSON Viewer+</a>, the app behind this
+                        version of the heap error. <a href="/">GiantJSON Viewer+</a>, the app behind this
                         site, opens multi-gigabyte files on a phone through a streaming architecture that never
                         loads the file into the Java heap; how that works is covered in
-                        <a href="../viewing-large-files/">How to View Large JSON Files on Android</a>.</p>
+                        <a href="/docs/viewing-large-files/">How to View Large JSON Files on Android</a>.</p>
 
                     <h2 id="faq">Frequently Asked Questions</h2>
 
@@ -526,48 +359,24 @@ gjxdiff --memory-limit 512M a.json b.json    # fit a small container</code></pre
                         rel="noopener">github.com/kotysoft/gjxdiff</a>.</p>
 
                     <!-- GitHub CTA -->
-                    <div class="docs-play-cta">
-                        <h3>A JSON Diff That Fits Your Memory Budget</h3>
-                        <p>gjxdiff is a single static binary for Linux x86-64 — free for individuals and
-                            organizations under 100 people.</p>
-                        <a href="https://github.com/kotysoft/gjxdiff" class="btn-primary" target="_blank"
-                            rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
-                            </svg>
-                            Get gjxdiff on GitHub
-                        </a>
-                    </div>
-                </div>
 
-                <!-- Article Navigation -->
-                <nav class="docs-article-nav">
-                    <a href="../" class="docs-article-nav-link">
-                        <span class="docs-article-nav-label">Back to</span>
-                        <span class="docs-article-nav-title">All Documentation</span>
-                    </a>
-                    <div></div>
-                </nav>
-            </article>
-        </div>
-    </main>
-
-    <!-- Mobile Sidebar Toggle -->
-    <button class="docs-sidebar-toggle" aria-label="Toggle table of contents">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-        </svg>
-    </button>
-
-    <!-- Footer -->
-    <footer class="docs-footer">
-        <p>&copy; 2025 <a href="../">GiantJSON Viewer+ Docs</a> by Kotysoft</p>
-        <p>All rights reserved</p>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="../docs.js"></script>
+<aside class="cta-box"><h2>A JSON Diff That Fits Your Memory Budget</h2><p>gjxdiff is a single static binary for Linux x86-64, free for individuals and organizations under 100 people.</p><a class="btn btn-primary" href="https://github.com/kotysoft/gjxdiff" rel="noopener">Get gjxdiff on GitHub</a></aside>
+<p class="back"><a href="/docs/">All guides and docs</a></p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=footer&amp;utm_campaign=json_diff_out_of_memory&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dfooter%26utm_campaign%3Djson_diff_out_of_memory" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
-
 </html>

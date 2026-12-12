@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAR file viewer and analyzer for Android, offline | GiantJSON Viewer+</title>
+<meta name="description" content="Open and analyze HAR files on Android without uploading them: a dashboard with timings, status codes and domains, a searchable request list, six detail tabs, Copy as cURL and Clone to API Client.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/features/har-analyzer/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/features/har-analyzer/">
+<meta property="og:title" content="HAR file viewer and analyzer for Android, offline">
+<meta property="og:description" content="Open and analyze HAR files on Android without uploading them: a dashboard with timings, status codes and domains, a searchable request list, six detail tabs, Copy as cURL and Clone to API Client.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HAR file viewer and analyzer for Android, offline">
+<meta name="twitter:description" content="Open and analyze HAR files on Android without uploading them: a dashboard with timings, status codes and domains, a searchable request list, six detail tabs, Copy as cURL and Clone to API Client.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://giantjson.com/features/"}, {"@type": "ListItem", "position": 3, "name": "HAR analyzer", "item": "https://giantjson.com/features/har-analyzer/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/" aria-current="page">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=header&amp;utm_campaign=har_analyzer&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dheader%26utm_campaign%3Dhar_analyzer" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li aria-current="page">HAR analyzer</li></ol></nav>
+<div class="content">
+<section class="page-hero"><div class="wrap page-hero-grid">
+<div>
+<span class="eyebrow">HAR Analyzer</span>
+<h1>View and analyze HAR files on Android, without uploading them</h1>
+<p class="lead">A HAR file is a recording of a browser's network traffic, and it usually contains cookies, tokens and request bodies. GiantJSON Viewer+ opens a <code>.har</code> file straight into an analyzer on the device: a dashboard, a searchable request list and full detail for every request. Browsing a HAR file is free.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=har_analyzer&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dhar_analyzer" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
+<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+</div>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/har-dashboard-540.webp" srcset="/assets/img/shots/har-dashboard-540.webp 540w, /assets/img/shots/har-dashboard-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="HAR Analyzer dashboard for checkout.har, recorded with Chrome: 57 requests, 9.5 MB transfer size, 436 ms average response, 3 errors, the timing breakdown and the status code chart" fetchpriority="high"></div></figure>
+</div></section>
+<div class="wrap">
+
+<dl class="facts">
+<div><dt>Opens</dt><dd><code>.har</code> files<small>From Chrome, Firefox, Safari, Edge or a proxy tool</small></dd></div>
+<div><dt>Runs</dt><dd>On the device<small>No upload, no account</small></dd></div>
+<div><dt>Free</dt><dd>Dashboard, request list, all detail tabs</dd></div>
+<div><dt>PRO</dt><dd>Copy as cURL, Clone to API Client</dd></div>
+</dl>
+
+<section>
+<h2>The dashboard</h2>
+<div class="split">
+<div>
+<p>The first screen answers the usual questions before you scroll a single request.</p>
+<ul>
+<li>The browser that made the recording, the date range and the duration</li>
+<li>Four counters: requests, transfer size, average response time, errors</li>
+<li>A timing breakdown (blocked, DNS, connect, SSL, send, wait, receive), as average or total</li>
+<li>A status code chart, the top domains and the slowest requests</li>
+</ul>
+<p>Almost everything on it is tappable and opens the matching filtered list.</p>
+</div>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/har-dashboard-charts-540.webp" srcset="/assets/img/shots/har-dashboard-charts-540.webp 540w, /assets/img/shots/har-dashboard-charts-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Lower part of the HAR dashboard: timing rows from DNS to receive, status code bars, six domains with request counts, errors and average times, and the slowest requests" loading="lazy" decoding="async"></div></figure>
+</div>
+</section>
+
+<section>
+<h2>Find the request</h2>
+<div class="split rev">
+<figure class="phone"><div class="device"><img src="/assets/img/shots/har-requests-540.webp" srcset="/assets/img/shots/har-requests-540.webp 540w, /assets/img/shots/har-requests-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="The request list of checkout.har with 57 requests in recording order, each with method, path, domain, status and time" loading="lazy" decoding="async"></div></figure>
+<div>
+<ul>
+<li>Search by text; sort by order, speed, size or status</li>
+<li>Filter by method, status, resource type (XHR, Fetch, Doc, CSS, JS, Font, Img, Media, WS and more), response time or domain</li>
+<li>Rows load 100 at a time, so long recordings stay smooth</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Everything about one request</h2>
+<p>Six tabs: <strong>HEADERS, COOKIES, REQUEST, RESPONSE, TIMINGS, SECURITY</strong>. The Security tab shows the connection details, the TLS handshake time and a checklist of security headers. Response bodies show the first 4 KB with a button for the full body; base64 bodies such as images are previewed and can be extracted to a file.</p>
+<div class="shots">
+<figure class="phone"><div class="device"><img src="/assets/img/shots/har-detail-timings-540.webp" srcset="/assets/img/shots/har-detail-timings-540.webp 540w, /assets/img/shots/har-detail-timings-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Timings tab of a failed POST to api.example.com/v1/payments/intent with status 500: wait 4.3 seconds of a 4.5 second total" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/har-detail-response-540.webp" srcset="/assets/img/shots/har-detail-response-540.webp 540w, /assets/img/shots/har-detail-response-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Response tab of the same request: 500 Internal Server Error, application/json, and the JSON error body with upstream_timeout" loading="lazy" decoding="async"></div></figure>
+</div>
+</section>
+
+<section>
+<h2>From the recording to a replay <span class="tag tag-pro">PRO</span></h2>
+<p><strong>Copy as cURL</strong> puts a ready-to-run command on the clipboard. <strong>Clone to API Client</strong> opens the request in the <a href="/features/api-client/">API Client</a> with its method, URL, headers and body, so you can change it and send it again. Both leave out the headers that a browser adds on its own, so the request works as it is.</p>
+</section>
+
+<section>
+<h2>How to get a HAR file onto the phone</h2>
+<ol class="steps">
+<li>In the browser's developer tools, open the Network tab, reproduce the problem and save the log as HAR.</li>
+<li>Move the file to the phone: any cloud drive or cable works, and so does the app's own <a href="/features/developer-tools/">Hosted Web Tools</a> file transfer over the local network.</li>
+<li>Open it with <strong>+ &rsaquo; Open &rsaquo; Open Local</strong>. A <code>.har</code> file goes straight to the analyzer.</li>
+</ol>
+<p>Step by step per browser: <a href="/docs/har-file-analyzer/">How to analyze large HAR files on Android</a>.</p>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>How do I open a HAR file on Android?</h3>
+<p>Install GiantJSON Viewer+, tap + &rsaquo; Open &rsaquo; Open Local and pick the .har file. It opens in the HAR Analyzer.</p>
+<h3>Is it safe to upload a HAR file to an online viewer?</h3>
+<p>A HAR file can hold session cookies, authorization headers and request bodies. An offline analyzer avoids the question: here the file is read on the device and not sent anywhere.</p>
+<h3>Can it handle large HAR files?</h3>
+<p>Yes. A HAR file is indexed like any other large file in the app, with progress and a cancel button, and the request list loads in pages.</p>
+<h3>Can I replay a request from a HAR file?</h3>
+<p>Yes, with Clone to API Client (PRO), or by copying it as a cURL command (PRO).</p>
+</section>
+
+<section>
+<h2>Related</h2>
+<ul class="plain-list">
+<li><a href="/docs/har-file-analyzer/">Guide: how to analyze large HAR files on Android</a></li>
+<li><a href="/features/api-client/">API client</a></li>
+<li><a href="/features/developer-tools/">JWT decoder and other developer tools</a></li>
+</ul>
+</section>
+</div>
+</div>
+
+<section class="band">
+<div class="wrap">
+<h2>Get GiantJSON Viewer+</h2>
+<p>Free to install, no ads, no account. Opening and viewing files of any size is free.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=cta&amp;utm_campaign=har_analyzer&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcta%26utm_campaign%3Dhar_analyzer" target="_blank" rel="noopener" data-play="cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a> <a class="btn" href="/pricing/">Free vs PRO</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=footer&amp;utm_campaign=har_analyzer&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter%26utm_campaign%3Dhar_analyzer" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

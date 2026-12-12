@@ -1,248 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>How to Diff Large JSON Files on Linux (Even Bigger Than RAM) - GiantJSON Viewer+ Docs</title>
-    <meta name="title" content="How to Diff Large JSON Files on Linux (Even Bigger Than RAM) - GiantJSON Viewer+ Docs">
-    <meta name="description"
-        content="Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.">
-    <meta name="keywords"
-        content="diff large JSON files, compare two large JSON files Linux, JSON diff out of memory, NDJSON diff tool, compare NDJSON files, JSON diff CLI Linux, structural JSON diff command line, RFC 6902 patch large files, ERR_STRING_TOO_LONG, gjxdiff">
-    <meta name="author" content="Kotysoft">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://giantjson.com/docs/diff-large-json-files-linux/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://giantjson.com/docs/diff-large-json-files-linux/">
-    <meta property="og:title" content="How to Diff Large JSON Files on Linux (Even Bigger Than RAM) - GiantJSON Viewer+">
-    <meta property="og:description"
-        content="Structural diff of JSON and NDJSON files bigger than RAM: measured behavior of jd, json-diff, jsondiffpatch, and jq at scale, and how gjxdiff compares 1.36 GB files in about 46 seconds inside a fixed memory budget.">
-    <meta property="og:image" content="https://giantjson.com/icon.png">
-    <meta property="article:published_time" content="2026-08-04T00:00:00Z">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://giantjson.com/docs/diff-large-json-files-linux/">
-    <meta property="twitter:title" content="How to Diff Large JSON Files on Linux (Even Bigger Than RAM) - GiantJSON Viewer+">
-    <meta property="twitter:description"
-        content="Structural diff of JSON and NDJSON files bigger than RAM: measured behavior of jd, json-diff, jsondiffpatch, and jq at scale, and how gjxdiff compares 1.36 GB files in about 46 seconds inside a fixed memory budget.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../docs.css">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-NNVRGYSSNQ');
-    </script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "How to Diff Large JSON Files on Linux — Even Bigger Than RAM",
-        "description": "Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, and RFC 6902 patch export.",
-        "image": "https://giantjson.com/icon.png",
-        "author": {
-            "@type": "Organization",
-            "name": "Kotysoft"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "GiantJSON Viewer+",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://giantjson.com/icon.png"
-            }
-        },
-        "datePublished": "2026-08-04",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https://giantjson.com/docs/diff-large-json-files-linux/"
-        }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://giantjson.com/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Documentation",
-                "item": "https://giantjson.com/docs/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "How to Diff Large JSON Files on Linux — Even Bigger Than RAM",
-                "item": "https://giantjson.com/docs/diff-large-json-files-linux/"
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "How do I diff two JSON files that are too big to fit in memory?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Use a diff tool that does not parse the inputs into RAM. gjxdiff memory-maps both files and keeps its working state in temporary files under a fixed memory budget, so input size is bounded by disk, not RAM. On an 8 GiB Linux container it compared a 1.36 GB-per-side pair in about 46 seconds, and with --memory-limit 512M the same multi-gigabyte pair still completed in 33-37 seconds using 41 MB of heap, with the coarser result clearly disclosed."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Why does json-diff time out or refuse large files?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "json-diff parses both documents fully into the Node.js heap and then compares the object trees. A parsed tree is many times larger than the file on disk, so memory and time grow with input size. On our test machine, json-diff 1.0.6 was correct on small files but took 2 min 46 s on a 2 MB pair, exceeded a 15-minute timeout on the 83-165 MB pairs, and refused an 837 MB input outright in 2.40 seconds with ERR_STRING_TOO_LONG — the same V8 string cap that stops jsondiffpatch. Scale, not correctness, is the problem."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What causes ERR_STRING_TOO_LONG when reading a big JSON file in Node.js?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "V8, the JavaScript engine in Node.js, caps a single string at roughly 512 MiB. readFileSync(path, \"utf8\") must return the whole file as one string, so it fails with ERR_STRING_TOO_LONG for files above that size no matter how much RAM the machine has. Any Node-based JSON diff tool that reads whole files this way inherits the limit; adding RAM does not help."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "How can I compare NDJSON files where the record order changed?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Pair records by an identity field instead of by position. gjxdiff autodetects a key field on its own, or you can force one with --key id; compound keys such as --key region,id are supported. With keyed pairing, reordered records are not reported as churn: an order-only difference produces zero change records and exit code 1."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I generate an RFC 6902 patch from very large JSON files?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. gjxdiff --patch changes.json a.json b.json writes an RFC 6902 JSON Patch that transforms A into B, built under the same memory budget as the diff itself, so it works on files bigger than RAM. If a correct patch cannot be proven — for example when an operation has no concrete RFC 6901 address — gjxdiff refuses with exit code 2 and writes no file rather than emitting a silently partial patch."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Does gjxdiff work on Windows or macOS?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. gjxdiff is Linux x86-64 only. It ships as a single static musl binary, so it runs on any x86-64 Linux distribution without dependencies, but there is no Windows or macOS build."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is gjxdiff open source?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "No. gjxdiff is distributed as a prebuilt binary. It is free for individuals and for organizations with fewer than 100 people, including their own CI and automation; automated use in larger organizations and embedding in commercial products require a commercial license. Free use requires the attribution line 'gjxdiff by Tibor Kovacs (Kotysoft)'. The full terms are in the LICENSE file in the GitHub repository."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is the jq normalize-and-diff recipe good enough for comparing JSON files?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Often, yes. Normalizing both files with jq -S, sorting, and running diff is genuinely useful, but it is not memory-light: the closing diff holds both normalized files, so the pipeline peaked at 193 MB on the 83 MB NDJSON pair and 2.0 GB on the 837 MB one, and a single-document JSON must additionally be held whole by jq (2.3 GB for a 165 MB document in our tests). Its two limits: the output is raw text lines rather than a structural report with paths, and jq preserves number literals, so representation-only differences such as 1.0 versus 1.00 are reported as changes even though the values are equal."
-                }
-            }
-        ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Diff Large JSON Files on Linux — Even Bigger Than RAM | GiantJSON Viewer+</title>
+<meta name="description" content="Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/docs/diff-large-json-files-linux/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/docs/diff-large-json-files-linux/">
+<meta property="og:title" content="How to Diff Large JSON Files on Linux — Even Bigger Than RAM">
+<meta property="og:description" content="Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Diff Large JSON Files on Linux — Even Bigger Than RAM">
+<meta name="twitter:description" content="Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="article:published_time" content="2026-08-04T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Diff large JSON files on Linux", "item": "https://giantjson.com/docs/diff-large-json-files-linux/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Diff Large JSON Files on Linux — Even Bigger Than RAM", "description": "Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-08-04", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/diff-large-json-files-linux/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
-
-<body class="docs-page">
-    <!-- Reading Progress Bar -->
-    <div class="docs-progress"></div>
-
-    <!-- Header -->
-    <header class="docs-header">
-        <div class="docs-header-inner">
-            <a href="../" class="docs-logo">
-                <img src="../../icon.png" alt="GiantJSON Viewer+" class="docs-logo-icon">
-                <span>GiantJSON</span>
-                <span class="docs-logo-divider">/</span>
-                <span class="docs-logo-text">Docs</span>
-            </a>
-
-            <div class="docs-search">
-                <input type="text" class="docs-search-input" placeholder="Search documentation..." aria-label="Search">
-            </div>
-
-            <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=header&utm_campaign=article"
-                class="docs-header-cta" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                </svg>
-                <span>Get the App</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="docs-main">
-        <div class="docs-article-layout">
-            <!-- Sidebar -->
-            <aside class="docs-sidebar">
-                <div class="docs-sidebar-title">On This Page</div>
-                <ul class="docs-toc">
-                    <!-- Auto-generated by docs.js -->
-                </ul>
-            </aside>
-
-            <!-- Article Content -->
-            <article class="docs-content">
-                <!-- Breadcrumbs -->
-                <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
-                    <a href="../../">Home</a>
-                    <span>/</span>
-                    <a href="../">Docs</a>
-                    <span>/</span>
-                    <span class="docs-breadcrumbs-current">How to Diff Large JSON Files on Linux</span>
-                </nav>
-
-                <!-- Article Header -->
-                <header class="docs-article-header">
-                    <h1>How to Diff Large JSON Files on Linux — Even Bigger Than RAM</h1>
-                    <div class="docs-article-meta">
-                        <span>12 min read</span>
-                        <span>Updated Aug 5, 2026</span>
-                    </div>
-                </header>
-
-
-                <!-- Article Body -->
-                <div class="docs-article-body">
-                    <p>Two NDJSON exports from the same pipeline, a day apart. A database dump before and after a
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/" aria-current="page">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=header&amp;utm_campaign=diff_large_json_files_linux&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dheader%26utm_campaign%3Ddiff_large_json_files_linux" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Guides and docs</a></li><li aria-current="page">Diff large JSON files on Linux</li></ol></nav>
+<article class="wrap article">
+<header class="article-head">
+<h1>How to Diff Large JSON Files on Linux — Even Bigger Than RAM</h1>
+<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 14 min read</p>
+</header>
+<div class="article-grid">
+<aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#why-large-json-diff-is-hard">Why Diffing Large JSON Files Breaks the Usual Tools</a></li><li><a href="#measured-at-scale">What Actually Happens at Scale, Measured</a></li><li><a href="#how-gjxdiff-works">How gjxdiff Works</a></li><li><a href="#how-to">Practical How-To</a></li><li><a href="#relationship">Where gjxdiff Comes From</a></li><li><a href="#faq">Frequently Asked Questions</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav></aside>
+<div class="prose">
+<p>Two NDJSON exports from the same pipeline, a day apart. A database dump before and after a
                         migration. An API snapshot that should be identical to yesterday's — but is it? At small
                         sizes, any JSON diff tool answers this question. Below 100 MB, some of them already stop
                         answering — and by a gigabyte, most have.</p>
@@ -325,7 +142,7 @@
                                 <td>1 min 11 s, text output only</td>
                             </tr>
                             <tr>
-                                <td>gjxdiff 0.8.1</td>
+                                <td>gjxdiff</td>
                                 <td>0.06 s</td>
                                 <td>1.5 s</td>
                                 <td>16.5 s</td>
@@ -372,8 +189,7 @@
 
                     <h3 id="gjxdiff-numbers">gjxdiff on the Same Files</h3>
 
-                    <p><a href="https://github.com/kotysoft/gjxdiff" target="_blank" rel="noopener">gjxdiff
-                        0.8.1</a>, cold runs on the same box. The first five rows ran under the same 6 GB cgroup
+                    <p><a href="https://github.com/kotysoft/gjxdiff" target="_blank" rel="noopener">gjxdiff</a>, cold runs on the same box. The first five rows ran under the same 6 GB cgroup
                         cap as the comparison table above; the 1.36 GB row ran without it. Uncapped control runs
                         of those five pairs produced byte-identical output, with times and peak memory within
                         noise of the capped runs, so the cap is not what shapes these numbers:</p>
@@ -432,8 +248,8 @@
                         as a move; jd and json-diff also surface all five, as a removal plus an unrelated
                         addition.</p>
 
-                    <div class="docs-callout">
-                        <div class="docs-callout-title">
+                    <div class="callout">
+                        <div class="callout-title">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                                 <path
                                     d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
@@ -581,10 +397,10 @@ gjxdiff --ignore '$.meta.generated_at' a.json b.json</code></pre>
 
                     <h2 id="relationship">Where gjxdiff Comes From</h2>
 
-                    <p>gjxdiff grew out of the diff feature of <a href="../../">GiantJSON Viewer+</a>, our Android
+                    <p>gjxdiff grew out of the diff feature of <a href="/">GiantJSON Viewer+</a>, our Android
                         viewer for multi-gigabyte JSON — the same problem, solved with the same conviction that file
                         size must not be bounded by RAM. If you need this comparison on a phone rather than a Linux
-                        box, see <a href="../compare-json-files-android/">How to Compare Two JSON Files on
+                        box, see <a href="/docs/compare-json-files-android/">How to Compare Two JSON Files on
                         Android</a>.</p>
 
                     <p>gjxdiff is free for individuals and for organizations under 100 people, including their own
@@ -673,48 +489,24 @@ gjxdiff --ignore '$.meta.generated_at' a.json b.json</code></pre>
                         rel="noopener">github.com/kotysoft/gjxdiff</a>.</p>
 
                     <!-- GitHub CTA -->
-                    <div class="docs-play-cta">
-                        <h3>Diff JSON Files Bigger Than RAM</h3>
-                        <p>gjxdiff is a single static binary for Linux x86-64 — free for individuals and
-                            organizations under 100 people.</p>
-                        <a href="https://github.com/kotysoft/gjxdiff" class="btn-primary" target="_blank"
-                            rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" />
-                            </svg>
-                            Get gjxdiff on GitHub
-                        </a>
-                    </div>
-                </div>
 
-                <!-- Article Navigation -->
-                <nav class="docs-article-nav">
-                    <a href="../" class="docs-article-nav-link">
-                        <span class="docs-article-nav-label">Back to</span>
-                        <span class="docs-article-nav-title">All Documentation</span>
-                    </a>
-                    <div></div>
-                </nav>
-            </article>
-        </div>
-    </main>
-
-    <!-- Mobile Sidebar Toggle -->
-    <button class="docs-sidebar-toggle" aria-label="Toggle table of contents">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-        </svg>
-    </button>
-
-    <!-- Footer -->
-    <footer class="docs-footer">
-        <p>&copy; 2025 <a href="../">GiantJSON Viewer+ Docs</a> by Kotysoft</p>
-        <p>All rights reserved</p>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="../docs.js"></script>
+<aside class="cta-box"><h2>Diff JSON Files Bigger Than RAM</h2><p>gjxdiff is a single static binary for Linux x86-64, free for individuals and organizations under 100 people.</p><a class="btn btn-primary" href="https://github.com/kotysoft/gjxdiff" rel="noopener">Get gjxdiff on GitHub</a></aside>
+<p class="back"><a href="/docs/">All guides and docs</a></p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=footer&amp;utm_campaign=diff_large_json_files_linux&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dfooter%26utm_campaign%3Ddiff_large_json_files_linux" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
-
 </html>

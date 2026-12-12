@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REST and GraphQL API client for Android | GiantJSON Viewer+</title>
+<meta name="description" content="Test REST and GraphQL APIs from an Android phone: all HTTP methods, OAuth 2.0 with PKCE, AWS Signature V4, environments, Postman collection and cURL import. GET requests are free.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/features/api-client/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/features/api-client/">
+<meta property="og:title" content="REST and GraphQL API client for Android">
+<meta property="og:description" content="Test REST and GraphQL APIs from an Android phone: all HTTP methods, OAuth 2.0 with PKCE, AWS Signature V4, environments, Postman collection and cURL import. GET requests are free.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="REST and GraphQL API client for Android">
+<meta name="twitter:description" content="Test REST and GraphQL APIs from an Android phone: all HTTP methods, OAuth 2.0 with PKCE, AWS Signature V4, environments, Postman collection and cURL import. GET requests are free.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://giantjson.com/features/"}, {"@type": "ListItem", "position": 3, "name": "API client", "item": "https://giantjson.com/features/api-client/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/" aria-current="page">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=header&amp;utm_campaign=api_client&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dheader%26utm_campaign%3Dapi_client" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li aria-current="page">API client</li></ol></nav>
+<div class="content">
+<section class="page-hero"><div class="wrap page-hero-grid">
+<div>
+<span class="eyebrow">API Client</span>
+<h1>A REST and GraphQL client on your Android phone</h1>
+<p class="lead">GiantJSON Viewer+ includes an API client for the moments when the laptop is not there: check an endpoint, replay a failing request, fetch an export. It handles real authentication, imports Postman collections and cURL commands, and saves each response to a file, so even a very large one opens in the JSON viewer.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=api_client&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dapi_client" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
+<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+</div>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/api-client-540.webp" srcset="/assets/img/shots/api-client-540.webp 540w, /assets/img/shots/api-client-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="API Client with a GET request to a public test API: 200 OK in 682 ms, collapsible sections for headers, auth, variables, settings, network metrics and 22 response headers, and a 5.5 KB body preview" fetchpriority="high"></div></figure>
+</div></section>
+<div class="wrap">
+
+<dl class="facts">
+<div><dt>Methods</dt><dd>GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS, GraphQL</dd></div>
+<div><dt>Auth</dt><dd>Basic, Bearer, API key, OAuth 2.0 (PKCE), AWS SigV4</dd></div>
+<div><dt>Free</dt><dd>GET requests<small>With every auth type, variables, collections, history</small></dd></div>
+<div><dt>PRO</dt><dd>Every other method</dd></div>
+</dl>
+
+<section>
+<h2>What it does</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Body</th><td>JSON, text, form, multipart form fields, binary file, GraphQL with separate query and variables editors. JSON and text bodies can be streamed from a file.</td></tr>
+<tr><th>Authentication</th><td>Basic, Bearer (the token is decoded and its expiry shown), API key in a header or the query, OAuth 2.0 Authorization Code with PKCE with Get Token and Refresh, AWS Signature V4 with region, service and optional session token.</td></tr>
+<tr><th>Variables</th><td><code>{{name}}</code> anywhere, filled from the request and the active environment. A badge counts the ones still unresolved.</td></tr>
+<tr><th>Postman</th><td>Import and export collections and environments (up to 10 MB). Imported collections are read-only: load a request into the editor to use it. Scripts are skipped, because the app does not run scripts.</td></tr>
+<tr><th>cURL</th><td>Import a cURL command; export a request as cURL with the variables filled in.</td></tr>
+<tr><th>History</th><td>The last 100 requests, plus saved requests by name.</td></tr>
+<tr><th>Response</th><td>Status with a plain explanation, time, network metrics (DNS, connect, TLS, first byte, download), headers, a preview of the body. Then open it in the viewer, view it as text or save it.</td></tr>
+<tr><th>Settings</th><td>Connect, read and write timeouts from 1 to 300 seconds; follow redirects.</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>What it does not do</h2>
+<ul>
+<li>No pre-request or test scripts</li>
+<li>No WebSocket client, no OpenAPI import</li>
+<li>No proxy settings, no client certificates; self-signed certificates are not trusted</li>
+<li>No cloud sync or team workspace: everything stays on the device</li>
+</ul>
+<p>It is a capable client inside a JSON tool, not a replacement for a desktop API platform.</p>
+</section>
+
+<section>
+<h2>Works with the rest of the app</h2>
+<ul>
+<li>A JSON or NDJSON response opens in the <a href="/features/large-json-viewer/">viewer</a>, where you can filter, export and compare it.</li>
+<li>A request from a <a href="/features/har-analyzer/">HAR recording</a> can be cloned into the client and sent again (PRO).</li>
+<li>The <a href="/features/developer-tools/">Mock API server</a> turns the phone into the other side of the conversation.</li>
+</ul>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>How do I test a REST API from my Android phone?</h3>
+<p>Open + &rsaquo; API Client in GiantJSON Viewer+, choose the method, type the URL, add headers, authentication and a body if needed, and tap Send. GET is free; other methods need PRO.</p>
+<h3>Can I import a Postman collection on Android?</h3>
+<p>Yes. The Collections screen imports Postman collection files and the Environments screen imports environment files, up to 10 MB each.</p>
+<h3>Does it support OAuth 2.0 and AWS Signature V4?</h3>
+<p>Yes: OAuth 2.0 Authorization Code with PKCE including refresh, and AWS Signature V4 with an optional session token.</p>
+<h3>What happens with a very large response?</h3>
+<p>It is written to a file while it downloads, with progress and speed, and then opens in the viewer like any other large file. Downloaded responses are removed after 24 hours unless you save them.</p>
+</section>
+
+<section>
+<h2>Related</h2>
+<ul class="plain-list">
+<li><a href="/docs/api-client-android/">Guide: how to test REST and GraphQL APIs on Android</a></li>
+<li><a href="/features/har-analyzer/">HAR analyzer</a></li>
+</ul>
+</section>
+</div>
+</div>
+
+<section class="band">
+<div class="wrap">
+<h2>Get GiantJSON Viewer+</h2>
+<p>Free to install, no ads, no account. Opening and viewing files of any size is free.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=cta&amp;utm_campaign=api_client&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcta%26utm_campaign%3Dapi_client" target="_blank" rel="noopener" data-play="cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a> <a class="btn" href="/pricing/">Free vs PRO</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=footer&amp;utm_campaign=api_client&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter%26utm_campaign%3Dapi_client" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two JSON files on Android: structural JSON diff | GiantJSON Viewer+</title>
+<meta name="description" content="Compare two JSON or NDJSON files on Android with a structural diff: formatting and key order are ignored, list items are paired by key, changes are grouped into patterns. Works on files larger than memory.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/features/compare-json/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/features/compare-json/">
+<meta property="og:title" content="Compare two JSON files on Android: structural JSON diff">
+<meta property="og:description" content="Compare two JSON or NDJSON files on Android with a structural diff: formatting and key order are ignored, list items are paired by key, changes are grouped into patterns. Works on files larger than memory.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compare two JSON files on Android: structural JSON diff">
+<meta name="twitter:description" content="Compare two JSON or NDJSON files on Android with a structural diff: formatting and key order are ignored, list items are paired by key, changes are grouped into patterns. Works on files larger than memory.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://giantjson.com/features/"}, {"@type": "ListItem", "position": 3, "name": "Compare JSON files", "item": "https://giantjson.com/features/compare-json/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/" aria-current="page">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=header&amp;utm_campaign=compare_json&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dheader%26utm_campaign%3Dcompare_json" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features/">Features</a></li><li aria-current="page">Compare JSON files</li></ol></nav>
+<div class="content">
+<section class="page-hero"><div class="wrap page-hero-grid">
+<div>
+<span class="eyebrow">Compare Files</span>
+<h1>Compare two JSON files and see what really changed</h1>
+<p class="lead">Compare Files is a structural JSON diff for Android. It compares the data, not the lines: formatting and key order never count as changes, records are paired by a key field such as <code>id</code> even when the list was reordered, and thousands of similar changes are shown as a few patterns. Both files are streamed from disk, so they can be larger than the phone's memory.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=compare_json&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dcompare_json" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
+<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+</div>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/compare-summary-540.webp" srcset="/assets/img/shots/compare-summary-540.webp 540w, /assets/img/shots/compare-summary-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Comparison report of orders.json and orders-updated.json: matched by id automatically, most changes follow 5 patterns, 299 changes in 7 groups, 72 percent changed, 18 percent added and 10 percent removed, with before and after values" fetchpriority="high"></div></figure>
+</div></section>
+<div class="wrap">
+
+<dl class="facts">
+<div><dt>Compares</dt><dd>JSON and NDJSON / JSONL</dd></div>
+<div><dt>Reports</dt><dd>Added, removed, changed, moved<small>By path, with old and new values</small></dd></div>
+<div><dt>Free</dt><dd>Both files 1 MB or smaller</dd></div>
+<div><dt>PRO</dt><dd>Larger files<small>The report itself is never locked</small></dd></div>
+</dl>
+
+<section>
+<h2>Why a line diff is the wrong tool for JSON</h2>
+<p>These two documents hold the same data. A text diff marks every line; a structural diff reports no difference.</p>
+<div class="code-pair">
+<figure><pre><code>{
+  <span class="j-k">"id"</span>: <span class="j-n">7</span>,
+  <span class="j-k">"name"</span>: <span class="j-s">"Ada"</span>,
+  <span class="j-k">"total"</span>: <span class="j-n">1.0</span>
+}</code></pre><figcaption>File A, pretty-printed</figcaption></figure>
+<figure><pre><code>{<span class="j-k">"total"</span>:<span class="j-n">1.00</span>,<span class="j-k">"name"</span>:<span class="j-s">"Ada"</span>,<span class="j-k">"id"</span>:<span class="j-n">7</span>}</code></pre><figcaption>File B, minified, keys in another order, the number written differently</figcaption></figure>
+</div>
+<p>The same happens when an export lists its records in a different order: a line diff shows thousands of deletions and additions where three records were edited.</p>
+</section>
+
+<section>
+<h2>How to compare two JSON files on Android</h2>
+<ol class="steps">
+<li>Open <strong>+ &rsaquo; Tools &rsaquo; Compare Files</strong>, or choose <em>Compare with&hellip;</em> in the menu of an open file.</li>
+<li>Pick file A and file B. The format is detected automatically.</li>
+<li>Leave the settings on automatic, or adjust them (below), and tap <strong>COMPARE</strong>.</li>
+<li>Read the summary, then open <strong>ALL CHANGES</strong> for the complete list.</li>
+</ol>
+<div class="shots">
+<figure class="phone"><div class="device"><img src="/assets/img/shots/compare-setup-540.webp" srcset="/assets/img/shots/compare-setup-540.webp 540w, /assets/img/shots/compare-setup-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Compare Files with orders.json as A and orders-updated.json as B, both 3.4 MB: match list items Automatic, compare only a part Off, ignore fields Off, comparison mode Smart" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/compare-changes-540.webp" srcset="/assets/img/shots/compare-changes-540.webp 540w, /assets/img/shots/compare-changes-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="All Changes list: chips for ALL 299, ADD 55, DEL 30, CHG 214 and MOV 0, and seven groups by path such as $.orders[*].status with 126 changes" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/compare-peek-540.webp" srcset="/assets/img/shots/compare-peek-540.webp 540w, /assets/img/shots/compare-peek-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Peek panel for a changed row in file B: order 100043 with the changed status line highlighted, and its byte range" loading="lazy" decoding="async"></div></figure>
+</div>
+</section>
+
+<section>
+<h2>Settings that decide what counts as a change</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Use it when</th></tr></thead>
+<tbody>
+<tr><th>Match list items</th><td>Lists are paired by a key field found automatically (<code>id</code>, <code>sku</code>, <code>uuid</code>&hellip;). Force a key for all lists, pin one per list, or switch to position only.</td></tr>
+<tr><th>Ignore fields</th><td>Every record differs because of <code>updated_at</code> or a trace id. Ignored differences are hidden but still counted in the report.</td></tr>
+<tr><th>Compare only a part</th><td>Only one branch matters, for example <code>$.data.items</code>. Everything outside it is skipped in both files.</td></tr>
+<tr><th>Exact text mode</th><td>You want to know whether two files are written the same, so that <code>1.0</code> and <code>1.00</code> count as different.</td></tr>
+</tbody></table></div>
+<p>The report always states which list was matched by which field, how many differences were hidden and which part was compared, so a filtered report never looks like a clean one.</p>
+</section>
+
+<section>
+<h2>The report</h2>
+<ul>
+<li>A summary page with a verdict such as <em>Most changes follow 5 patterns</em>, and cards with real before and after values</li>
+<li>The full list, filtered by kind: added, removed, changed, moved; a map strip to jump around</li>
+<li>Tap a row for the change in its surrounding text; long press to copy its path or source position</li>
+<li>Export as Markdown or NDJSON, or save the whole report as one <code>.gjreport.zip</code> file that reopens later without the original files</li>
+<li>Identical files and files that differ only in formatting are reported as such</li>
+</ul>
+</section>
+
+<section>
+<h2>Large files</h2>
+<p>Both files are scanned once into compact caches on disk and compared from there, so the tool is not bound by RAM, and a repeated comparison is fast. On a Samsung Galaxy S23 Ultra, a pair of 2 GB files with 50,000 added records was compared in about 10 seconds, and memory stayed below 400 MB. The method and the remaining numbers are in the guide: <a href="/docs/compare-json-files-android/">How to compare two JSON files on Android</a>.</p>
+<p>It compares; it does not merge, and it does not write a JSON Patch. For a patch from files larger than RAM on Linux there is <a href="/docs/json-patch-large-files/">gjxdiff</a>, a separate command-line tool by the same developer.</p>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>How do I compare two JSON files on Android?</h3>
+<p>In GiantJSON Viewer+ open + &rsaquo; Tools &rsaquo; Compare Files, pick the two files and tap COMPARE. The result is a structural diff that ignores formatting and key order.</p>
+<h3>Can I compare JSON arrays whose items are in a different order?</h3>
+<p>Yes. List items are paired by a key field that is detected automatically or that you name, so a reordered list is not reported as changed.</p>
+<h3>Can I ignore fields such as updated_at?</h3>
+<p>Yes, with Ignore fields: by name everywhere, or by path in one place. The report says how many differences were hidden.</p>
+<h3>Is it free?</h3>
+<p>For files up to 1 MB each. Larger files need PRO.</p>
+</section>
+
+<section>
+<h2>Related</h2>
+<ul class="plain-list">
+<li><a href="/docs/compare-json-files-android/">Guide: how to compare two JSON files on Android</a>, with desktop and command-line alternatives</li>
+<li><a href="/docs/compare-ndjson-files/">How to compare NDJSON files when the record order changed</a></li>
+<li><a href="/docs/diff-large-json-files-linux/">gjxdiff: diff large JSON files on Linux</a></li>
+<li><a href="/features/json-editor/">Edit Mode</a>, to make the change you found</li>
+</ul>
+</section>
+</div>
+</div>
+
+<section class="band">
+<div class="wrap">
+<h2>Get GiantJSON Viewer+</h2>
+<p>Free to install, no ads, no account. Opening and viewing files of any size is free.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=cta&amp;utm_campaign=compare_json&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dcta%26utm_campaign%3Dcompare_json" target="_blank" rel="noopener" data-play="cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a> <a class="btn" href="/pricing/">Free vs PRO</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=footer&amp;utm_campaign=compare_json&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter%26utm_campaign%3Dcompare_json" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

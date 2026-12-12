@@ -1,223 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>Convert JSON to CSV on Android: The Secure Offline Way - GiantJSON Viewer+ Docs</title>
-    <meta name="title" content="Convert JSON to CSV on Android: The Secure Offline Way - GiantJSON Viewer+ Docs">
-    <meta name="description"
-        content="Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.">
-    <meta name="keywords"
-        content="JSON to CSV, convert JSON excel, JSON export Android, offline JSON converter, secure data export">
-    <meta name="author" content="Kotysoft">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://giantjson.com/docs/json-to-csv-export/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://giantjson.com/docs/json-to-csv-export/">
-    <meta property="og:title" content="Convert JSON to CSV on Android: The Secure Offline Way">
-    <meta property="og:description"
-        content="Export JSON arrays to CSV format on your Android phone without uploading data to external services.">
-    <meta property="og:image" content="https://giantjson.com/icon.png">
-    <meta property="article:published_time" content="2026-01-11T00:00:00Z">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://giantjson.com/docs/json-to-csv-export/">
-    <meta property="twitter:title" content="Convert JSON to CSV on Android: The Secure Offline Way">
-    <meta property="twitter:description"
-        content="Export JSON arrays to CSV format on your Android phone without uploading data to external services.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../docs.css">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-NNVRGYSSNQ');
-    </script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Convert JSON to CSV on Android: The Secure Offline Way",
-        "description": "Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.",
-        "image": "https://giantjson.com/icon.png",
-        "author": {
-            "@type": "Organization",
-            "name": "Kotysoft"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "GiantJSON Viewer+",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://giantjson.com/icon.png"
-            }
-        },
-        "datePublished": "2026-01-11",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https://giantjson.com/docs/json-to-csv-export/"
-        }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://giantjson.com/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Documentation",
-                "item": "https://giantjson.com/docs/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Convert JSON to CSV on Android",
-                "item": "https://giantjson.com/docs/json-to-csv-export/"
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "How do I convert JSON to CSV on Android without uploading my data?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "GiantJSON Viewer+ can export JSON arrays to CSV entirely offline. Navigate to the array in the browser view, select Export Subset, and choose CSV. The entire conversion runs on your device — no data is sent to any server."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can I convert large JSON files to CSV on my phone?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. GiantJSON Viewer+ uses a streaming Rust engine for CSV export, which processes the file in chunks with constant memory usage. This allows exporting large arrays from multi-gigabyte JSON files without running out of memory."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What JSON structures can be exported to CSV?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "CSV export works best with JSON arrays of objects that have consistent keys — like database records or API response arrays. Deeply nested or irregularly structured JSON does not map directly to CSV rows and columns."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Does GiantJSON Viewer+ support SQL export?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. GiantJSON Viewer+ can export JSON arrays to SQL INSERT statements for MySQL, PostgreSQL, SQLite, SQL Server, Oracle, and MariaDB. The export auto-detects column types and can include a CREATE TABLE statement."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Is JSON to CSV conversion free in GiantJSON Viewer+?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "CSV and SQL export are Pro features in GiantJSON Viewer+. The app is free to download and the viewer is fully functional without a subscription."
-                }
-            }
-        ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert JSON to CSV on Android: The Secure Offline Way | GiantJSON Viewer+</title>
+<meta name="description" content="Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/docs/json-to-csv-export/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/docs/json-to-csv-export/">
+<meta property="og:title" content="Convert JSON to CSV on Android: The Secure Offline Way">
+<meta property="og:description" content="Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert JSON to CSV on Android: The Secure Offline Way">
+<meta name="twitter:description" content="Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="article:published_time" content="2026-01-11T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Convert JSON to CSV on Android", "item": "https://giantjson.com/docs/json-to-csv-export/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Convert JSON to CSV on Android: The Secure Offline Way", "description": "Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-11", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/json-to-csv-export/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
-
-<body class="docs-page">
-    <!-- Reading Progress Bar -->
-    <div class="docs-progress"></div>
-
-    <!-- Header -->
-    <header class="docs-header">
-        <div class="docs-header-inner">
-            <a href="../" class="docs-logo">
-                <img src="../../icon.png" alt="GiantJSON Viewer+" class="docs-logo-icon">
-                <span>GiantJSON</span>
-                <span class="docs-logo-divider">/</span>
-                <span class="docs-logo-text">Docs</span>
-            </a>
-
-            <div class="docs-search">
-                <input type="text" class="docs-search-input" placeholder="Search documentation..." aria-label="Search">
-            </div>
-
-            <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=header&utm_campaign=json_to_csv"
-                class="docs-header-cta" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                </svg>
-                <span>Get the App</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="docs-main">
-        <div class="docs-article-layout">
-            <!-- Sidebar -->
-            <aside class="docs-sidebar">
-                <div class="docs-sidebar-title">On This Page</div>
-                <ul class="docs-toc">
-                    <!-- Auto-generated by docs.js -->
-                </ul>
-            </aside>
-
-            <!-- Article Content -->
-            <article class="docs-content">
-                <!-- Breadcrumbs -->
-                <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
-                    <a href="../../">Home</a>
-                    <span>/</span>
-                    <a href="../">Docs</a>
-                    <span>/</span>
-                    <span class="docs-breadcrumbs-current">Convert JSON to CSV on Android</span>
-                </nav>
-
-                <!-- Article Header -->
-                <header class="docs-article-header">
-                    <h1>Convert JSON to CSV on Android: The Secure Offline Way</h1>
-                    <div class="docs-article-meta">
-                        <span>6 min read</span>
-                        <span>Updated Jan 11, 2026</span>
-                    </div>
-                </header>
-
-                <!-- Article Body -->
-                <div class="docs-article-body">
-                    <p>You've received a large JSON file containing thousands of records. Maybe it's customer data
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/" aria-current="page">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=header&amp;utm_campaign=json_to_csv_export&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dheader%26utm_campaign%3Djson_to_csv_export" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Guides and docs</a></li><li aria-current="page">Convert JSON to CSV on Android</li></ol></nav>
+<article class="wrap article">
+<header class="article-head">
+<h1>Convert JSON to CSV on Android: The Secure Offline Way</h1>
+<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 6 min read</p>
+</header>
+<div class="article-grid">
+<aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#when-conversion-makes-sense">When JSON-to-CSV Conversion Makes Sense</a></li><li><a href="#desktop-approach">The Desktop Approach: Scripts and Command-Line Tools</a></li><li><a href="#online-converters">Online Converters: Convenient but Consider the Trade-offs</a></li><li><a href="#mobile-landscape">The Mobile Landscape</a></li><li><a href="#surgical-precision">Surgical Precision: The Export Subset Approach</a></li><li><a href="#what-about-excel">What About Excel?</a></li><li><a href="#offline-security">Security: Offline-First Processing</a></li><li><a href="#giant-json-export">How GiantJSON Viewer+ Handles Export</a></li><li><a href="#when-this-works">When This Approach Works</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#questions">Questions and answers</a></li></ol></nav><aside class="related"><span>In the app</span><a href="/features/json-to-csv-sql/">Filter and export</a><p>Build filters without a query language, then export the matches as JSON, JSONL, CSV or SQL, offline.</p></aside></aside>
+<div class="prose">
+<p>You've received a large JSON file containing thousands of records. Maybe it's customer data
                         from an API, transaction logs, or a data export from a web service. You need to get this into
                         a spreadsheet format for analysis. On a desktop, you'd reach for a quick script or an online
                         converter. But what if you're on your phone? What if the data is sensitive?</p>
@@ -250,8 +92,8 @@
                     <p><em>Nested objects, arrays inside objects, and mixed structures don't have a natural tabular
                             representation.</em></p>
 
-                    <div class="docs-callout">
-                        <div class="docs-callout-title">
+                    <div class="callout">
+                        <div class="callout-title">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                                 <path
                                     d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
@@ -344,8 +186,8 @@ df.to_csv('output.csv', index=False)</code></pre>
                             tabular</li>
                     </ul>
 
-                    <div class="docs-callout docs-callout-tip">
-                        <div class="docs-callout-title">
+                    <div class="callout callout-tip">
+                        <div class="callout-title">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
                                 <path
                                     d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z" />
@@ -385,7 +227,7 @@ df.to_csv('output.csv', index=False)</code></pre>
                                 Fair point. If you're truly paranoid: install the app on a burner phone, enable PRO mode
                                 while online (CSV export is a PRO feature), then disable all network connections, export
                                 your CSV, and factory reset the device afterward. It will work perfectly. We're not
-                                offended—we respect the commitment to security.</em> 😊</small></p>
+                                offended—we respect the commitment to security.</em></small></p>
 
                     <h2 id="giant-json-export">How GiantJSON Viewer+ Handles Export</h2>
 
@@ -393,10 +235,10 @@ df.to_csv('output.csv', index=False)</code></pre>
                         to an array containing objects with consistent structure, the app offers:</p>
 
                     <ul>
-                        <li><strong>CSV Export</strong>: Tabular format with configurable flattening depth for nested
-                            objects</li>
-                        <li><strong>SQL Export</strong>: INSERT statements for direct database import (SQLite, MySQL,
-                            PostgreSQL)</li>
+                        <li><strong>CSV Export</strong>: Tabular format with a comma, semicolon or tab delimiter and configurable flattening depth
+                            for nested objects</li>
+                        <li><strong>SQL Export</strong>: INSERT statements for direct database import (MySQL / MariaDB,
+                            PostgreSQL, SQLite, SQL Server, Oracle)</li>
                         <li><strong>JSON Export</strong>: Pretty-printed, minified, or NDJSON formats with optional
                             key filtering</li>
                     </ul>
@@ -408,7 +250,7 @@ df.to_csv('output.csv', index=False)</code></pre>
                     <p><strong>Key features:</strong></p>
 
                     <ul>
-                        <li><strong>Column selection</strong>: Choose which fields to include in the export</li>
+                        <li><strong>Column selection</strong>: Choose which fields to include in the export, rename them, or mask their values</li>
                         <li><strong>Depth control</strong>: Flatten nested objects to a specified depth, or export
                             full hierarchy</li>
                         <li><strong>Filtered export</strong>: Apply filters first, then export only matching records
@@ -445,48 +287,40 @@ df.to_csv('output.csv', index=False)</code></pre>
                     <p>For quick conversions of tabular JSON data on your phone, with complete privacy, the Export
                         Subset approach offers a practical solution.</p>
 
-                    <!-- Google Play CTA -->
-                    <div class="docs-play-cta">
-                        <h3>Export JSON to CSV Securely on Android</h3>
-                        <p>Try GiantJSON Viewer+ free and export your data without uploading it anywhere.</p>
-                        <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=article_cta&utm_campaign=json_to_csv"
-                            class="btn-primary" target="_blank" rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                            </svg>
-                            Get GiantJSON Viewer+
-                        </a>
-                    </div>
-                </div>
+<h2 id="questions">Questions and answers</h2>
 
-                <!-- Article Navigation -->
-                <nav class="docs-article-nav">
-                    <a href="../" class="docs-article-nav-link">
-                        <span class="docs-article-nav-label">Back to</span>
-                        <span class="docs-article-nav-title">All Documentation</span>
-                    </a>
-                    <div></div>
-                </nav>
-            </article>
-        </div>
-    </main>
+<h3>How do I convert JSON to CSV on Android without uploading my data?</h3>
+<p>GiantJSON Viewer+ can export JSON arrays to CSV entirely offline. Navigate to the array in Browser Mode, tap the export button and choose CSV. The entire conversion runs on your device — no data is sent to any server.</p>
 
-    <!-- Mobile Sidebar Toggle -->
-    <button class="docs-sidebar-toggle" aria-label="Toggle table of contents">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
-        </svg>
-    </button>
+<h3>Can I convert large JSON files to CSV on my phone?</h3>
+<p>Yes. GiantJSON Viewer+ uses a streaming Rust engine for CSV export, which processes the file in chunks with constant memory usage. This allows exporting large arrays from multi-gigabyte JSON files without running out of memory.</p>
 
-    <!-- Footer -->
-    <footer class="docs-footer">
-        <p>&copy; 2025 <a href="../">GiantJSON Viewer+ Docs</a> by Kotysoft</p>
-        <p>All rights reserved</p>
-    </footer>
+<h3>What JSON structures can be exported to CSV?</h3>
+<p>CSV export works best with JSON arrays of objects that have consistent keys — like database records or API response arrays. Deeply nested or irregularly structured JSON does not map directly to CSV rows and columns.</p>
 
-    <!-- Scripts -->
-    <script src="../docs.js"></script>
+<h3>Does GiantJSON Viewer+ support SQL export?</h3>
+<p>Yes. GiantJSON Viewer+ can export JSON arrays to SQL INSERT statements for MySQL / MariaDB, PostgreSQL, SQLite, SQL Server and Oracle. The export auto-detects column types and can include a CREATE TABLE statement.</p>
+
+<h3>Is JSON to CSV conversion free in GiantJSON Viewer+?</h3>
+<p>CSV and SQL export are Pro features in GiantJSON Viewer+. The app is free to download and the viewer is fully functional without a subscription.</p>
+
+<aside class="cta-box"><h2>Export JSON to CSV Securely on Android</h2><p>GiantJSON Viewer+ is free to install. Export is a PRO feature and runs on the device: your data is not uploaded anywhere.</p><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=article_cta&amp;utm_campaign=json_to_csv_export&amp;referrer=utm_source%3Ddocs%26utm_medium%3Darticle_cta%26utm_campaign%3Djson_to_csv_export" target="_blank" rel="noopener" data-play="article_cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></aside>
+<p class="back"><a href="/docs/">All guides and docs</a></p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=footer&amp;utm_campaign=json_to_csv_export&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dfooter%26utm_campaign%3Djson_to_csv_export" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
-
 </html>

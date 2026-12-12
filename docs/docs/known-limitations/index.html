@@ -1,628 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>Known Limitations — GiantJSON Viewer+ | JSON File Size Limits, Format Support</title>
-    <meta name="title" content="Known Limitations — GiantJSON Viewer+ | JSON File Size Limits, Format Support">
-    <meta name="description"
-        content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.">
-    <meta name="keywords"
-        content="JSON viewer limits, large JSON limitations, JSON file size limit, mobile JSON viewer, CBOR limitations, MessagePack viewer, binary JSON limits, JSON nesting depth, mobile JSON file size limit">
-    <meta name="author" content="Kotysoft">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://giantjson.com/docs/known-limitations/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://giantjson.com/docs/known-limitations/">
-    <meta property="og:title" content="Known Limitations — GiantJSON Viewer+">
-    <meta property="og:description"
-        content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.">
-    <meta property="og:image" content="https://giantjson.com/icon.png">
-    <meta property="article:published_time" content="2026-01-13T00:00:00Z">
-    <meta property="article:modified_time" content="2026-03-01T00:00:00Z">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://giantjson.com/docs/known-limitations/">
-    <meta property="twitter:title" content="Known Limitations — GiantJSON Viewer+">
-    <meta property="twitter:description"
-        content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../docs.css">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-NNVRGYSSNQ');
-    </script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Known Limitations",
-        "description": "Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats, structure mode analysis, and what the app doesn't do.",
-        "image": "https://giantjson.com/icon.png",
-        "author": {
-            "@type": "Organization",
-            "name": "Kotysoft"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "GiantJSON Viewer+",
-            "logo": {
-                "@type": "ImageObject",
-                "url": "https://giantjson.com/icon.png"
-            }
-        },
-        "datePublished": "2026-01-13",
-        "dateModified": "2026-03-01",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "https://giantjson.com/docs/known-limitations/"
-        }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://giantjson.com/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Documentation",
-                "item": "https://giantjson.com/docs/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": "Known Limitations",
-                "item": "https://giantjson.com/docs/known-limitations/"
-            }
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": "What is the maximum file size GiantJSON Viewer+ can open?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "GiantJSON Viewer+ supports files up to 1 TB. The internal index format uses 40-bit offsets which cap at 1 terabyte. For practical purposes, file size is limited by available device storage. Users have successfully indexed files over 100 GB."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Does GiantJSON Viewer+ support CBOR and MessagePack binary formats?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. GiantJSON Viewer+ automatically detects CBOR and MessagePack files and transcodes them to JSON on first open using a streaming Rust converter with constant memory usage. The converted JSON is cached locally so subsequent opens skip the conversion."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What file formats does GiantJSON Viewer+ NOT support?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "GiantJSON Viewer+ does not support XML, YAML, or TOML. Supported formats are JSON, NDJSON/JSONL, HAR, CBOR, MessagePack, and Markdown. The API client does not support WebSocket connections or Swagger/OpenAPI spec import."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "Can GiantJSON Viewer+ open JSON files larger than available RAM?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes. The streaming architecture uses constant memory regardless of file size — approximately 150 MB peak during indexing for both a 100 MB file and a 50 GB file. Files are accessed directly from storage, so available RAM does not limit which files can be opened."
-                }
-            },
-            {
-                "@type": "Question",
-                "name": "What is the maximum JSON nesting depth GiantJSON Viewer+ can handle?",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "GiantJSON Viewer+ supports JSON structures up to 255 levels deep. This limit prevents stack overflow during parsing. Real-world JSON files rarely exceed 10-15 levels of nesting, so this limit is effectively never reached in practice."
-                }
-            }
-        ]
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known Limitations | GiantJSON Viewer+</title>
+<meta name="description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/docs/known-limitations/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/docs/known-limitations/">
+<meta property="og:title" content="Known Limitations">
+<meta property="og:description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Known Limitations">
+<meta name="twitter:description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="article:published_time" content="2026-01-13T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Known limitations", "item": "https://giantjson.com/docs/known-limitations/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Known Limitations", "description": "Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-13", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/known-limitations/"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
-
-<body class="docs-page">
-    <!-- Reading Progress Bar -->
-    <div class="docs-progress"></div>
-
-    <!-- Header -->
-    <header class="docs-header">
-        <div class="docs-header-inner">
-            <a href="../" class="docs-logo">
-                <img src="../../icon.png" alt="GiantJSON Viewer+" class="docs-logo-icon">
-                <span>GiantJSON</span>
-                <span class="docs-logo-divider">/</span>
-                <span class="docs-logo-text">Docs</span>
-            </a>
-
-            <div class="docs-search">
-                <input type="text" class="docs-search-input" placeholder="Search documentation..." aria-label="Search">
-            </div>
-
-            <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=header&utm_campaign=article"
-                class="docs-header-cta" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                </svg>
-                <span>Get the App</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="docs-main">
-        <div class="docs-article-layout">
-            <!-- Sidebar -->
-            <aside class="docs-sidebar">
-                <div class="docs-sidebar-title">On This Page</div>
-                <ul class="docs-toc">
-                    <!-- Auto-generated by docs.js -->
-                </ul>
-            </aside>
-
-            <!-- Article Content -->
-            <article class="docs-content">
-                <!-- Breadcrumbs -->
-                <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
-                    <a href="../../">Home</a>
-                    <span>/</span>
-                    <a href="../">Docs</a>
-                    <span>/</span>
-                    <span class="docs-breadcrumbs-current">Known Limitations</span>
-                </nav>
-
-                <!-- Article Header -->
-                <header class="docs-article-header">
-                    <h1>Known Limitations</h1>
-                    <div class="docs-article-meta">
-                        <span>6 min read</span>
-                        <span>Updated Mar 1, 2026</span>
-                    </div>
-                </header>
-
-                <!-- Article Body -->
-                <div class="docs-article-body">
-                    <p>GiantJSON Viewer+ is built to handle files that crash other apps. It uses memory mapping,
-                        native code, and a structural index to navigate multi-gigabyte JSON files on mobile devices
-                        with constant memory usage.</p>
-
-                    <p>But every system has boundaries. This article explains what those boundaries are, when you
-                        might encounter them, and what to do if a limitation affects your workflow.</p>
-
-                    <div class="docs-callout docs-callout-tip">
-                        <div class="docs-callout-title">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                                <path
-                                    d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z" />
-                            </svg>
-                            Good news
-                        </div>
-                        <p>For the vast majority of real-world JSON files, you'll never hit these limits.</p>
-                    </div>
-
-                    <h2 id="architectural-limits">Architectural Limits</h2>
-
-                    <p>The app's index format (v3) defines several hard limits that ensure stability on mobile
-                        devices:</p>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Limit</th>
-                                <th>Value</th>
-                                <th>What it means</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>Maximum file size</strong></td>
-                                <td>1 TB</td>
-                                <td>Files larger than 1 terabyte cannot be indexed. The internal offset format uses 40
-                                    bits, which caps at 1 TB.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Maximum nesting depth</strong></td>
-                                <td>255 levels</td>
-                                <td>JSON structures nested more than 255 levels deep will trigger an early exit. This
-                                    prevents stack overflow during parsing.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Maximum node count</strong></td>
-                                <td>~4.3 billion</td>
-                                <td>The index uses 32-bit node addressing. Files with more than 4.3 billion objects and
-                                    arrays cannot be fully indexed.</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Maximum children per container</strong></td>
-                                <td>~4.3 billion</td>
-                                <td>Any single object or array can contain up to 4.3 billion items.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <h3 id="will-you-hit-these-limits">Will you hit these limits?</h3>
-
-                    <p>Almost certainly not. A 1 TB JSON file would be exceptional even in enterprise data processing.
-                        Nesting depth of 255 is far beyond any practical data structure (most APIs nest 3-10 levels
-                        deep). And 4.3 billion nodes would require an extraordinarily large file.</p>
-
-                    <p>These limits exist as guardrails for system stability, not as practical constraints.</p>
-
-                    <h2 id="structure-mode">Structure Mode: Configurable Analysis</h2>
-
-                    <p>When you view a file in <strong>Structure Mode</strong> (the tree view), the app analyzes the
-                        JSON to show you a collapsible schema. All analysis parameters are configurable from the
-                        Settings screen.</p>
-
-                    <h3 id="how-it-works">How it works</h3>
-
-                    <ol>
-                        <li><strong>Arrays</strong>: The engine samples elements from each array to determine the type
-                            pattern. Default: <strong>1,000 elements</strong>, configurable from 10 to 1 million.</li>
-                        <li><strong>Objects</strong>: All keys are displayed, but type inference is based on the sampled
-                            values. If a key sometimes contains a string and sometimes a number, the type shown is the
-                            majority type from the sample.</li>
-                        <li><strong>Display limits</strong> (all configurable in Settings):
-                            <ul>
-                                <li><strong>Max depth</strong>: 50 levels (options: 10 / 25 / 50 / 100 / 255)</li>
-                                <li><strong>Max children per level</strong>: 50 (options: 20 / 50 / 100 / 200)</li>
-                                <li><strong>Max total nodes rendered</strong>: 1,000 (options: 500 / 1,000 / 2,000 /
-                                    5,000)</li>
-                            </ul>
-                        </li>
-                    </ol>
-
-                    <h3 id="what-sampling-means">What this means for you</h3>
-
-                    <p>If your array contains 1 million items where the first 1,000 are objects but items 1,001+ are
-                        strings, the Structure Mode will show the array as containing objects (since that was 100% of
-                        the sample).</p>
-
-                    <div class="docs-callout">
-                        <div class="docs-callout-title">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                                <path
-                                    d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
-                            </svg>
-                            Why sampling?
-                        </div>
-                        <p>This is an intentional tradeoff: sampling makes structure analysis instant even on files
-                            with millions of records, while exhaustive analysis could take minutes and consume
-                            significant memory.</p>
-                    </div>
-
-                    <h2 id="unique-jsonpath-limit">Unique JSONPath Limit</h2>
-
-                    <p>During indexing, the app collects every unique JSONPath in your file (e.g.,
-                        <code>$.users[*].name</code>, <code>$.users[*].address.city</code>). These paths power Structure
-                        Mode rendering, Browser Mode filter key selection, and export features.
-                    </p>
-
-                    <h3 id="why-path-limit">Why there is a limit</h3>
-
-                    <p>Files with extremely complex or deeply nested structures can generate hundreds of thousands of
-                        unique paths. Each path is held in memory during index building, and collecting all of them on a
-                        mobile device can cause out-of-memory crashes.</p>
-
-                    <h3 id="path-limit-options">Default and options</h3>
-
-                    <p>The default limit is <strong>200,000 unique paths</strong>, configurable in Settings:</p>
-
-                    <ul>
-                        <li><strong>100K</strong>: Handles virtually all real-world files. Even complex APIs and large
-                            datasets rarely exceed a few thousand unique paths &mdash; 100K is already far beyond what
-                            typical JSON structures produce.</li>
-                        <li><strong>200K (default)</strong>: Extra headroom for edge cases</li>
-                        <li><strong>500K</strong>: For moderately complex files on devices with 6 GB+ RAM</li>
-                        <li><strong>1M</strong>: For very complex files on high-end devices with 8 GB+ RAM</li>
-                        <li><strong>Unlimited</strong>: No cap. Use only on powerful devices with very complex files
-                        </li>
-                    </ul>
-
-                    <h3 id="path-limit-exceeded">What happens when the limit is reached</h3>
-
-                    <p>If the number of unique paths exceeds the configured limit during indexing, the schema collection
-                        phase stops and returns an error. The file still opens and is fully navigable in Text Mode and
-                        Browser Mode &mdash; only Structure Mode and filter key suggestions are affected.</p>
-
-                    <div class="docs-callout">
-                        <div class="docs-callout-title">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                                <path
-                                    d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
-                            </svg>
-                            When does this happen?
-                        </div>
-                        <p>This is rare. Most JSON files, even multi-gigabyte ones, contain a few hundred unique paths
-                            at most. You'll typically only hit this limit with auto-generated schemas, deeply nested
-                            configuration files, or files where every object has unique key names.</p>
-                    </div>
-
-                    <h2 id="long-lines-large-values">Long Lines and Large Values</h2>
-
-                    <p>Android's text rendering system can struggle with extremely long lines. To prevent freezes, both
-                        viewing modes apply truncation:</p>
-
-                    <ul>
-                        <li><strong>Text Mode</strong> detects lines longer than <strong>4 KB</strong> and offers
-                            truncation options (partial preview or hide completely)</li>
-                        <li><strong>Browser Mode</strong> always shows truncated value previews by design &mdash; it
-                            displays the first portion of each value inline, which keeps navigation instant regardless
-                            of value size</li>
-                    </ul>
-
-                    <p>During indexing, a large value index is built that flags all values exceeding 4,096 bytes. This
-                        allows both modes to make instant truncation decisions without scanning the file at read
-                        time.</p>
-
-                    <h3 id="viewing-full-content">Viewing the full content</h3>
-
-                    <p>Truncation does not mean the data is inaccessible. Both Text Mode and Browser Mode include a
-                        <strong>Large Content Viewer</strong> &mdash; a dedicated screen for viewing the full value
-                        separately. If the value contains a stringified JSON, it is displayed unescaped and formatted
-                        for readability.
-                    </p>
-
-                    <p>Additionally, <strong>Encoded Data Detection</strong> recognizes base64-encoded content matching
-                        50+ known file formats (images, documents, archives, etc.) and lets you extract and download the
-                        original file directly.</p>
-
-                    <h2 id="binary-format-support">Binary Format Support (CBOR &amp; MessagePack)</h2>
-
-                    <p>Since version 1.8.1, GiantJSON Viewer+ can open CBOR and MessagePack binary JSON files.</p>
-
-                    <h3 id="binary-how-it-works">How it works</h3>
-
-                    <p>On first open, the binary file is converted to standard JSON using a streaming Rust converter.
-                        The conversion runs token-by-token with constant memory usage &mdash; no intermediate
-                        allocation, regardless of file size. The resulting JSON file is stored locally, so subsequent
-                        opens skip the conversion entirely.</p>
-
-                    <h3 id="binary-limitations">Limitations</h3>
-
-                    <ul>
-                        <li><strong>Output size</strong>: The converted JSON file will be larger than the original
-                            binary, since binary formats are more compact by design.</li>
-                        <li><strong>Type mapping</strong>: Binary-specific types without a JSON equivalent are handled
-                            best-effort. Byte arrays are encoded as hex strings, CBOR tags are unwrapped, and MsgPack
-                            extension types are represented as strings.</li>
-                        <li><strong>Storage</strong>: The converted JSON file is stored in the app's cache and counts
-                            toward your storage usage. You can clear all converted files from the Recent Files storage
-                            breakdown.</li>
-                    </ul>
-
-                    <h2 id="index-storage">Index Storage</h2>
-
-                    <p>The structural index is stored in your device's app cache directory, and keeping large files in
-                        your Recent Files list means keeping their indexes.</p>
-
-                    <h3 id="storage-usage">How much storage does indexing use?</h3>
-
-                    <p>Each indexed node (object or array) costs a <strong>variable 7&ndash;27 bytes</strong> of
-                        on-disk storage &mdash; the app measures the file first and picks the smallest record size
-                        that fits it, so simple files pay less. Primitive values (strings, numbers, booleans) are
-                        not indexed. The index is written directly &mdash; indexing no longer needs temporary
-                        scratch files.</p>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>File description</th>
-                                <th>Indexed nodes</th>
-                                <th>Final index size</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Simple API response (50 objects)</td>
-                                <td>50</td>
-                                <td>under 2 KB</td>
-                            </tr>
-                            <tr>
-                                <td>Medium dataset (10,000 arrays/objects)</td>
-                                <td>10,000</td>
-                                <td>~0.1&ndash;0.3 MB</td>
-                            </tr>
-                            <tr>
-                                <td>Large export (1 million containers)</td>
-                                <td>1,000,000</td>
-                                <td>~7&ndash;27 MB</td>
-                            </tr>
-                            <tr>
-                                <td>Massive log file (100 million nodes)</td>
-                                <td>100,000,000</td>
-                                <td>~0.7&ndash;2.7 GB</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <p>Additional auxiliary files (sparse line index, line length cache, keys index) add modest
-                        overhead, typically 1-5% of the final index size.</p>
-
-                    <h3 id="memory-during-indexing">Memory usage during indexing</h3>
-
-                    <p>Indexing is designed to use a <strong>constant amount of memory</strong> regardless of file size.
-                        A 100 MB file and a 50 GB file use roughly the same peak memory &mdash; approximately
-                        <strong>150 MB</strong>. This means you won't run into out-of-memory issues even when indexing
-                        very large files on devices with limited RAM.
-                    </p>
-
-                    <h3 id="storage-implications">Storage implications</h3>
-
-                    <ul>
-                        <li>Re-indexing is required after clearing the app cache</li>
-                        <li>Index files are stored separately from your original JSON files</li>
-                        <li>Remote files (fetched via URL) are stored in app data and lost if the app is uninstalled
-                        </li>
-                        <li>Removing a file from Recent Files deletes its associated indexes</li>
-                    </ul>
-
-                    <p>You can view your total storage usage and per-file breakdown from the Recent Files screen.</p>
-
-                    <h2 id="what-we-dont-do">What GiantJSON Viewer+ Doesn't Do</h2>
-
-                    <p>To set expectations clearly:</p>
-
-                    <ul>
-                        <li><strong>No editing</strong>: This is a viewer and analysis tool only. You cannot modify
-                            source files.</li>
-                        <li><strong>No XML, YAML, or TOML</strong>: Supported formats are JSON, NDJSON/JSONL, HAR,
-                            CBOR, MessagePack, and Markdown.</li>
-                        <li><strong>No pre-request/test scripts</strong>: The API client does not include a JavaScript
-                            engine. Postman scripts are skipped on import.</li>
-                        <li><strong>No cloud sync</strong>: Files, indexes, and API collections stay on your device.
-                        </li>
-                    </ul>
-
-                    <h2 id="hitting-a-limitation">Hitting a Limitation?</h2>
-
-                    <p>If any of these boundaries blocks your actual use case, we want to hear about it. Understanding
-                        real-world edge cases helps us prioritize improvements.</p>
-
-                    <p><strong>Open an issue on GitHub</strong>: <a href="https://github.com/kotysoft/GiantJSON/issues"
-                            target="_blank" rel="noopener">github.com/kotysoft/GiantJSON/issues</a></p>
-
-                    <p>When reporting, please include:</p>
-                    <ul>
-                        <li>A description of your file (approximate size, structure type)</li>
-                        <li>Which limitation you encountered</li>
-                        <li>What you were trying to accomplish</li>
-                    </ul>
-
-                    <p>All feedback helps shape future development.</p>
-
-                    <h2 id="summary">Summary</h2>
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Area</th>
-                                <th>Limit</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>File size</td>
-                                <td>1 TB</td>
-                            </tr>
-                            <tr>
-                                <td>Nesting depth</td>
-                                <td>255 levels</td>
-                            </tr>
-                            <tr>
-                                <td>Indexed nodes</td>
-                                <td>4.3 billion</td>
-                            </tr>
-                            <tr>
-                                <td>Schema sampling (arrays)</td>
-                                <td>Configurable (default: 1,000)</td>
-                            </tr>
-                            <tr>
-                                <td>Structure tree depth</td>
-                                <td>Configurable (default: 50)</td>
-                            </tr>
-                            <tr>
-                                <td>Structure tree children per level</td>
-                                <td>Configurable (default: 50)</td>
-                            </tr>
-                            <tr>
-                                <td>Structure tree total nodes</td>
-                                <td>Configurable (default: 1,000)</td>
-                            </tr>
-                            <tr>
-                                <td>Long line threshold</td>
-                                <td>4 KB</td>
-                            </tr>
-                            <tr>
-                                <td>Unique JSONPath limit</td>
-                                <td>Configurable (default: 200,000)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    <p>For typical JSON files, including multi-gigabyte ones, these limits are invisible. The app is
-                        designed so you only think about limits when you genuinely need to.</p>
-
-                    <!-- Google Play CTA -->
-                    <div class="docs-play-cta">
-                        <h3>Handle Large JSON Files With Ease</h3>
-                        <p>Try GiantJSON Viewer+ free and experience smooth navigation through files that crash other
-                            apps.</p>
-                        <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=article_cta&utm_campaign=known_limitations"
-                            class="btn-primary" target="_blank" rel="noopener">
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                            </svg>
-                            Get GiantJSON Viewer+
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Article Navigation -->
-                <nav class="docs-article-nav">
-                    <a href="../" class="docs-article-nav-link">
-                        <span class="docs-article-nav-label">Back to</span>
-                        <span class="docs-article-nav-title">All Documentation</span>
-                    </a>
-                    <div></div>
-                </nav>
-            </article>
-        </div>
-    </main>
-
-    <!-- Mobile Sidebar Toggle -->
-    <button class="docs-sidebar-toggle" aria-label="Toggle table of contents">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3,6H21V8H3V6M3,11H21V13H3V11M3,16H21V18H3V16Z" />
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/" aria-current="page">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=header&amp;utm_campaign=known_limitations&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dheader%26utm_campaign%3Dknown_limitations" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/docs/">Guides and docs</a></li><li aria-current="page">Known limitations</li></ol></nav>
+<article class="wrap article">
+<header class="article-head">
+<h1>Known Limitations</h1>
+<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 9 min read</p>
+</header>
+<div class="article-grid">
+<aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#architectural-limits">Architectural Limits</a></li><li><a href="#structure-mode">Structure Mode: Configurable Analysis</a></li><li><a href="#unique-jsonpath-limit">Unique JSONPath Limit</a></li><li><a href="#long-lines-large-values">Long Lines and Large Values</a></li><li><a href="#binary-format-support">Binary Format Support (CBOR &amp; MessagePack)</a></li><li><a href="#index-storage">Index Storage</a></li><li><a href="#edit-mode">Edit Mode (Beta)</a></li><li><a href="#what-we-dont-do">What GiantJSON Viewer+ Doesn&#x27;t Do</a></li><li><a href="#hitting-a-limitation">Hitting a Limitation?</a></li><li><a href="#summary">Summary</a></li><li><a href="#questions">Questions and answers</a></li></ol></nav></aside>
+<div class="prose">
+<p>GiantJSON Viewer+ is built to handle files that crash other apps. It uses memory mapping,
+    native code, and a structural index to navigate multi-gigabyte JSON files on mobile devices
+    with constant memory usage.</p>
+
+<p>But every system has boundaries. This article explains what those boundaries are, when you
+    might encounter them, and what to do if a limitation affects your workflow.</p>
+
+<div class="callout callout-tip">
+    <div class="callout-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path
+                d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z" />
         </svg>
-    </button>
+        Good news
+    </div>
+    <p>For the vast majority of real-world JSON files, you'll never hit these limits.</p>
+</div>
 
-    <!-- Footer -->
-    <footer class="docs-footer">
-        <p>&copy; 2025 <a href="../">GiantJSON Viewer+ Docs</a> by Kotysoft</p>
-        <p>All rights reserved</p>
-    </footer>
+<h2 id="architectural-limits">Architectural Limits</h2>
 
-    <!-- Scripts -->
-    <script src="../docs.js"></script>
+<p>The app's index format defines several hard limits that ensure stability on mobile
+    devices:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Limit</th>
+            <th>Value</th>
+            <th>What it means</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Maximum file size</strong></td>
+            <td>1 TB</td>
+            <td>Files larger than 1 terabyte cannot be indexed. The internal offset format uses 40
+                bits, which caps at 1 TB.</td>
+        </tr>
+        <tr>
+            <td><strong>Maximum nesting depth</strong></td>
+            <td>255 levels</td>
+            <td>JSON structures nested more than 255 levels deep will trigger an early exit. This
+                prevents stack overflow during parsing.</td>
+        </tr>
+        <tr>
+            <td><strong>Maximum node count</strong></td>
+            <td>~4.3 billion</td>
+            <td>The index uses 32-bit node addressing. Files with more than 4.3 billion objects and
+                arrays cannot be fully indexed.</td>
+        </tr>
+        <tr>
+            <td><strong>Maximum children per container</strong></td>
+            <td>~4.3 billion</td>
+            <td>Any single object or array can contain up to 4.3 billion items.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3 id="will-you-hit-these-limits">Will you hit these limits?</h3>
+
+<p>Almost certainly not. A 1 TB JSON file would be exceptional even in enterprise data processing.
+    Nesting depth of 255 is far beyond any practical data structure (most APIs nest 3-10 levels
+    deep). And 4.3 billion nodes would require an extraordinarily large file.</p>
+
+<p>These limits exist as guardrails for system stability, not as practical constraints.</p>
+
+<h2 id="structure-mode">Structure Mode: Configurable Analysis</h2>
+
+<p>When you view a file in <strong>Structure Mode</strong> (the map of keys and types), the app analyzes the
+    JSON to show you its schema. All analysis parameters are configurable in the app's Options.</p>
+
+<h3 id="how-it-works">How it works</h3>
+
+<ol>
+    <li><strong>Arrays</strong>: The engine samples elements from each array to determine the type
+        pattern. Default: <strong>1,000 elements</strong>, configurable from 10 to 1 million.</li>
+    <li><strong>Objects</strong>: All keys are displayed, but type inference is based on the sampled
+        values. If a key sometimes contains a string and sometimes a number, the type shown is the
+        majority type from the sample.</li>
+    <li><strong>Display limits</strong> (all configurable in Options):
+        <ul>
+            <li><strong>Max depth</strong>: 50 levels (options: 10 / 25 / 50 / 100 / 255)</li>
+            <li><strong>Max children per level</strong>: 50 (options: 20 / 50 / 100 / 200)</li>
+            <li><strong>Max total nodes rendered</strong>: 1,000 (options: 500 / 1,000 / 2,000 /
+                5,000)</li>
+        </ul>
+    </li>
+</ol>
+
+<h3 id="what-sampling-means">What this means for you</h3>
+
+<p>If your array contains 1 million items where the first 1,000 are objects but items 1,001+ are
+    strings, the Structure Mode will show the array as containing objects (since that was 100% of
+    the sample).</p>
+
+<div class="callout">
+    <div class="callout-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path
+                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+        </svg>
+        Why sampling?
+    </div>
+    <p>This is an intentional tradeoff: sampling makes structure analysis instant even on files
+        with millions of records, while exhaustive analysis could take minutes and consume
+        significant memory.</p>
+</div>
+
+<h2 id="unique-jsonpath-limit">Unique JSONPath Limit</h2>
+
+<p>During indexing, the app collects every unique JSONPath in your file (e.g.,
+    <code>$.users[*].name</code>, <code>$.users[*].address.city</code>). These paths power Structure
+    Mode rendering, Browser Mode filter key selection, and export features.
+</p>
+
+<h3 id="why-path-limit">Why there is a limit</h3>
+
+<p>Files with extremely complex or deeply nested structures can generate hundreds of thousands of
+    unique paths. Each path is held in memory during index building, and collecting all of them on a
+    mobile device can cause out-of-memory crashes.</p>
+
+<h3 id="path-limit-options">Default and options</h3>
+
+<p>The default limit is <strong>200,000 unique paths</strong>, configurable in Options:</p>
+
+<ul>
+    <li><strong>100K</strong>: Handles virtually all real-world files. Even complex APIs and large
+        datasets rarely exceed a few thousand unique paths &mdash; 100K is already far beyond what
+        typical JSON structures produce.</li>
+    <li><strong>200K (default)</strong>: Extra headroom for edge cases</li>
+    <li><strong>500K</strong>: For moderately complex files on devices with 6 GB+ RAM</li>
+    <li><strong>1M</strong>: For very complex files on high-end devices with 8 GB+ RAM</li>
+    <li><strong>Unlimited</strong>: No cap. Use only on powerful devices with very complex files
+    </li>
+</ul>
+
+<h3 id="path-limit-exceeded">What happens when the limit is reached</h3>
+
+<p>If the number of unique paths exceeds the configured limit during indexing, the schema collection
+    phase stops and returns an error. The file still opens and is fully navigable in Text Mode and
+    Browser Mode &mdash; only Structure Mode and filter key suggestions are affected.</p>
+
+<div class="callout">
+    <div class="callout-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path
+                d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+        </svg>
+        When does this happen?
+    </div>
+    <p>This is rare. Most JSON files, even multi-gigabyte ones, contain a few hundred unique paths
+        at most. You'll typically only hit this limit with auto-generated schemas, deeply nested
+        configuration files, or files where every object has unique key names.</p>
+</div>
+
+<h2 id="long-lines-large-values">Long Lines and Large Values</h2>
+
+<p>Android's text rendering system can struggle with extremely long lines. To prevent freezes, both
+    viewing modes apply truncation:</p>
+
+<ul>
+    <li><strong>Text Mode</strong> detects lines longer than <strong>4 KB</strong> and offers
+        truncation options (partial preview or hide completely)</li>
+    <li><strong>Browser Mode</strong> always shows truncated value previews by design &mdash; it
+        displays the first portion of each value inline, which keeps navigation instant regardless
+        of value size</li>
+</ul>
+
+<p>During indexing, a large value index is built that flags all values exceeding 4,096 bytes. This
+    allows both modes to make instant truncation decisions without scanning the file at read
+    time.</p>
+
+<h3 id="viewing-full-content">Viewing the full content</h3>
+
+<p>Truncation does not mean the data is inaccessible. Both Text Mode and Browser Mode include a
+    <strong>Large Content Viewer</strong> &mdash; a dedicated screen for viewing the full value
+    separately. If the value contains a stringified JSON, it is displayed unescaped and formatted
+    for readability.
+</p>
+
+<p>Additionally, <strong>Encoded Data Detection</strong> recognizes base64-encoded content matching
+    many known file formats (images, PDF and Office documents, archives, audio, video, fonts) and lets you extract and download the
+    original file directly.</p>
+
+<h2 id="binary-format-support">Binary Format Support (CBOR &amp; MessagePack)</h2>
+
+<p>Since version 1.8.1, GiantJSON Viewer+ can open CBOR and MessagePack binary JSON files.</p>
+
+<h3 id="binary-how-it-works">How it works</h3>
+
+<p>On first open, the binary file is converted to standard JSON using a streaming Rust converter.
+    The conversion runs token-by-token with constant memory usage &mdash; no intermediate
+    allocation, regardless of file size. The resulting JSON file is stored locally, so subsequent
+    opens skip the conversion entirely.</p>
+
+<h3 id="binary-limitations">Limitations</h3>
+
+<ul>
+    <li><strong>Output size</strong>: The converted JSON file will be larger than the original
+        binary, since binary formats are more compact by design.</li>
+    <li><strong>Type mapping</strong>: Binary-specific types without a JSON equivalent are handled
+        best-effort. Byte strings are written as base64 strings, CBOR tags are unwrapped, and MessagePack
+        extension types become an object holding the type number and the data as base64.</li>
+    <li><strong>Storage</strong>: The converted JSON file is stored in the app's cache and counts
+        toward your storage usage. You can clear all converted files from the Recent Files storage
+        breakdown.</li>
+</ul>
+
+<h2 id="index-storage">Index Storage</h2>
+
+<p>The structural index is stored in your device's app cache directory, and keeping large files in
+    your Recent Files list means keeping their indexes.</p>
+
+<h3 id="storage-usage">How much storage does indexing use?</h3>
+
+<p>Each indexed node (object or array) costs a <strong>variable 7&ndash;27 bytes</strong> of
+    on-disk storage &mdash; the app measures the file first and picks the smallest record size
+    that fits it, so simple files pay less. Primitive values (strings, numbers, booleans) are
+    not indexed. The index is written directly &mdash; indexing no longer needs temporary
+    scratch files.</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>File description</th>
+            <th>Indexed nodes</th>
+            <th>Final index size</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Simple API response (50 objects)</td>
+            <td>50</td>
+            <td>under 2 KB</td>
+        </tr>
+        <tr>
+            <td>Medium dataset (10,000 arrays/objects)</td>
+            <td>10,000</td>
+            <td>~0.1&ndash;0.3 MB</td>
+        </tr>
+        <tr>
+            <td>Large export (1 million containers)</td>
+            <td>1,000,000</td>
+            <td>~7&ndash;27 MB</td>
+        </tr>
+        <tr>
+            <td>Massive log file (100 million nodes)</td>
+            <td>100,000,000</td>
+            <td>~0.7&ndash;2.7 GB</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>Additional auxiliary files (sparse line index, line length cache, keys index) add modest
+    overhead, typically 1-5% of the final index size.</p>
+
+<h3 id="memory-during-indexing">Memory usage during indexing</h3>
+
+<p>Indexing is designed to use a <strong>constant amount of memory</strong> regardless of file size.
+    A 100 MB file and a 50 GB file use roughly the same peak memory &mdash; approximately
+    <strong>150 MB</strong>. This means you won't run into out-of-memory issues even when indexing
+    very large files on devices with limited RAM.
+</p>
+
+<h3 id="storage-implications">Storage implications</h3>
+
+<ul>
+    <li>Re-indexing is required after clearing the app cache</li>
+    <li>Index files are stored separately from your original JSON files</li>
+    <li>Remote files (fetched via URL) are stored in app data and lost if the app is uninstalled
+    </li>
+    <li>Removing a file from Recent Files deletes its associated indexes</li>
+</ul>
+
+<p>You can view your total storage usage and per-file breakdown from the Recent Files screen.</p>
+
+<h2 id="edit-mode">Edit Mode (Beta)</h2>
+
+<p>Edit Mode, added in version 1.10, changes JSON and NDJSON files. It is a beta, and it has its own
+    boundaries:</p>
+
+<ul>
+    <li><strong>Free up to 10 MB</strong>: larger files are edited, and imported into a document, with PRO.</li>
+    <li><strong>PRO at any size</strong>: Regex in Find, opening JSON that sits inside a string, and a new
+        layout or format in Save as.</li>
+    <li><strong>Portrait on phones</strong>: on a phone the editor is used in portrait; tablets work in both
+        orientations.</li>
+    <li><strong>History</strong>: the last 25 steps are kept by default; the number is set in the editor's
+        Options.</li>
+    <li><strong>Storage</strong>: unsaved changes and undo steps are kept in the app's own storage until you
+        save or close the file, which can take a lot of space on large files.</li>
+    <li>The three view modes never modify a file.</li>
+</ul>
+
+<h2 id="what-we-dont-do">What GiantJSON Viewer+ Doesn't Do</h2>
+
+<p>To set expectations clearly:</p>
+
+<ul>
+    <li><strong>No XML, YAML, or TOML</strong>: Supported formats are JSON, NDJSON/JSONL, HAR,
+        CBOR, MessagePack, and Markdown.</li>
+    <li><strong>No pre-request/test scripts</strong>: The API client does not include a JavaScript
+        engine. Postman scripts are skipped on import.</li>
+    <li><strong>No cloud sync</strong>: Files, indexes, and API collections stay on your device.
+    </li>
+</ul>
+
+<h2 id="hitting-a-limitation">Hitting a Limitation?</h2>
+
+<p>If any of these boundaries blocks your actual use case, we want to hear about it. Understanding
+    real-world edge cases helps us prioritize improvements.</p>
+
+<p><strong>Open an issue on GitHub</strong>: <a href="https://github.com/kotysoft/GiantJSON/issues"
+        target="_blank" rel="noopener">github.com/kotysoft/GiantJSON/issues</a></p>
+
+<p>When reporting, please include:</p>
+<ul>
+    <li>A description of your file (approximate size, structure type)</li>
+    <li>Which limitation you encountered</li>
+    <li>What you were trying to accomplish</li>
+</ul>
+
+<p>All feedback helps shape future development.</p>
+
+<h2 id="summary">Summary</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Area</th>
+            <th>Limit</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>File size</td>
+            <td>1 TB</td>
+        </tr>
+        <tr>
+            <td>Nesting depth</td>
+            <td>255 levels</td>
+        </tr>
+        <tr>
+            <td>Indexed nodes</td>
+            <td>4.3 billion</td>
+        </tr>
+        <tr>
+            <td>Schema sampling (arrays)</td>
+            <td>Configurable (default: 1,000)</td>
+        </tr>
+        <tr>
+            <td>Structure tree depth</td>
+            <td>Configurable (default: 50)</td>
+        </tr>
+        <tr>
+            <td>Structure tree children per level</td>
+            <td>Configurable (default: 50)</td>
+        </tr>
+        <tr>
+            <td>Structure tree total nodes</td>
+            <td>Configurable (default: 1,000)</td>
+        </tr>
+        <tr>
+            <td>Long line threshold</td>
+            <td>4 KB</td>
+        </tr>
+        <tr>
+            <td>Unique JSONPath limit</td>
+            <td>Configurable (default: 200,000)</td>
+        </tr>
+        <tr>
+            <td>Markdown files</td>
+            <td>50 MB</td>
+        </tr>
+        <tr>
+            <td>Compare Files without PRO</td>
+            <td>1 MB per file</td>
+        </tr>
+        <tr>
+            <td>Edit Mode without PRO</td>
+            <td>10 MB per file</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>For typical JSON files, including multi-gigabyte ones, these limits are invisible. The app is
+    designed so you only think about limits when you genuinely need to.</p>
+
+<h2 id="questions">Questions and answers</h2>
+
+<h3>What is the maximum file size GiantJSON Viewer+ can open?</h3>
+<p>GiantJSON Viewer+ supports files up to 1 TB. The internal index format uses 40-bit offsets which cap at 1 terabyte. For practical purposes, file size is limited by available device storage. Users have successfully indexed files over 100 GB.</p>
+
+<h3>Does GiantJSON Viewer+ support CBOR and MessagePack binary formats?</h3>
+<p>Yes. GiantJSON Viewer+ automatically detects CBOR and MessagePack files and transcodes them to JSON on first open using a streaming Rust converter with constant memory usage. The converted JSON is cached locally so subsequent opens skip the conversion.</p>
+
+<h3>What file formats does GiantJSON Viewer+ NOT support?</h3>
+<p>GiantJSON Viewer+ does not support XML, YAML, or TOML. Supported formats are JSON, NDJSON/JSONL, HAR, CBOR, MessagePack, and Markdown. The API client does not support WebSocket connections or Swagger/OpenAPI spec import.</p>
+
+<h3>Can GiantJSON Viewer+ open JSON files larger than available RAM?</h3>
+<p>Yes. The streaming architecture uses constant memory regardless of file size — approximately 150 MB peak during indexing for both a 100 MB file and a 50 GB file. Files are accessed directly from storage, so available RAM does not limit which files can be opened.</p>
+
+<h3>What is the maximum JSON nesting depth GiantJSON Viewer+ can handle?</h3>
+<p>GiantJSON Viewer+ supports JSON structures up to 255 levels deep. This limit prevents stack overflow during parsing. Real-world JSON files rarely exceed 10-15 levels of nesting, so this limit is effectively never reached in practice.</p>
+
+<aside class="cta-box"><h2>Handle Large JSON Files With Ease</h2><p>Try GiantJSON Viewer+ free and experience smooth navigation through files that crash other apps.</p><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=article_cta&amp;utm_campaign=known_limitations&amp;referrer=utm_source%3Ddocs%26utm_medium%3Darticle_cta%26utm_campaign%3Dknown_limitations" target="_blank" rel="noopener" data-play="article_cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></aside>
+<p class="back"><a href="/docs/">All guides and docs</a></p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=footer&amp;utm_campaign=known_limitations&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dfooter%26utm_campaign%3Dknown_limitations" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
-
 </html>

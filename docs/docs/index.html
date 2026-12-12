@@ -1,296 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>Documentation - GiantJSON Viewer+</title>
-    <meta name="title" content="Documentation - GiantJSON Viewer+">
-    <meta name="description"
-        content="User guides, tutorials, and tips for GiantJSON Viewer+. Learn how to open, analyze, and export massive JSON files on Android.">
-    <meta name="keywords" content="JSON viewer documentation, JSON tutorial, large JSON files, Android JSON app guide">
-    <meta name="author" content="Kotysoft">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://giantjson.com/docs/">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://giantjson.com/docs/">
-    <meta property="og:title" content="Documentation - GiantJSON Viewer+">
-    <meta property="og:description"
-        content="User guides, tutorials, and tips for GiantJSON Viewer+. Learn how to open, analyze, and export massive JSON files on Android.">
-    <meta property="og:image" content="https://giantjson.com/icon.png">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://giantjson.com/docs/">
-    <meta property="twitter:title" content="Documentation - GiantJSON Viewer+">
-    <meta property="twitter:description"
-        content="User guides, tutorials, and tips for GiantJSON Viewer+. Learn how to open, analyze, and export massive JSON files on Android.">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../icon.png">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
-    <link rel="stylesheet" href="../styles.css">
-    <link rel="stylesheet" href="docs.css">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-NNVRGYSSNQ');
-    </script>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "GiantJSON Viewer+ Documentation",
-        "description": "User guides and tutorials for GiantJSON Viewer+ Android app",
-        "url": "https://giantjson.com/docs/",
-        "isPartOf": {
-            "@type": "WebSite",
-            "name": "GiantJSON Viewer+",
-            "url": "https://giantjson.com"
-        }
-    }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides and documentation | GiantJSON Viewer+</title>
+<meta name="description" content="Guides and reference for GiantJSON Viewer+: opening large JSON files on Android, comparing JSON and NDJSON, HAR analysis, CSV export, API testing, known limits, privacy policy, and the gjxdiff Linux CLI.">
+<meta name="author" content="Kotysoft">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://giantjson.com/docs/">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GiantJSON Viewer+">
+<meta property="og:url" content="https://giantjson.com/docs/">
+<meta property="og:title" content="Guides and documentation">
+<meta property="og:description" content="Guides and reference for GiantJSON Viewer+: opening large JSON files on Android, comparing JSON and NDJSON, HAR analysis, CSV export, API testing, known limits, privacy policy, and the gjxdiff Linux CLI.">
+<meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guides and documentation">
+<meta name="twitter:description" content="Guides and reference for GiantJSON Viewer+: opening large JSON files on Android, comparing JSON and NDJSON, HAR analysis, CSV export, API testing, known limits, privacy policy, and the gjxdiff Linux CLI.">
+<meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
+<script>document.documentElement.className = 'js';</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="/"><img src="/icon.png" alt="" width="32" height="32"><span>GiantJSON <b>Viewer+</b></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Main">
+<ul>
+<li class="has-sub"><a href="/features/">Features</a>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<li><a href="/docs/" aria-current="page">Guides and docs</a></li>
+<li><a href="/pricing/">Free vs PRO</a></li>
+<li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=header&amp;utm_campaign=docs&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dheader%26utm_campaign%3Ddocs" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Guides and docs</li></ol></nav>
+<div class="content">
+<section class="page-hero"><div class="wrap">
+<span class="eyebrow">Guides and docs</span>
+<h1>Guides and documentation</h1>
+<p class="lead">How the hard parts work, written out: why large JSON breaks ordinary tools, what a structural diff does, how to read a HAR file. Each guide names the limits and the alternatives. Inside the app, the Help Center has the button-by-button instructions.</p>
+</div></section>
+<div class="wrap">
+<section id="guides">
+<h2>Guides for the Android app</h2>
+<div class="cards cards-articles"><a class="card card-article" href="/docs/viewing-large-files/"><h3>How to View Large JSON Files on Android</h3><p>Discover why most apps fail with large JSON files on Android, what alternatives exist, and how streaming-based viewers handle large datasets without crashes.</p><span class="card-meta">Updated Dec 12, 2026 · 8 min read</span></a><a class="card card-article" href="/docs/compare-json-files-android/"><h3>How to Compare Two JSON Files on Android</h3><p>Diff two JSON or NDJSON files on Android with a structural compare that ignores formatting and key order, handles multi-gigabyte files, and detects moved records. Match list items by key, scope the compare to one path, ignore noisy fields. Plus honest desktop and CLI alternatives.</p><span class="card-meta">Updated Dec 12, 2026 · 16 min read</span></a><a class="card card-article" href="/docs/har-file-analyzer/"><h3>How to Analyze Large HAR Files on Android</h3><p>Open, read, and analyze large HAR files directly on your Android phone without uploading. This HAR viewer for Android handles multi-gigabyte HAR files offline with full network traffic analysis.</p><span class="card-meta">Updated Dec 12, 2026 · 10 min read</span></a><a class="card card-article" href="/docs/json-to-csv-export/"><h3>Convert JSON to CSV on Android: The Secure Offline Way</h3><p>Export JSON arrays to CSV format on your Android phone without uploading data to external services. Learn when and how to convert JSON to spreadsheet format securely.</p><span class="card-meta">Updated Dec 12, 2026 · 6 min read</span></a><a class="card card-article" href="/docs/api-client-android/"><h3>How to Test REST &amp; GraphQL APIs on Android</h3><p>Send REST and GraphQL requests from your Android phone. Import Postman collections, use OAuth2 PKCE, Bearer, AWS Signature V4 auth. View large API responses — no account needed.</p><span class="card-meta">Updated Dec 12, 2026 · 4 min read</span></a><a class="card card-article" href="/docs/format-beautify-json/"><h3>Format and Beautify Minified JSON on Android</h3><p>Convert compact minified JSON and NDJSON files to human-readable format on your phone. Learn about JSON formats and when to prettify your data.</p><span class="card-meta">Updated Dec 12, 2026 · 5 min read</span></a><a class="card card-article" href="/docs/sample-json-generator/"><h3>How to Generate Sample JSON Test Data on Android</h3><p>Generate JSON test data on your Android phone — from 12 built-in templates or your own JSON Schema. Up to 100 GB, streamed to disk, completely offline. Free in GiantJSON Viewer+.</p><span class="card-meta">Updated Dec 12, 2026 · 4 min read</span></a></div>
+</section>
+<section id="gjxdiff">
+<h2>gjxdiff, the Linux command-line tool</h2>
+<p class="narrow">gjxdiff is a separate product by the same developer: a structural diff for JSON and NDJSON files larger than RAM, for Linux. These guides cover it and the tools around it. Download: <a href="https://github.com/kotysoft/gjxdiff" rel="noopener">github.com/kotysoft/gjxdiff</a>.</p>
+<div class="cards cards-articles"><a class="card card-article" href="/docs/diff-large-json-files-linux/"><h3>How to Diff Large JSON Files on Linux — Even Bigger Than RAM</h3><p>Diff large JSON and NDJSON files on Linux without running out of memory. Measured results for jd, json-diff, jsondiffpatch, and jq against gjxdiff on files up to 837 MB per side, plus gjxdiff-only runs at 1.36 GB per side, with copy-paste commands, CI exit codes, key-based NDJSON record pairing, and RFC 6902 patch export.</p><span class="card-meta">Updated Dec 12, 2026 · 14 min read</span></a><a class="card card-article" href="/docs/compare-ndjson-files/"><h3>How to Compare NDJSON Files When the Record Order Changed</h3><p>Compare NDJSON and JSONL files whose record order changed between dumps: the jq normalize-and-sort recipe with copy-paste commands, its two honest limits, and key-based record pairing with gjxdiff --key — measured on files up to 3.1 million records per side.</p><span class="card-meta">Updated Dec 12, 2026 · 10 min read</span></a><a class="card card-article" href="/docs/json-diff-out-of-memory/"><h3>JSON Diff Out of Memory? Why It Happens and What Works</h3><p>Fixing &#x27;JavaScript heap out of memory&#x27; and ERR_STRING_TOO_LONG during JSON diff: why tree-diff tools exhaust the heap, when raising --max-old-space-size helps, the V8 ~512 MiB string cap RAM cannot fix, and a measured escalation ladder up to a disk-backed structural diff.</p><span class="card-meta">Updated Dec 12, 2026 · 11 min read</span></a><a class="card card-article" href="/docs/json-patch-large-files/"><h3>Generate an RFC 6902 JSON Patch from Large Files</h3><p>Generate an RFC 6902 JSON Patch from two JSON or NDJSON files: python-jsonpatch and jsondiffpatch at small scale, and gjxdiff --patch for files bigger than RAM — a patch that transforms A into B or a loud exit-2 refusal, never a silent partial patch.</p><span class="card-meta">Updated Dec 12, 2026 · 9 min read</span></a></div>
+</section>
+<section id="reference">
+<h2>Reference</h2>
+<div class="cards cards-articles"><a class="card card-article" href="/docs/overview/"><h3>GiantJSON Viewer+: Complete Overview</h3><p>The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, compare, HAR analyzer, API client, tools, storage, and what needs PRO.</p><span class="card-meta">Updated Dec 12, 2026 · 8 min read</span></a><a class="card card-article" href="/docs/known-limitations/"><h3>Known Limitations</h3><p>Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.</p><span class="card-meta">Updated Dec 12, 2026 · 9 min read</span></a><a class="card card-article" href="/docs/privacy-policy/"><h3>Privacy Policy</h3><p>How GiantJSON Viewer+ handles your data. Short answer: your files stay on your device, and we don&#x27;t collect personal information.</p><span class="card-meta">Updated Mar 3, 2026 · 3 min read</span></a></div>
+</section>
+<section>
+<h2>By feature</h2>
+<p class="narrow">Looking for what the app can do rather than how it works? The <a href="/features/">feature pages</a> have the screens, limits and prices, and <a href="/pricing/">Free vs PRO</a> lists what needs a licence.</p>
+</section>
+</div>
+</div>
 
-<body class="docs-page">
-    <!-- Header -->
-    <header class="docs-header">
-        <div class="docs-header-inner">
-            <a href="./" class="docs-logo">
-                <img src="../icon.png" alt="GiantJSON Viewer+" class="docs-logo-icon">
-                <span>GiantJSON</span>
-                <span class="docs-logo-divider">/</span>
-                <span class="docs-logo-text">Docs</span>
-            </a>
-
-            <div class="docs-search">
-                <input type="text" class="docs-search-input" placeholder="Search documentation..." aria-label="Search">
-            </div>
-
-            <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=header&utm_campaign=docs_nav"
-                class="docs-header-cta" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                </svg>
-                <span>Get the App</span>
-            </a>
-        </div>
-    </header>
-
-    <main class="docs-main">
-        <!-- Hero Section -->
-        <section class="docs-index-hero">
-            <h1>Documentation</h1>
-            <p>Learn how to get the most out of GiantJSON Viewer+. Guides, tutorials, and tips for working with massive
-                JSON files on Android.</p>
-
-            <!-- Category Filters -->
-            <div class="docs-filters">
-                <button class="docs-filter-btn active" data-category="all">All Articles</button>
-                <button class="docs-filter-btn" data-category="getting-started">Getting Started</button>
-                <button class="docs-filter-btn" data-category="topics">Topics</button>
-                <button class="docs-filter-btn" data-category="legal">Legal</button>
-            </div>
-        </section>
-
-        <!-- Article Grid -->
-        <div class="docs-grid-container">
-            <div class="docs-grid" id="articles-grid">
-                <!-- Articles will be rendered by JavaScript, but we include static HTML for SEO -->
-
-                <a href="viewing-large-files/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to View Large JSON Files on Android</h2>
-                    <p>Discover why most apps fail with large JSON files, what alternatives exist, and how streaming
-                        viewers handle large datasets.</p>
-                    <div class="docs-card-meta">
-                        <span>7 min read</span>
-                        <span>Jan 10, 2026</span>
-                    </div>
-                </a>
-
-                <a href="json-to-csv-export/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>Convert JSON to CSV on Android: The Secure Offline Way</h2>
-                    <p>Export JSON arrays to CSV format on your Android phone without uploading data to external
-                        services.</p>
-                    <div class="docs-card-meta">
-                        <span>6 min read</span>
-                        <span>Jan 11, 2026</span>
-                    </div>
-                </a>
-
-                <a href="privacy-policy/" class="docs-card" data-category="legal">
-                    <span class="docs-card-category">Legal</span>
-                    <h2>Privacy Policy</h2>
-                    <p>How GiantJSON Viewer+ protects your data and what information we collect (spoiler: almost
-                        nothing).</p>
-                    <div class="docs-card-meta">
-                        <span>4 min read</span>
-                        <span>Mar 3, 2026</span>
-                    </div>
-                </a>
-
-                <a href="format-beautify-json/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>Format and Beautify Minified JSON on Android</h2>
-                    <p>Convert compact minified JSON and NDJSON files to human-readable format on your phone.</p>
-                    <div class="docs-card-meta">
-                        <span>5 min read</span>
-                        <span>Jan 11, 2026</span>
-                    </div>
-                </a>
-
-                <a href="known-limitations/" class="docs-card" data-category="getting-started">
-                    <span class="docs-card-category">Getting Started</span>
-                    <h2>Known Limitations</h2>
-                    <p>Understanding the architectural boundaries of GiantJSON Viewer+ and when they might affect
-                        you.</p>
-                    <div class="docs-card-meta">
-                        <span>5 min read</span>
-                        <span>Mar 1, 2026</span>
-                    </div>
-                </a>
-
-                <a href="har-file-analyzer/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to Analyze Large HAR Files on Android</h2>
-                    <p>Open, read, and analyze large HAR files directly on your phone without uploading. Full network traffic analysis with filtering, timing breakdowns, and privacy.</p>
-                    <div class="docs-card-meta">
-                        <span>7 min read</span>
-                        <span>Mar 12, 2026</span>
-                    </div>
-                </a>
-
-                <a href="api-client-android/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to Test REST & GraphQL APIs on Android</h2>
-                    <p>Send REST and GraphQL requests from your phone. Import Postman collections, use OAuth2, AWS Signature V4, and inspect responses of any size.</p>
-                    <div class="docs-card-meta">
-                        <span>5 min read</span>
-                        <span>Mar 13, 2026</span>
-                    </div>
-                </a>
-
-                <a href="sample-json-generator/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to Generate Sample JSON Test Data on Android</h2>
-                    <p>Generate JSON test data from 12 built-in templates or your own JSON Schema. Streaming engine, up to 100 GB, offline and free.</p>
-                    <div class="docs-card-meta">
-                        <span>6 min read</span>
-                        <span>Mar 26, 2026</span>
-                    </div>
-                </a>
-
-                <a href="compare-json-files-android/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to Compare Two JSON Files on Android</h2>
-                    <p>Structural JSON and NDJSON diff on your phone: ignores formatting and key order, detects moved
-                        records, handles multi-gigabyte files. Pair list items by key, scope the compare, ignore noisy
-                        fields. Plus honest desktop alternatives.</p>
-                    <div class="docs-card-meta">
-                        <span>13 min read</span>
-                        <span>Jul 26, 2026</span>
-                    </div>
-                </a>
-
-                <a href="diff-large-json-files-linux/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to Diff Large JSON Files on Linux — Even Bigger Than RAM</h2>
-                    <p>gjxdiff, a Linux CLI for structural diff of huge JSON and NDJSON files: measured against jd,
-                        json-diff, jsondiffpatch, and jq on the same machine, with copy-paste commands, CI exit
-                        codes, and RFC 6902 patch export.</p>
-                    <div class="docs-card-meta">
-                        <span>12 min read</span>
-                        <span>Aug 4, 2026</span>
-                    </div>
-                </a>
-
-                <a href="compare-ndjson-files/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>How to Compare NDJSON Files When the Record Order Changed</h2>
-                    <p>Database exports and event logs reorder between dumps. The honest jq sort recipe, where it
-                        stops being enough, and key-based record pairing that absorbs reorders — measured up to
-                        3.1 million records per side.</p>
-                    <div class="docs-card-meta">
-                        <span>9 min read</span>
-                        <span>Aug 4, 2026</span>
-                    </div>
-                </a>
-
-                <a href="json-diff-out-of-memory/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>JSON Diff Out of Memory? Why It Happens and What Works</h2>
-                    <p>What "JavaScript heap out of memory" and ERR_STRING_TOO_LONG really mean, the measured
-                        failure points of common tools, and an escalation ladder from raising Node's heap to a
-                        disk-backed structural diff.</p>
-                    <div class="docs-card-meta">
-                        <span>10 min read</span>
-                        <span>Aug 4, 2026</span>
-                    </div>
-                </a>
-
-                <a href="json-patch-large-files/" class="docs-card" data-category="topics">
-                    <span class="docs-card-category">Topics</span>
-                    <h2>Generate an RFC 6902 JSON Patch from Large Files</h2>
-                    <p>JSON Patch for API bodies, config sync, and audit trails: small-scale generators, their
-                        in-memory limits, and gjxdiff --patch, which writes a correct patch or refuses loudly —
-                        never a silent partial one.</p>
-                    <div class="docs-card-meta">
-                        <span>9 min read</span>
-                        <span>Aug 4, 2026</span>
-                    </div>
-                </a>
-
-                <!-- More articles will be added here as you create them -->
-            </div>
-        </div>
-
-        <!-- Play Store CTA -->
-        <section class="section" style="background: var(--bg-secondary);">
-            <div class="container">
-                <div class="docs-play-cta">
-                    <h3>Ready to Handle Massive JSON Files?</h3>
-                    <p>GiantJSON Viewer+ is the only Android app designed specifically for multi-gigabyte JSON files.
-                        Try it free today.</p>
-                    <a href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&utm_source=docs&utm_medium=cta&utm_campaign=docs_bottom"
-                        class="btn-primary btn-large" target="_blank" rel="noopener">
-                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z" />
-                        </svg>
-                        Download on Google Play
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="docs-footer">
-        <p>&copy; 2025 <a href="./">GiantJSON Viewer+ Docs</a> by Kotysoft</p>
-        <p>All rights reserved</p>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="docs.js"></script>
+<section class="band">
+<div class="wrap">
+<h2>Get GiantJSON Viewer+</h2>
+<p>Free to install, no ads, no account. Opening and viewing files of any size is free.</p>
+<div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=cta&amp;utm_campaign=docs&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dcta%26utm_campaign%3Ddocs" target="_blank" rel="noopener" data-play="cta"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a> <a class="btn" href="/pricing/">Free vs PRO</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
+<div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
+<h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+<div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=footer&amp;utm_campaign=docs&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dfooter%26utm_campaign%3Ddocs" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
+<ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
+</div>
+<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+</footer>
+<script src="/assets/site.js" defer></script>
 </body>
-
 </html>
