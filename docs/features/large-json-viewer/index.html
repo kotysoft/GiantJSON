@@ -53,7 +53,7 @@
 <div>
 <span class="eyebrow">Large JSON viewer</span>
 <h1>A JSON viewer for Android that opens multi-gigabyte files</h1>
-<p class="lead">If a JSON file is "too large to open" on your phone, GiantJSON Viewer+ is made for it. It builds an index on the first open and then reads only what is on screen, so a 2 GB file with millions of records opens, scrolls and searches on a phone. Viewing is free at any file size.</p>
+<p class="lead">If a JSON file is "too large to open" on your phone, GiantJSON Viewer+ is made for it. A 2 GB file with millions of records opens, scrolls and searches on a phone. Viewing is free at any file size.</p>
 <div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=large_json_viewer&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dlarge_json_viewer" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
 <p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
 </div>
@@ -148,35 +148,7 @@
 <section>
 <h2>Why other apps fail and this one does not</h2>
 <p>An app that parses the whole file needs several times the file's size in memory, and Android limits each app to a fraction of the device's RAM. That is why a 300 MB file can already crash a viewer on a phone with 8 GB.</p>
-<figure class="illus"><svg viewBox="0 0 760 300" role="img" aria-labelledby="iw-t iw-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, 'Segoe UI', Roboto, sans-serif">
-<title id="iw-t">How a large file is read</title>
-<desc id="iw-d">The file stays on storage. An index built once records where every object and array starts. Only the part that is on screen is read from the file.</desc>
-<text x="20" y="28" fill="#a3a9b1" font-size="14">Your file on storage: 2.2 GB, never loaded into memory</text>
-<rect x="20" y="40" width="720" height="44" rx="10" fill="#1c1f23" stroke="#2b2f35"/>
-<g stroke="#3d434b" stroke-width="2">
-<path d="M52 48v28M91 48v28M118 48v28M163 48v28M201 48v28M236 48v28M283 48v28M322 48v28M352 48v28M398 48v28M431 48v28M470 48v28M506 48v28M549 48v28M583 48v28M622 48v28M655 48v28M694 48v28M718 48v28"/>
-</g>
-<rect x="424" y="36" width="54" height="52" rx="8" fill="rgba(33,150,243,0.22)" stroke="#2196f3" stroke-width="2"/>
-<path d="M451 88 C451 130 560 120 600 150" fill="none" stroke="#2196f3" stroke-width="2" stroke-dasharray="5 5"/>
-<path d="M592 143l10 8-12 3z" fill="#2196f3"/>
-<rect x="20" y="130" width="330" height="150" rx="14" fill="#15171a" stroke="#2b2f35"/>
-<text x="40" y="162" fill="#f2f4f6" font-size="17" font-weight="700">Index</text>
-<text x="40" y="186" fill="#a3a9b1" font-size="14">Built on the first open, kept by the app.</text>
-<text x="40" y="208" fill="#a3a9b1" font-size="14">It records where every object and</text>
-<text x="40" y="228" fill="#a3a9b1" font-size="14">array starts, not the values.</text>
-<g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#4fc3f7"><text x="40" y="258">orders[4999999] &#8594; its place in the file</text></g>
-<path d="M350 170 C400 170 420 130 440 96" fill="none" stroke="#4fc3f7" stroke-width="2" stroke-dasharray="5 5"/>
-<path d="M433 101l8-9 3 12z" fill="#4fc3f7"/>
-<rect x="560" y="118" width="150" height="170" rx="18" fill="#000" stroke="#3d434b" stroke-width="4"/>
-<g>
-<rect x="574" y="138" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="138" width="4" height="26" rx="2" fill="#03a9f4"/>
-<rect x="574" y="170" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="170" width="4" height="26" rx="2" fill="#f59e0b"/>
-<rect x="574" y="202" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="202" width="4" height="26" rx="2" fill="#4caf50"/>
-<rect x="574" y="234" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="234" width="4" height="26" rx="2" fill="#f59e0b"/>
-</g>
-<text x="635" y="110" fill="#a3a9b1" font-size="14" text-anchor="middle">Only what is on screen is read</text>
-</svg><figcaption>The file stays on storage. The index says where things are; the screen decides what is read.</figcaption></figure>
-<p>GiantJSON Viewer+ has a native core written in Rust. It maps the file instead of loading it, indexes only the objects and arrays, and reads values when they come on screen. The index is stored in the app's own storage and costs space there; you can see and delete it per file. The guide explains it in depth: <a href="/docs/viewing-large-files/">How to view large JSON files on Android</a>.</p>
+<p>GiantJSON Viewer+ opens the same file on the same phone. The index it builds on the first open is kept in the app's own storage and takes space there; you can see and delete it per file.</p>
 </section>
 
 <section>
@@ -196,7 +168,7 @@
 <section class="faq">
 <h2>Questions</h2>
 <h3>Why does my JSON viewer crash on large files?</h3>
-<p>Because it loads the whole file into the app's memory, which Android caps well below the device's RAM. A viewer has to read the file from storage piece by piece to get past that.</p>
+<p>Because it loads the whole file into the app's memory, which Android caps well below the device's RAM.</p>
 <h3>Can it open a JSON file larger than my phone's RAM?</h3>
 <p>Yes. The file is not loaded into memory, so its size is not bound by RAM. The limit is 1 TB per file and the free storage for the index.</p>
 <h3>Does the size limit depend on PRO?</h3>
