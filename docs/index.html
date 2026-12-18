@@ -198,50 +198,6 @@
 </div>
 </section>
 
-<section class="section" id="performance">
-<div class="wrap">
-<div class="section-head">
-<span class="eyebrow">How it works</span>
-<h2>Why a 2 GB file does not crash it</h2>
-<p>Most apps parse the whole file into memory, and Android gives an app only a small part of the device's RAM. GiantJSON Viewer+ never does that. Its core is native code written in Rust that reads the file where it lies.</p>
-</div>
-<figure class="illus"><svg viewBox="0 0 760 300" role="img" aria-labelledby="iw-t iw-d" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, 'Segoe UI', Roboto, sans-serif">
-<title id="iw-t">How a large file is read</title>
-<desc id="iw-d">The file stays on storage. An index built once records where every object and array starts. Only the part that is on screen is read from the file.</desc>
-<text x="20" y="28" fill="#a3a9b1" font-size="14">Your file on storage: 2.2 GB, never loaded into memory</text>
-<rect x="20" y="40" width="720" height="44" rx="10" fill="#1c1f23" stroke="#2b2f35"/>
-<g stroke="#3d434b" stroke-width="2">
-<path d="M52 48v28M91 48v28M118 48v28M163 48v28M201 48v28M236 48v28M283 48v28M322 48v28M352 48v28M398 48v28M431 48v28M470 48v28M506 48v28M549 48v28M583 48v28M622 48v28M655 48v28M694 48v28M718 48v28"/>
-</g>
-<rect x="424" y="36" width="54" height="52" rx="8" fill="rgba(33,150,243,0.22)" stroke="#2196f3" stroke-width="2"/>
-<path d="M451 88 C451 130 560 120 600 150" fill="none" stroke="#2196f3" stroke-width="2" stroke-dasharray="5 5"/>
-<path d="M592 143l10 8-12 3z" fill="#2196f3"/>
-<rect x="20" y="130" width="330" height="150" rx="14" fill="#15171a" stroke="#2b2f35"/>
-<text x="40" y="162" fill="#f2f4f6" font-size="17" font-weight="700">Index</text>
-<text x="40" y="186" fill="#a3a9b1" font-size="14">Built on the first open, kept by the app.</text>
-<text x="40" y="208" fill="#a3a9b1" font-size="14">It records where every object and</text>
-<text x="40" y="228" fill="#a3a9b1" font-size="14">array starts, not the values.</text>
-<g font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#4fc3f7"><text x="40" y="258">orders[4999999] &#8594; its place in the file</text></g>
-<path d="M350 170 C400 170 420 130 440 96" fill="none" stroke="#4fc3f7" stroke-width="2" stroke-dasharray="5 5"/>
-<path d="M433 101l8-9 3 12z" fill="#4fc3f7"/>
-<rect x="560" y="118" width="150" height="170" rx="18" fill="#000" stroke="#3d434b" stroke-width="4"/>
-<g>
-<rect x="574" y="138" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="138" width="4" height="26" rx="2" fill="#03a9f4"/>
-<rect x="574" y="170" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="170" width="4" height="26" rx="2" fill="#f59e0b"/>
-<rect x="574" y="202" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="202" width="4" height="26" rx="2" fill="#4caf50"/>
-<rect x="574" y="234" width="122" height="26" rx="6" fill="#1c1f23"/><rect x="574" y="234" width="4" height="26" rx="2" fill="#f59e0b"/>
-</g>
-<text x="635" y="110" fill="#a3a9b1" font-size="14" text-anchor="middle">Only what is on screen is read</text>
-</svg></figure>
-<div class="two-col">
-<div><h3>Indexed once</h3><p>The first open builds an index of where every object and array starts. It is stored in the app's own storage, not next to your file. Later opens use it and are fast.</p></div>
-<div><h3>Read on demand</h3><p>Only the part you are looking at is read from the file. Scrolling through millions of records needs the same memory as looking at ten.</p></div>
-<div><h3>Cancel is safe</h3><p>Indexing, searching, filtering, exporting and comparing show progress and can be cancelled. Nothing half-finished is left behind.</p></div>
-</div>
-<p class="more"><a href="/docs/viewing-large-files/">How to view large JSON files on Android</a></p>
-</div>
-</section>
-
 <section class="section section-alt" id="privacy">
 <div class="wrap">
 <div class="section-head">
