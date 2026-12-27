@@ -24,11 +24,11 @@
 <meta name="twitter:description" content="The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, compare, HAR analyzer, API client, tools, storage, and what needs PRO.">
 <meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="article:published_time" content="2026-01-10T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-27T00:00:00Z">
 <script>document.documentElement.className = 'js';</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Complete overview", "item": "https://giantjson.com/docs/overview/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GiantJSON Viewer+: Complete Overview", "description": "The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, compare, HAR analyzer, API client, tools, storage, and what needs PRO.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-10", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/overview/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GiantJSON Viewer+: Complete Overview", "description": "The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, compare, HAR analyzer, API client, tools, storage, and what needs PRO.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-10", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/overview/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
@@ -54,21 +54,21 @@
 <article class="wrap article">
 <header class="article-head">
 <h1>GiantJSON Viewer+: Complete Overview</h1>
-<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 7 min read</p>
+<p class="byline">Updated <time datetime="2026-12-27">Dec 27, 2026</time> · 8 min read</p>
 </header>
 <div class="article-grid">
 <aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#getting-a-file-in">Getting a File In</a></li><li><a href="#how-indexing-works">How Indexing Works</a></li><li><a href="#the-modes">The Four Modes</a></li><li><a href="#filter-and-export">Filter and Export</a></li><li><a href="#compare-files">Compare Files</a></li><li><a href="#har-and-api">HAR Analyzer and API Client</a></li><li><a href="#tools">Tools</a></li><li><a href="#recent-files-and-storage">Recent Files and Storage</a></li><li><a href="#free-and-pro">Free and PRO</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#meet-bracey">Meet Bracey</a></li><li><a href="#summary">Summary</a></li></ol></nav></aside>
 <div class="prose">
-<p>GiantJSON Viewer+ is an Android app for JSON data that other apps cannot handle: files of many gigabytes, deeply nested exports, endless NDJSON logs, HAR recordings. This page walks through the whole app once, in the order you meet it, as of version 1.10. Each part links to the page that covers it in depth.</p>
+<p>GiantJSON Viewer+ is an Android app for JSON data that other apps cannot handle: files of many gigabytes, deeply nested exports, endless NDJSON logs, HAR recordings. This page walks through the whole app once, in the order you meet it, as of version 2.0. Each part links to the page that covers it in depth.</p>
 
 <h2 id="getting-a-file-in">Getting a File In</h2>
 
-<p>Everything starts with the <strong>+</strong> button on the Recent Files screen. Its <strong>Open</strong> row brings a file in three ways:</p>
+<p>Everything starts at the bottom of the Recent Files screen. <strong>Open file</strong> and the <strong>Menu</strong> beside it bring a file in three ways:</p>
 
 <ul>
-    <li><strong>Open Local</strong>: the Android file picker, for any file on the device or a cloud drive.</li>
-    <li><strong>URL</strong>: download a JSON file from a direct link and open it right away.</li>
-    <li><strong>Clipboard</strong>: paste JSON copied from anywhere, up to 10 MB. The app cleans up text around the JSON, unwraps escaped JSON, recognizes NDJSON and saves the result as a file.</li>
+    <li><strong>Open file</strong>: the Android file picker, for any file on the device or a cloud drive.</li>
+    <li><strong>Open from URL</strong>: download a JSON file from a direct link and open it right away.</li>
+    <li><strong>Open from Clipboard</strong>: paste JSON text or a copied file. The app cleans up text around the JSON, unwraps escaped JSON, recognizes NDJSON and saves the result as a file.</li>
 </ul>
 
 <p>A file manager's <em>Open with</em> also works. A file opened that way is not kept in Recent Files, because Android grants only temporary access to it.</p>
@@ -81,6 +81,7 @@
         <tr><td>HAR</td><td><code>.har</code></td><td>the HAR Analyzer</td></tr>
         <tr><td>CBOR, MessagePack</td><td><code>.cbor</code> <code>.msgpack</code> <code>.mp</code></td><td>Binary Preview, then as JSON</td></tr>
         <tr><td>Markdown</td><td><code>.md</code> <code>.markdown</code> <code>.mdown</code></td><td>the Markdown reader (up to 50 MB)</td></tr>
+        <tr><td>ZIP and GZIP archives</td><td>the content; usually <code>.zip</code> <code>.gz</code></td><td>the list of its files; the one you pick is unpacked and opened</td></tr>
     </tbody>
 </table>
 
@@ -88,24 +89,22 @@
 
 <h2 id="how-indexing-works">How Indexing Works</h2>
 
-<p>The first time you open a JSON file, the app builds an <strong>index</strong>: a map of where every object and array begins and ends. Strings, numbers and other plain values are not indexed. The index is what lets the app jump to any element and read only what is on screen, instead of loading the file into memory.</p>
+<p>The first time you open a JSON file, the app builds an <strong>index</strong> for it. With the index you can jump to any place in the file, however large it is.</p>
 
 <ul>
-    <li>A progress overlay shows the stage and has a CANCEL button. Cancelling removes the half-built index.</li>
+    <li>A ring shows the progress and the time left. Cancelling removes the half-built index.</li>
     <li>The index is stored in the app's own storage, never next to your file. It costs space there.</li>
     <li>Later opens of the same file use the saved index and are fast.</li>
     <li>After some app updates a file rebuilds its index once, on its own.</li>
 </ul>
 
-<p>Files that use data as key names, such as <code>{"user_1837": ...}</code>, are detected, and the app asks whether to treat those keys as one group (recommended) or to expand every one.</p>
-
-<p>More on the method: <a href="/docs/viewing-large-files/">How to View Large JSON Files on Android</a>. The numbers: <a href="/docs/known-limitations/">Known Limitations</a>.</p>
+<p>Why large files are hard: <a href="/docs/viewing-large-files/">How to View Large JSON Files on Android</a>. The limits: <a href="/docs/known-limitations/">Known Limitations</a>.</p>
 
 <h2 id="the-modes">The Four Modes</h2>
 
-<p>After a JSON or NDJSON file is read, you choose a mode. File size does not block any of the three view modes.</p>
+<p>When you open a JSON or NDJSON file, you choose a mode. The bar over the menu switches to another one later, at the same place in the file. File size does not block any of the three view modes.</p>
 
-<figure class="phone"><div class="device"><img src="/assets/img/shots/mode-selection-540.webp" srcset="/assets/img/shots/mode-selection-540.webp 540w, /assets/img/shots/mode-selection-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Choose View Mode screen with four cards: Text Mode, Browser Mode, Structure Mode and Edit Mode with a BETA tag" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/mode-selection-540.webp" srcset="/assets/img/shots/mode-selection-540.webp 540w, /assets/img/shots/mode-selection-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Choose View Mode screen with four cards: Text Mode, Browser Mode, Structure Mode and Edit Mode with a BETA tag" loading="lazy" decoding="async"></div></figure>
 
 <table>
     <thead><tr><th>Mode</th><th>Use it for</th><th>Changes the file</th></tr></thead>
@@ -138,32 +137,36 @@
     <li><strong>Search</strong> from the current position, the beginning or a line; step through the hits.</li>
     <li><strong>Count</strong> scans the whole file and reports the number of matches.</li>
     <li><strong>Go to Line</strong>, collapsible blocks, wrap and indent switches, pinch to change the font size.</li>
-    <li><strong>Selection</strong>: up to 1000 lines by their line numbers, to copy or save.</li>
+    <li><strong>Selection</strong>: lines by their numbers, to copy (up to 480 KB of text) or to save as a file.</li>
     <li><strong>Large values</strong>: a value over 4 KB is shown as a badge; tap it to read it in full.</li>
     <li><strong>PRO</strong>: regex in search and count, and keyword highlighting with up to 5 profiles of 50 keywords.</li>
 </ul>
 
 <h3 id="structure-mode">Structure Mode</h3>
 
-<p>A map of the keys and types of the file as connected cards, without values. Drag, pinch and tap a node to see its path. Five or more siblings of the same shape are drawn as one card with their count.</p>
+<p>A map of the keys and types of the file as connected cards, without values. Drag, pinch and tap a node to see its path. Five or more siblings of the same shape are drawn as one card with their count. The map has four looks; three of them, Glass, Records and Rails, are PRO.</p>
 
 <p>Export (PRO): the map as PNG or SVG, and the analyzed schema as JSON Schema (Draft-07), TypeScript definitions or Markdown. For files over 100 MB you choose how many elements the analysis samples.</p>
 
 <h3 id="edit-mode">Edit Mode (Beta)</h3>
 
-<p>New in version 1.10: a mode on its own editing engine that changes JSON and NDJSON files. Tap a value to change it, its key or its type; long press cards to copy, cut, duplicate, delete or move them; <strong>New</strong> adds one. The <strong>More</strong> sheet holds Find &amp; replace, Bulk edit, Sort, Rename keys, Large values, Import, History and Save as / Convert.</p>
+<p>A mode on its own editing engine that changes JSON and NDJSON files. Tap a value to change it, its key or its type; long press cards to copy, cut, duplicate, delete or move them; <strong>New</strong> adds one. The <strong>Menu</strong> holds Find &amp; replace, Bulk edit, Sort, Rename keys, Large values, Import, History and Save as / Convert.</p>
 
 <p>Nothing is written into your file until you press Save. Edit Mode is free on files up to 10 MB and needs PRO above that. It is a beta: nothing is final yet. Details: <a href="/features/json-editor/">JSON editor for Android</a>.</p>
 
+<h3 id="theme-and-appearance">Theme and Appearance</h3>
+
+<p>The app is dark by default; a light theme and an automatic one that follows the phone are in Options. <strong>Appearance</strong> in the menu sets how Browser, Edit and Structure Mode draw the data: text size, lines and badges are free, the other looks, fonts and color sets are PRO.</p>
+
 <h2 id="filter-and-export">Filter and Export</h2>
 
-<p>From Browser Mode, <strong>Filter</strong> builds a query from rules: a key, an operator (<code>=</code> <code>&ne;</code> <code>&lt;</code> <code>&gt;</code> <code>&le;</code> <code>&ge;</code> <code>contains</code> <code>exists</code> <code>REGEX</code>) and a value, joined with AND or OR and grouped with brackets up to three levels deep. The matches open as their own view, and the filter is saved for the file. Filters are free; the REGEX operator is PRO.</p>
+<p>From Browser Mode, <strong>Filter</strong> builds a query from rules: a key, an operator (<code>=</code> <code>&ne;</code> <code>&lt;</code> <code>&gt;</code> <code>&le;</code> <code>&ge;</code> <code>contains</code> <code>exists</code> <code>REGEX</code>) and a value. Rules stand in groups that ask for all or any of them, and the groups are joined with AND or OR. The matches open as their own view, and the filter is saved for the file. Filters are free; the REGEX operator is PRO.</p>
 
 <p><strong>Export</strong> (PRO) saves the level you have open, or the result of a filter, as JSON (pretty, minified or JSONL), CSV or SQL (MySQL / MariaDB, PostgreSQL, SQLite, SQL Server, Oracle). You can choose, rename and mask columns and compress the output with GZIP. Details: <a href="/features/json-to-csv-sql/">Filter and export</a>.</p>
 
 <h2 id="compare-files">Compare Files</h2>
 
-<p>A structural diff of two JSON or NDJSON files: formatting and key order are ignored, list items are paired by a key field, and the report groups mass changes into patterns. It is free when both files are 1 MB or smaller. Details: <a href="/features/compare-json/">Compare JSON files</a>.</p>
+<p>A structural diff of two JSON or NDJSON files: formatting and key order are ignored, list items are paired by a key field, and the report groups mass changes into patterns. It is free when both files are 10 MB or smaller. Details: <a href="/features/compare-json/">Compare JSON files</a>.</p>
 
 <h2 id="har-and-api">HAR Analyzer and API Client</h2>
 
@@ -179,7 +182,8 @@
     <thead><tr><th>Tool</th><th>Purpose</th><th>Licence</th></tr></thead>
     <tbody>
         <tr><td>Transform JSON</td><td>Prettify, minify or unescape a file into a new file</td><td>PRO</td></tr>
-        <tr><td>Compare Files</td><td>Structural diff of two files</td><td>Free up to 1 MB each</td></tr>
+        <tr><td>Search in files</td><td>Find a text or a regex in many files in one run</td><td>PRO</td></tr>
+        <tr><td>Compare Files</td><td>Structural diff of two files</td><td>Free up to 10 MB each</td></tr>
         <tr><td>Schema Validation</td><td>Check a file against a JSON Schema and list every error</td><td>PRO</td></tr>
         <tr><td>Mock API Server</td><td>Serve endpoints from the phone on the local network</td><td>PRO</td></tr>
         <tr><td>JWT Decoder, Timestamp Converter, URL Encoder, Hash Generator</td><td>Decode, convert, encode, hash</td><td>PRO</td></tr>
@@ -195,7 +199,7 @@
 
 <ul>
     <li>Tap the storage size for the full breakdown and the bulk delete buttons.</li>
-    <li>The menu on each file card shows what that file's index costs and removes it.</li>
+    <li>The menu on each file card shows what that file's index costs (Index info).</li>
     <li>Removing a local file from the list deletes its index, bookmarks and saved filters. <strong>Your original file is not touched.</strong></li>
     <li>Files that live inside the app (API responses, received files, binary conversions) are really deleted when you delete them.</li>
 </ul>
@@ -210,7 +214,7 @@
 
 <h2 id="meet-bracey">Meet Bracey</h2>
 
-<p>The curly brace character with eyes that appears around the app is Bracey, the mascot of GiantJSON Viewer+. Think of Bracey as a small tribute to the assistant characters of the 1990s, less intrusive and with better taste in file formats.</p>
+<p>Bracey, a pair of curly braces with eyes, is the mascot of GiantJSON Viewer+. In the app you meet Bracey on the report screen after a crash. Think of Bracey as a small tribute to the assistant characters of the 1990s, less intrusive and with better taste in file formats.</p>
 
 <h2 id="summary">Summary</h2>
 
@@ -219,12 +223,13 @@
     <tbody>
         <tr><td>Look through a large file</td><td>Browser Mode</td></tr>
         <tr><td>Search or count text</td><td>Text Mode</td></tr>
+        <tr><td>Search many files at once</td><td>Menu &rsaquo; Search in files</td></tr>
         <tr><td>Understand an unknown file</td><td>Structure Mode</td></tr>
         <tr><td>Change a file</td><td>Edit Mode (beta)</td></tr>
         <tr><td>Pick records and take them out</td><td>Filter, then Export</td></tr>
-        <tr><td>See what changed between two files</td><td>Tools &rsaquo; Compare Files</td></tr>
+        <tr><td>See what changed between two files</td><td>Menu &rsaquo; Tools &rsaquo; Compare Files</td></tr>
         <tr><td>Read a browser's network recording</td><td>Open the <code>.har</code> file</td></tr>
-        <tr><td>Call an API</td><td>+ &rsaquo; API Client</td></tr>
+        <tr><td>Call an API</td><td>Menu &rsaquo; API Client</td></tr>
     </tbody>
 </table>
 

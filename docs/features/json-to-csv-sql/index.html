@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filter JSON and export it to CSV or SQL on Android | GiantJSON Viewer+</title>
-<meta name="description" content="Filter large JSON files on Android with a visual rule builder (AND, OR, brackets, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.">
+<meta name="description" content="Filter large JSON files on Android with a visual rule builder (AND, OR, groups, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.">
 <meta name="author" content="Kotysoft">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://giantjson.com/features/json-to-csv-sql/">
@@ -15,13 +15,13 @@
 <meta property="og:site_name" content="GiantJSON Viewer+">
 <meta property="og:url" content="https://giantjson.com/features/json-to-csv-sql/">
 <meta property="og:title" content="Filter JSON and export it to CSV or SQL on Android">
-<meta property="og:description" content="Filter large JSON files on Android with a visual rule builder (AND, OR, brackets, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.">
+<meta property="og:description" content="Filter large JSON files on Android with a visual rule builder (AND, OR, groups, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.">
 <meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Filter JSON and export it to CSV or SQL on Android">
-<meta name="twitter:description" content="Filter large JSON files on Android with a visual rule builder (AND, OR, brackets, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.">
+<meta name="twitter:description" content="Filter large JSON files on Android with a visual rule builder (AND, OR, groups, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.">
 <meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
 <script>document.documentElement.className = 'js';</script>
 <link rel="stylesheet" href="/assets/site.css">
@@ -55,9 +55,9 @@
 <h1>Filter a JSON file and convert the result to CSV or SQL</h1>
 <p class="lead">Most JSON does not fit a spreadsheet as a whole, but a list inside it usually does. In GiantJSON Viewer+ you walk to that list, optionally filter it with rules, and export exactly that part as CSV, SQL, JSON or JSONL. It runs on the phone, so customer data is not pasted into an online converter.</p>
 <div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=json_to_csv_sql&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Djson_to_csv_sql" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
-<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+<p class="updated">Updated <time datetime="2026-12-27">Dec 27, 2026</time></p>
 </div>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/filter-builder-540.webp" srcset="/assets/img/shots/filter-builder-540.webp 540w, /assets/img/shots/filter-builder-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Filter screen on the orders of orders.json with three rules: status equals refunded OR status equals cancelled, in brackets, AND total greater than 150; an empty fourth rule and the APPLY FILTER button" fetchpriority="high"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/filter-builder-540.webp" srcset="/assets/img/shots/filter-builder-540.webp 540w, /assets/img/shots/filter-builder-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Filter screen on the orders of orders.json with three rules in two groups: any of status equals refunded or status equals cancelled, AND total greater than 150, and the Apply filter button" fetchpriority="high"></div></figure>
 </div></section>
 <div class="wrap">
 
@@ -75,21 +75,21 @@
 <ol class="steps">
 <li>In Browser Mode open the menu and choose <strong>Filter</strong>. Pick the target: the whole file, the level you are on, or any container by its path.</li>
 <li>Build a rule from three slots: key, operator, value. Keys come from the file itself, with their types.</li>
-<li>Add rules and join them with <strong>AND</strong> or <strong>OR</strong>; bracket marks group them up to three levels deep, as in <code>(a OR b) AND c</code>.</li>
-<li>Tap <strong>APPLY FILTER</strong>. The matches open as their own Browser view with a count, and the filter is saved for this file.</li>
+<li>Add rules to a group that asks for <strong>All of these</strong> or <strong>Any of these</strong>, and join the groups with <strong>AND</strong> or <strong>OR</strong>, as in <code>(a OR b) AND c</code>.</li>
+<li>Tap <strong>Apply filter</strong>. The matches open as their own Browser view with a count, and the filter is saved for this file.</li>
 </ol>
 <p>Operators: <code>=</code> <code>&ne;</code> <code>&lt;</code> <code>&gt;</code> <code>&le;</code> <code>&ge;</code> <code>contains</code> <code>exists</code> and <code>REGEX</code> (PRO). A key can match wherever it occurs in an item, or only at one exact path.</p>
 </div>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/filter-results-540.webp" srcset="/assets/img/shots/filter-results-540.webp 540w, /assets/img/shots/filter-results-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Filtered Browser view named Filter1 with 251 matches: orders that are cancelled or refunded with totals above 150, and an EXIT FILTER button" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/filter-results-540.webp" srcset="/assets/img/shots/filter-results-540.webp 540w, /assets/img/shots/filter-results-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Filtered Browser view named Filter1 with 251 matches: orders that are cancelled or refunded with totals above 150, and an EXIT FILTER button" loading="lazy" decoding="async"></div></figure>
 </div>
 </section>
 
 <section>
 <h2>Export: the level you are on, or the matches <span class="tag tag-pro">PRO</span></h2>
 <div class="split rev">
-<figure class="phone"><div class="device"><img src="/assets/img/shots/export-sql-540.webp" srcset="/assets/img/shots/export-sql-540.webp 540w, /assets/img/shots/export-sql-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Export Subset on SQL: output file orders_Filter1.sql, GZIP off, table name orders, dialect PostgreSQL, Include CREATE TABLE on, DROP TABLE IF EXISTS off, 500 rows per INSERT" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/export-sql-540.webp" srcset="/assets/img/shots/export-sql-540.webp 540w, /assets/img/shots/export-sql-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Export Subset on SQL: 251 items of Filter1, output file orders_Filter1.sql, GZIP off, 18 columns configured, table name orders, dialect PostgreSQL, Include CREATE TABLE on, DROP TABLE IF EXISTS off" loading="lazy" decoding="async"></div></figure>
 <div>
-<p>The download button in the Browser Mode footer exports the level that is open, or the full result set of a filter.</p>
+<p>The download button at the bottom of Browser Mode exports the level that is open, or the full result set of a filter.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Format</th><th>Options</th></tr></thead>
 <tbody>
@@ -97,14 +97,14 @@
 <tr><th>SQL</th><td>Table name, dialect, <code>CREATE TABLE</code>, <code>DROP TABLE IF EXISTS</code>, 1 to 1000 rows per <code>INSERT</code>, REPLACE / IGNORE variants where the dialect has them</td></tr>
 <tr><th>JSON</th><td>Pretty printed, minified or JSONL; full content or chosen keys</td></tr>
 </tbody></table></div>
-<p>On the <strong>Customize</strong> screen you choose the keys to include, rename them in the output, and mask the values of text and number columns. For SQL, <strong>CONFIGURE COLUMNS</strong> samples the data and proposes a type for every column and a primary key.</p>
+<p>On the <strong>Customize</strong> screen you choose the keys to include, rename them in the output, and mask their values (CSV and JSON). For SQL, <strong>Configure columns</strong> reads the data and proposes a type for every column and a primary key.</p>
 </div>
 </div>
 </section>
 
 <section>
 <h2>When CSV is the wrong target</h2>
-<p>CSV and SQL need columns. A file whose keys are really data, such as <code>{"user_1837": {...}, "user_1838": {...}}</code>, has none, so the app offers only JSON for it and says why. Deeply nested records are flattened to a depth you choose rather than guessed.</p>
+<p>CSV and SQL need columns. A file whose keys are really data, such as <code>{"user_1837": {...}, "user_1838": {...}}</code>, has no list of records; the app then writes one row per key, or the whole object as one row, as you choose. Where there is still no column to write, the screen says what to do, and JSON always works. Deeply nested records are flattened to a depth you choose rather than guessed.</p>
 </section>
 
 <section class="faq">

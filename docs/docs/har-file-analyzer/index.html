@@ -24,11 +24,11 @@
 <meta name="twitter:description" content="Open, read, and analyze large HAR files directly on your Android phone without uploading. This HAR viewer for Android handles multi-gigabyte HAR files offline with full network traffic analysis.">
 <meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="article:published_time" content="2026-03-12T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-27T00:00:00Z">
 <script>document.documentElement.className = 'js';</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Analyze HAR files on Android", "item": "https://giantjson.com/docs/har-file-analyzer/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Analyze Large HAR Files on Android", "description": "Open, read, and analyze large HAR files directly on your Android phone without uploading. This HAR viewer for Android handles multi-gigabyte HAR files offline with full network traffic analysis.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-03-12", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/har-file-analyzer/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Analyze Large HAR Files on Android", "description": "Open, read, and analyze large HAR files directly on your Android phone without uploading. This HAR viewer for Android handles multi-gigabyte HAR files offline with full network traffic analysis.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-03-12", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/har-file-analyzer/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
@@ -54,7 +54,7 @@
 <article class="wrap article">
 <header class="article-head">
 <h1>How to Analyze Large HAR Files on Android</h1>
-<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 10 min read</p>
+<p class="byline">Updated <time datetime="2026-12-27">Dec 27, 2026</time> · 10 min read</p>
 </header>
 <div class="article-grid">
 <aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#what-is-a-har-file">What Is a HAR File?</a></li><li><a href="#why-har-files-get-extremely-large">Why HAR Files Get Extremely Large</a></li><li><a href="#the-problem">The Problem: Most HAR Tools Can&#x27;t Handle Large Files</a></li><li><a href="#analyzing-har-files-on-android">Analyzing HAR Files on Android with GiantJSON Viewer+</a></li><li><a href="#why-offline-har-analysis-matters">Why Offline HAR Analysis Matters</a></li><li><a href="#common-use-cases">Common HAR Analysis Use Cases</a></li><li><a href="#how-to-generate-a-har-file">How to Generate a HAR File</a></li><li><a href="#tips-for-large-har-files">Tips for Working with Large HAR Files</a></li><li><a href="#faq">Frequently Asked Questions</a></li></ol></nav><aside class="related"><span>In the app</span><a href="/features/har-analyzer/">HAR analyzer</a><p>Open a .har recording on the phone: dashboard, timings, status codes, domains, request details. Nothing is uploaded.</p></aside></aside>
@@ -129,7 +129,7 @@
 
 <h3 id="open-any-har-file">Open Any HAR File</h3>
 
-<p>Open any <code>.har</code> file and the app detects the format and launches the HAR Analyzer. The file is indexed progressively with a real-time progress indicator and cancel support. Once indexed, reopening the same file loads instantly from cache.</p>
+<p>Open any <code>.har</code> file and the app detects the format and launches the HAR Analyzer. A real-time progress indicator shows how far it is, and you can cancel. Reopening the same file later is instant.</p>
 
 <h3 id="dashboard-overview">Dashboard Overview</h3>
 
@@ -163,7 +163,7 @@
     <p>Every time your browser makes a request, it goes through these steps in order. If "Wait" is high, the server is slow. If "DNS" is high, name resolution is the bottleneck. If "Blocked" is high, too many requests are queued. Understanding which phase takes the most time tells you exactly where the problem is.</p>
 </details>
 
-<p>Toggle between <strong>Average</strong> (per-request) and <strong>Sum</strong> (total accumulated) views to understand both typical and overall impact.</p>
+<p>Toggle between <strong>Average</strong> (per-request) and <strong>Total</strong> (accumulated) views to understand both typical and overall impact.</p>
 
 <h3 id="status-code-chart">Status Code Chart</h3>
 
@@ -182,7 +182,7 @@
 
 <h3 id="slowest-requests">Slowest Requests</h3>
 
-<p>The top 10 slowest requests are highlighted on the dashboard with color-coded method badges, status codes, and response times. Tap any request to see full detail, or tap "Show All" to view the complete list sorted by response time.</p>
+<p>The top 10 slowest requests are highlighted on the dashboard with color-coded method badges, status codes, and response times. Tap any request to see full detail, or tap "Show all" to view the complete list sorted by response time.</p>
 
 <h3 id="full-request-list">Full Request List with Search and Filters</h3>
 
@@ -198,7 +198,7 @@
     <li><strong>Domain</strong></li>
 </ul>
 
-<p>Filters can be combined. A badge shows active filter count, and one-tap "Clear All" resets everything.</p>
+<p>Filters can be combined. A badge shows active filter count, and one-tap "Clear all" resets everything.</p>
 
 <h3 id="request-detail-view">Request Detail View</h3>
 
@@ -208,7 +208,7 @@
     <li><strong>Headers</strong>: Request and response headers in organized key-value tables with long-press copy</li>
     <li><strong>Cookies</strong>: Full cookie details including HttpOnly, Secure flags, domain, path, and expiry</li>
     <li><strong>Request</strong>: HTTP method, URL, version, query parameters, and request body</li>
-    <li><strong>Response</strong>: Status, response body preview with syntax highlighting. For large bodies, a "View Full Body" button opens the full content</li>
+    <li><strong>Response</strong>: Status, response body preview with syntax highlighting. For large bodies, a "View full body" button opens the full content</li>
     <li><strong>Timings</strong>: Per-request timing waterfall showing exactly where time was spent</li>
     <li><strong>Security</strong>: Server connection info, SSL handshake timing, and security response headers (HSTS, CSP, X-Frame-Options, and more)</li>
 </ul>
@@ -313,7 +313,7 @@
     <li><strong>Disable "Preserve log"</strong> unless you specifically need cross-page recording</li>
     <li><strong>Filter in the browser first</strong> if you only need specific request types</li>
     <li><strong>Close unnecessary tabs</strong> to reduce background network noise</li>
-    <li><strong>Compress HAR files</strong> (zip) before transferring &mdash; they compress well since they're JSON text</li>
+    <li><strong>Compress HAR files</strong> (zip) before transferring &mdash; they compress well since they're JSON text, and GiantJSON Viewer+ opens a HAR file inside a ZIP archive</li>
     <li><strong>Use a dedicated HAR viewer for Android</strong> like GiantJSON Viewer+ when your HAR file is too large for browser DevTools or online HAR analyzers</li>
 </ul>
 
@@ -324,7 +324,7 @@
 <p>GiantJSON Viewer+ is a HAR analyzer app for Android that handles files of any size, works completely offline, and provides a full analysis dashboard with filtering, timing breakdowns, domain analysis, and detailed request inspection.</p>
 
 <h3 id="faq-large-files">Can I open large HAR files on my phone?</h3>
-<p>Yes. As a HAR viewer for Android, GiantJSON Viewer+ handles multi-gigabyte HAR files without crashes or excessive memory usage. Files are indexed progressively and requests are loaded on demand.</p>
+<p>Yes. As a HAR viewer for Android, GiantJSON Viewer+ handles multi-gigabyte HAR files without crashes or excessive memory usage.</p>
 
 <h3 id="faq-upload-safety">Is it safe to upload HAR files to online analyzers?</h3>
 <p>HAR files contain sensitive data including authentication tokens, cookies, and potentially passwords. Uploading to online tools means sending this to third-party servers. An offline HAR analyzer like GiantJSON Viewer+ processes files entirely on your device &mdash; no upload required.</p>

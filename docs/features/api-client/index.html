@@ -55,9 +55,9 @@
 <h1>A REST and GraphQL client on your Android phone</h1>
 <p class="lead">GiantJSON Viewer+ includes an API client for the moments when the laptop is not there: check an endpoint, replay a failing request, fetch an export. It handles real authentication, imports Postman collections and cURL commands, and saves each response to a file, so even a very large one opens in the JSON viewer.</p>
 <div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=api_client&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dapi_client" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
-<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+<p class="updated">Updated <time datetime="2026-12-27">Dec 27, 2026</time></p>
 </div>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/api-client-540.webp" srcset="/assets/img/shots/api-client-540.webp 540w, /assets/img/shots/api-client-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="API Client with a GET request to a public test API: 200 OK in 682 ms, collapsible sections for headers, auth, variables, settings, network metrics and 22 response headers, and a 5.5 KB body preview" fetchpriority="high"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/api-client-540.webp" srcset="/assets/img/shots/api-client-540.webp 540w, /assets/img/shots/api-client-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="API Client with a GET request for one order: 200 OK in 49 ms, tabs for Body, Headers and Timing, the JSON answer with Open in viewer, Save and Copy under it, and the request with its headers, body, auth, variables and settings" fetchpriority="high"></div></figure>
 </div></section>
 <div class="wrap">
 
@@ -74,7 +74,7 @@
 <tbody>
 <tr><th>Body</th><td>JSON, text, form, multipart form fields, binary file, GraphQL with separate query and variables editors. JSON and text bodies can be streamed from a file.</td></tr>
 <tr><th>Authentication</th><td>Basic, Bearer (the token is decoded and its expiry shown), API key in a header or the query, OAuth 2.0 Authorization Code with PKCE with Get Token and Refresh, AWS Signature V4 with region, service and optional session token.</td></tr>
-<tr><th>Variables</th><td><code>{{name}}</code> anywhere, filled from the request and the active environment. A badge counts the ones still unresolved.</td></tr>
+<tr><th>Variables</th><td><code>{{name}}</code> anywhere, filled from the request and the active environment. The app says how many still have no value.</td></tr>
 <tr><th>Postman</th><td>Import and export collections and environments (up to 10 MB). Imported collections are read-only: load a request into the editor to use it. Scripts are skipped, because the app does not run scripts.</td></tr>
 <tr><th>cURL</th><td>Import a cURL command; export a request as cURL with the variables filled in.</td></tr>
 <tr><th>History</th><td>The last 100 requests, plus saved requests by name.</td></tr>
@@ -106,7 +106,7 @@
 <section class="faq">
 <h2>Questions</h2>
 <h3>How do I test a REST API from my Android phone?</h3>
-<p>Open + &rsaquo; API Client in GiantJSON Viewer+, choose the method, type the URL, add headers, authentication and a body if needed, and tap Send. GET is free; other methods need PRO.</p>
+<p>Open Menu &rsaquo; API Client in GiantJSON Viewer+, choose the method, type the URL, add headers, authentication and a body if needed, and tap Send. GET is free; other methods need PRO.</p>
 <h3>Can I import a Postman collection on Android?</h3>
 <p>Yes. The Collections screen imports Postman collection files and the Environments screen imports environment files, up to 10 MB each.</p>
 <h3>Does it support OAuth 2.0 and AWS Signature V4?</h3>

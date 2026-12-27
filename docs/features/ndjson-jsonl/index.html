@@ -55,9 +55,9 @@
 <h1>An NDJSON and JSONL viewer for Android</h1>
 <p class="lead">NDJSON, also called JSON Lines or JSONL, stores one JSON value per line. Logs, event streams and database exports use it because lines can be appended and processed one at a time, and for the same reason the files grow huge. GiantJSON Viewer+ treats line JSON as a first-class format: the same viewer, search, diff and editor as for ordinary JSON.</p>
 <div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=ndjson_jsonl&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Dndjson_jsonl" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
-<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+<p class="updated">Updated <time datetime="2026-12-27">Dec 27, 2026</time></p>
 </div>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/text-search-540.webp" srcset="/assets/img/shots/text-search-540.webp 540w, /assets/img/shots/text-search-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Text Mode of events.ndjson, an 11 MB log with 60,000 lines, with a search for upstream timeout: the record around the match is shown as formatted JSON" fetchpriority="high"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/text-search-540.webp" srcset="/assets/img/shots/text-search-540.webp 540w, /assets/img/shots/text-search-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Text Mode of events.ndjson, an 11 MB log with 60,000 lines, with a search for upstream timeout: the record around the match is shown as formatted JSON" fetchpriority="high"></div></figure>
 </div></section>
 <div class="wrap">
 
@@ -84,8 +84,9 @@
 <tr><th>Browse the records as a list of cards</th><td>Browser Mode</td><td><span class="tag tag-free">Free</span></td></tr>
 <tr><th>Read each record as formatted JSON, search, count matches</th><td>Text Mode</td><td><span class="tag tag-free">Free</span></td></tr>
 <tr><th>Search with a regular expression, highlight keywords</th><td>Text Mode</td><td><span class="tag tag-pro">PRO</span></td></tr>
+<tr><th>Search a whole set of logs in one run</th><td><a href="/features/developer-tools/#search-in-files">Search in files</a></td><td><span class="tag tag-pro">PRO</span></td></tr>
 <tr><th>See the shape of the records</th><td>Structure Mode</td><td><span class="tag tag-free">Free</span></td></tr>
-<tr><th>Compare two NDJSON files, pairing records by a key</th><td><a href="/features/compare-json/">Compare Files</a></td><td>Free up to 1 MB each</td></tr>
+<tr><th>Compare two NDJSON files, pairing records by a key</th><td><a href="/features/compare-json/">Compare Files</a></td><td>Free up to 10 MB each</td></tr>
 <tr><th>Edit records, find and replace, bulk edit, sort</th><td><a href="/features/json-editor/">Edit Mode</a> (beta)</td><td>Free up to 10 MB</td></tr>
 <tr><th>Convert NDJSON to a JSON array, or a JSON array to NDJSON</th><td>Edit Mode &rsaquo; Save as / Convert</td><td><span class="tag tag-pro">PRO</span></td></tr>
 <tr><th>Export a level of a JSON file as JSONL</th><td><a href="/features/json-to-csv-sql/">Export</a></td><td><span class="tag tag-pro">PRO</span></td></tr>
@@ -99,13 +100,14 @@
 <li>Text Mode shows every record formatted over several lines, so line numbers there are not the line numbers of the file.</li>
 <li>How the app decides between JSON and NDJSON can be set in Options (NDJSON Detection).</li>
 <li>Only UTF-8 text is supported.</li>
+<li>A log packed as ZIP or GZIP, such as <code>events.ndjson.gz</code>, opens without another app.</li>
 </ul>
 </section>
 
 <section class="faq">
 <h2>Questions</h2>
 <h3>How do I open a JSONL file on Android?</h3>
-<p>Open it in GiantJSON Viewer+ with + &rsaquo; Open &rsaquo; Open Local. JSONL, NDJSON and LDJSON files are recognized by their content and open in the same modes as JSON.</p>
+<p>Open it in GiantJSON Viewer+ with Open file. JSONL, NDJSON and LDJSON files are recognized by their content and open in the same modes as JSON.</p>
 <h3>Is NDJSON the same as JSONL?</h3>
 <p>In practice yes: both mean one JSON value per line. The app handles <code>.ndjson</code>, <code>.jsonl</code> and <code>.ldjson</code> alike.</p>
 <h3>How do I compare two NDJSON exports whose lines are in a different order?</h3>

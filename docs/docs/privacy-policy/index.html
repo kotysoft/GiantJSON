@@ -24,11 +24,11 @@
 <meta name="twitter:description" content="How GiantJSON Viewer+ handles your data. Short answer: your files stay on your device, and we don&#x27;t collect personal information.">
 <meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="article:published_time" content="2026-03-03T00:00:00Z">
-<meta property="article:modified_time" content="2026-03-03T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-13T00:00:00Z">
 <script>document.documentElement.className = 'js';</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Privacy policy", "item": "https://giantjson.com/docs/privacy-policy/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Privacy Policy", "description": "How GiantJSON Viewer+ handles your data. Short answer: your files stay on your device, and we don't collect personal information.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-03-03", "dateModified": "2026-03-03", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/privacy-policy/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Privacy Policy", "description": "How GiantJSON Viewer+ handles your data. Short answer: your files stay on your device, and we don't collect personal information.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-03-03", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/privacy-policy/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
@@ -54,7 +54,7 @@
 <article class="wrap article">
 <header class="article-head">
 <h1>Privacy Policy</h1>
-<p class="byline">Updated <time datetime="2026-03-03">Mar 3, 2026</time> · 3 min read</p>
+<p class="byline">Updated <time datetime="2026-12-13">Dec 13, 2026</time> · 4 min read</p>
 </header>
 <div class="article-grid">
 <aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#the-short-version">The Short Version</a></li><li><a href="#what-the-app-does-locally">What the App Does Locally</a></li><li><a href="#ai-regex-generator">AI-Assisted Regex Generator</a></li><li><a href="#in-app-feedback">In-App Feedback</a></li><li><a href="#in-app-purchases">In-App Purchases</a></li><li><a href="#firebase-crashlytics">Firebase Crashlytics</a></li><li><a href="#google-analytics">Google Analytics (Firebase)</a></li><li><a href="#analytics-consent">Analytics Consent</a></li><li><a href="#google-play-services">Google Play Services</a></li><li><a href="#in-app-reviews">In-App Reviews</a></li><li><a href="#external-links">External Links</a></li><li><a href="#data-we-do-not-collect">Data We Do NOT Collect</a></li><li><a href="#contact">Contact</a></li></ol></nav></aside>
@@ -103,19 +103,22 @@
 
 <h2 id="in-app-feedback">In-App Feedback</h2>
 
-<p>The app includes an optional feedback form where you can report bugs, request features, or share
-    general feedback. When you submit feedback, the following is sent to our servers via
-    Firebase Firestore:</p>
+<p>The app can send two kinds of feedback to the developer. Both are optional, and nothing is sent
+    until you tap the send button:</p>
 
 <ul>
-    <li><strong>Your message</strong> — the text you type (10-2000 characters)</li>
-    <li><strong>Feedback category</strong> — Bug Report, Feature Request, or General Feedback</li>
-    <li><strong>Non-identifying device info</strong> — App version, Android API level, device
-        model/manufacturer, available/total RAM, and PRO subscription status</li>
+    <li><strong>A note</strong> — the app may ask how it is working for you. If you answer that it
+        could be better, you can write a note (up to 2000 characters). Sent with it: app version,
+        Android version, device model/manufacturer, and PRO status.</li>
+    <li><strong>A crash report</strong> — after a crash or a freeze, the app offers a report screen
+        the next time it starts. Sent: the kind and time of the crash, the text you type (optional,
+        up to 2000 characters), app version, Android version, device model/manufacturer,
+        available/total RAM, and PRO status.</li>
 </ul>
 
-<p>Before submitting, the app displays exactly what data will be sent in a transparency section
-    at the bottom of the feedback form. No personal identifiers (name, email, device ID) are
+<p>Before sending, the app shows the data that goes with your text. Feedback is received by our
+    backend on Google Cloud (Cloud Functions for Firebase) and stored in Firebase Firestore. No
+    personal identifiers (name, email, device ID), no file names and no file content are
     included.</p>
 
 <h2 id="in-app-purchases">In-App Purchases</h2>
@@ -178,8 +181,10 @@
 
 <h2 id="in-app-reviews">In-App Reviews</h2>
 
-<p>We use Google's official In-App Review API to request feedback. This is a standard Android
-    feature. No personal data is collected through this mechanism.</p>
+<p>The app may ask whether you like it. If you do, it uses Google's official In-App Review API to
+    show Google's rating sheet. Whether you rate, and what you rate, stays between you and Google:
+    the app is not told. Which answer you tapped is counted as anonymous usage analytics, if
+    analytics is on. No personal data is collected through this mechanism.</p>
 
 <h2 id="external-links">External Links</h2>
 
@@ -213,7 +218,7 @@
         Policy Details
     </div>
     <p><strong>Effective Date:</strong> January 2026<br>
-        <strong>Last Updated:</strong> March 3, 2026
+        <strong>Last Updated:</strong> December 13, 2026
     </p>
 </div>
 

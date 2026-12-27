@@ -24,11 +24,11 @@
 <meta name="twitter:description" content="Convert compact minified JSON and NDJSON files to human-readable format on your phone. Learn about JSON formats and when to prettify your data.">
 <meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="article:published_time" content="2026-01-11T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-27T00:00:00Z">
 <script>document.documentElement.className = 'js';</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Format and beautify minified JSON", "item": "https://giantjson.com/docs/format-beautify-json/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Format and Beautify Minified JSON on Android", "description": "Convert compact minified JSON and NDJSON files to human-readable format on your phone. Learn about JSON formats and when to prettify your data.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-11", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/format-beautify-json/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Format and Beautify Minified JSON on Android", "description": "Convert compact minified JSON and NDJSON files to human-readable format on your phone. Learn about JSON formats and when to prettify your data.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-11", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/format-beautify-json/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
@@ -54,7 +54,7 @@
 <article class="wrap article">
 <header class="article-head">
 <h1>Format and Beautify Minified JSON on Android</h1>
-<p class="byline">Updated <time datetime="2026-12-12">Dec 12, 2026</time> · 5 min read</p>
+<p class="byline">Updated <time datetime="2026-12-27">Dec 27, 2026</time> · 4 min read</p>
 </header>
 <div class="article-grid">
 <aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#understanding-json-formats">Understanding JSON Formats</a></li><li><a href="#why-beautify-json">Why Beautify JSON?</a></li><li><a href="#finding-the-right-tool">Finding the Right Tool</a></li><li><a href="#how-giant-json-viewer-handles-formatting">How GiantJSON Viewer+ Handles Formatting</a></li><li><a href="#summary">Summary</a></li><li><a href="#questions">Questions and answers</a></li></ol></nav><aside class="related"><span>In the app</span><a href="/features/developer-tools/">Developer tools</a><p>JWT decoder, timestamp converter, URL encoder, hash generator, schema validation, mock API server, sample generator, web tools.</p></aside></aside>
@@ -171,9 +171,9 @@
                     </p>
 
                     <ol>
-    <li>Tap <strong>+</strong> on the Recent Files screen and open <strong>Tools</strong></li>
+    <li>Tap <strong>Menu</strong> on the Recent Files screen and open <strong>Tools</strong></li>
     <li>Select <strong>Transform JSON</strong> and pick your input file (minified JSON or NDJSON)</li>
-    <li>Choose <strong>PRETTIFY</strong> (the same screen also offers MINIFY and UNESCAPE)</li>
+    <li>Choose <strong>Prettify</strong> (the same screen also offers Minify and Unescape)</li>
     <li>Tap the action button and choose where to save the result</li>
 </ol>
 
@@ -184,7 +184,6 @@
                     <ul>
                         <li><strong>Auto-detects the format</strong>: Handles both minified JSON and NDJSON
                             automatically</li>
-                        <li><strong>Streams the data</strong>: Uses constant memory regardless of file size</li>
                         <li><strong>Creates a new file</strong>: Your original remains unchanged</li>
                         <li><strong>Converts NDJSON to array</strong>: Wraps individual objects into a proper JSON array
                             structure</li>
@@ -198,8 +197,7 @@
                             </svg>
                             Tip
                         </div>
-                        <p>Because the prettify tool uses streaming processing, it can handle multi-gigabyte files
-                            without running out of memory.</p>
+                        <p>The prettify tool can handle multi-gigabyte files without running out of memory.</p>
                     </div>
 
                     <h2 id="summary">Summary</h2>
@@ -244,7 +242,7 @@
 <p>JSON is a single structured document (one root object or array). NDJSON (Newline-Delimited JSON), also called JSONL or JSON Lines, stores one independent JSON object per line. NDJSON is common in log files, analytics exports, and streaming data pipelines.</p>
 
 <h3>Can I beautify a large minified JSON file on my phone?</h3>
-<p>Yes. GiantJSON Viewer+ uses a streaming engine for prettification, so it can format files of any size — including multi-gigabyte minified JSON — without loading the full file into memory. The output file is written progressively to disk.</p>
+<p>Yes. GiantJSON Viewer+ can format files of any size — including multi-gigabyte minified JSON — without running out of memory.</p>
 
 <h3>What is minified JSON?</h3>
 <p>Minified JSON has all whitespace (spaces, newlines, tabs) removed to reduce file size. This format is common in API responses and production systems where bandwidth matters. It is valid JSON but difficult for humans to read without formatting.</p>

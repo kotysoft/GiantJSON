@@ -53,12 +53,12 @@
 <div>
 <span class="eyebrow eyebrow-teal">Edit Mode <span class="tag tag-beta">Beta</span></span>
 <h1>Edit JSON files on Android, from a config to a huge export</h1>
-<p class="lead">Edit Mode is the fourth mode of GiantJSON Viewer+, new in version 1.10. It changes JSON and NDJSON files: values, keys, types and structure, one item at a time or thousands at once. It runs on its own editing engine, made to keep your data safe and to stay quick on large files. Nothing is written into your file until you press Save.</p>
+<p class="lead">Edit Mode is the fourth mode of GiantJSON Viewer+, beside its three viewers. It changes JSON and NDJSON files: values, keys, types and structure, one item at a time or thousands at once. It runs on its own editing engine, made to keep your data safe and to stay quick on large files. Nothing is written into your file until you press Save.</p>
 <div class="note note-beta"><p><strong>Edit Mode is a beta.</strong> Nothing in it is final yet, and development continues. Keep a copy of files that matter.</p></div>
 <div class="actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=website&amp;utm_medium=hero&amp;utm_campaign=json_editor&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dhero%26utm_campaign%3Djson_editor" target="_blank" rel="noopener" data-play="hero"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a></div>
-<p class="updated">Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+<p class="updated">Updated <time datetime="2026-12-27">Dec 27, 2026</time></p>
 </div>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-main-540.webp" srcset="/assets/img/shots/edit-main-540.webp 540w, /assets/img/shots/edit-main-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Edit Mode at the root of app-config.json: object cards for app, api, theme, features and shipping with edit buttons, the number last_sync, the string legacy_payload, and the bottom bar with Undo, Redo, New, Filter and More" fetchpriority="high"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-main-540.webp" srcset="/assets/img/shots/edit-main-540.webp 540w, /assets/img/shots/edit-main-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Edit Mode at the root of app-config.json: object cards for app, api, theme, features and shipping with edit buttons, the number last_sync, the string legacy_payload, and the buttons Undo, Redo, New, Search and Menu at the bottom" fetchpriority="high"></div></figure>
 </div></section>
 <div class="wrap">
 
@@ -72,38 +72,39 @@
 <section>
 <h2>How to edit a JSON file on your phone</h2>
 <ol class="steps">
-<li>Open the file with <strong>+ &rsaquo; Open &rsaquo; Open Local</strong> and choose <strong>Edit Mode</strong> on the mode screen.</li>
+<li>Open the file with <strong>Open file</strong> and choose <strong>Edit Mode</strong> on the mode screen.</li>
 <li>Tap a value to change it. The edit panel shows the path, the type chips <code>Str Num Bool Null Obj Arr</code>, the key and the value.</li>
 <li>Use <strong>New</strong> to add an item or a key, and long press cards to select them for Copy, Cut, Duplicate, Delete, Up and Down. A copied or cut card can be dropped between two cards anywhere in the file.</li>
 <li>Press <strong>Save</strong>. Until then your file is untouched.</li>
 </ol>
 <div class="shots">
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-value-540.webp" srcset="/assets/img/shots/edit-value-540.webp 540w, /assets/img/shots/edit-value-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="The edit panel for $.api.timeout_ms: type chips Str, Num, Bool, Null, Obj, Arr with Num selected, the key timeout_ms and the value 8000" loading="lazy" decoding="async"></div></figure>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-selection-540.webp" srcset="/assets/img/shots/edit-selection-540.webp 540w, /assets/img/shots/edit-selection-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Edit Mode with three cards selected: the bar offers Copy, Cut, Duplicate, Delete, Up, Down and Export" loading="lazy" decoding="async"></div></figure>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-history-540.webp" srcset="/assets/img/shots/edit-history-540.webp 540w, /assets/img/shots/edit-history-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="The History screen with three steps: a changed value from 8000 to 12000, a changed value from 3 to 5, and three items moved one place up" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-value-540.webp" srcset="/assets/img/shots/edit-value-540.webp 540w, /assets/img/shots/edit-value-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="The edit panel for $.api.timeout_ms: type chips Str, Num, Bool, Null, Obj, Arr with Num selected, the key timeout_ms and the value 8000" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-selection-540.webp" srcset="/assets/img/shots/edit-selection-540.webp 540w, /assets/img/shots/edit-selection-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Edit Mode with three cards selected: the bar offers Copy, Cut, Duplicate, Delete, Up, Down and Export" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-history-540.webp" srcset="/assets/img/shots/edit-history-540.webp 540w, /assets/img/shots/edit-history-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="The History screen with three steps: a changed value from 8000 to 12000, a changed value from 3 to 5, and three items moved one place up" loading="lazy" decoding="async"></div></figure>
 </div>
 </section>
 
 <section>
 <h2>Tools for many changes at once</h2>
-<p>The <strong>More</strong> button holds the tools. Each run is one step: Undo takes all of it back.</p>
+<p>The <strong>Menu</strong> holds the tools. Each run is one step: Undo takes all of it back.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><th>Find &amp; replace</th><td>Search values, keys or both, here or in the whole document, and replace one hit or all of them. Regex is PRO.</td></tr>
 <tr><th>Bulk edit</th><td>Choose the items of a list by conditions, then change them all: for example remove a key from every cancelled order. A preview shows the matching items before anything is applied.</td></tr>
-<tr><th>Sort</th><td>Sort the items of a list by one of their keys.</td></tr>
-<tr><th>Rename keys</th><td>Rename a key here and in everything below.</td></tr>
+<tr><th>Sort</th><td>Order the items of a list by up to three keys, the keys of an object, or every key in the file. The result is shown before anything changes.</td></tr>
+<tr><th>Rename keys</th><td>Rename a key here and in everything below, or in the whole document.</td></tr>
 <tr><th>Large values</th><td>Find the big values of a file, save them to a file or replace them.</td></tr>
 <tr><th>Import</th><td>Paste the content of another file at the place you are in. A file over 10 MB needs PRO.</td></tr>
+<tr><th>Bookmarks</th><td>The same bookmarks as in Browser Mode. A bookmark stays on its item when you edit, sort or move it.</td></tr>
 <tr><th>History</th><td>The list of your steps. Go back to any of them.</td></tr>
 <tr><th>Save as / Convert</th><td>Write a copy. A new layout (formatting) or a conversion between JSON and NDJSON is PRO.</td></tr>
 </tbody></table></div>
 <div class="shots">
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-more-540.webp" srcset="/assets/img/shots/edit-more-540.webp 540w, /assets/img/shots/edit-more-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="The More sheet: tiles for Find and replace, Bulk edit, Sort, Rename keys, Large values, Import, History, Save as or Convert, and Options" loading="lazy" decoding="async"></div></figure>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-find-replace-540.webp" srcset="/assets/img/shots/edit-find-replace-540.webp 540w, /assets/img/shots/edit-find-replace-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Find and replace in orders.json: find pending, replace with processing, 378 matches in 378 values listed by path, and a REPLACE ALL 378 button" loading="lazy" decoding="async"></div></figure>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-bulk-540.webp" srcset="/assets/img/shots/edit-bulk-540.webp 540w, /assets/img/shots/edit-bulk-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Bulk edit preview on 4,000 orders: where one condition matches, remove the key coupon; 173 of 4,000 items match, with an APPLY TO 173 ITEMS button" loading="lazy" decoding="async"></div></figure>
-<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-save-as-540.webp" srcset="/assets/img/shots/edit-save-as-540.webp 540w, /assets/img/shots/edit-save-as-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1200" alt="Save as or Convert for app-config.json: JSON selected, three unsaved changes included, layout set to As it is now" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-more-540.webp" srcset="/assets/img/shots/edit-more-540.webp 540w, /assets/img/shots/edit-more-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="The menu of Edit Mode: Help, Options, Appearance, Bookmarks, Save as / Convert, History, Import, Large values, Rename keys, Sort, Bulk edit and Find &amp; replace, over the bar that switches the modes" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-find-replace-540.webp" srcset="/assets/img/shots/edit-find-replace-540.webp 540w, /assets/img/shots/edit-find-replace-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Find and replace in orders.json: find pending, replace with processing, 378 matches in 378 values listed by path, and a Replace all 378 button" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-bulk-540.webp" srcset="/assets/img/shots/edit-bulk-540.webp 540w, /assets/img/shots/edit-bulk-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Bulk edit preview on 4,000 orders: where one condition matches, remove the key coupon; 173 of 4,000 items match, with an Apply to 173 items button" loading="lazy" decoding="async"></div></figure>
+<figure class="phone"><div class="device"><img src="/assets/img/shots/edit-save-as-540.webp" srcset="/assets/img/shots/edit-save-as-540.webp 540w, /assets/img/shots/edit-save-as-1080.webp 1080w" sizes="(max-width: 520px) 76vw, 300px" width="540" height="1170" alt="Save as or Convert for app-config.json: JSON selected, three unsaved changes included, layout set to As it is now" loading="lazy" decoding="async"></div></figure>
 </div>
 </section>
 
@@ -136,7 +137,8 @@
 <li>A file is opened for reading only. It is written when you press Save, not before.</li>
 <li>Your changes and undo steps are kept in the app's own storage. With large files and many bulk edits that can take a lot of space; closing a file with everything saved clears it.</li>
 <li>Unsaved changes come back when you open the file for editing again, unless the file was changed outside the app in the meantime.</li>
-<li>History keeps the last 25 steps by default; the number of undo steps and the editing memory are set in the editor's Options.</li>
+<li>History keeps the last 25 steps by default; the number of undo steps and the editing memory are set in Options, under Edit Mode.</li>
+<li>A file from a ZIP or GZIP archive is edited as a copy. <strong>Save into</strong> puts it back into the archive.</li>
 <li>Several files can be open at once and switched like tabs.</li>
 </ul>
 </section>
@@ -169,7 +171,7 @@
 <h3>Can it edit NDJSON or JSONL files?</h3>
 <p>Yes. Edit Mode opens JSON and NDJSON files, and Save as / Convert can write one as the other (PRO).</p>
 <h3>Does it work in landscape?</h3>
-<p>On a phone Edit Mode is used in portrait. On a tablet it works in both orientations.</p>
+<p>On a tablet of about 10 inches or more it works in both orientations. On phones and smaller tablets it is used in portrait.</p>
 <h3>What does beta mean here?</h3>
 <p>The mode is new, it will still change, and you should keep a copy of important files. Feedback from the form in the app goes to the developer.</p>
 </section>
