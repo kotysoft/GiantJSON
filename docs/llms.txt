@@ -1,17 +1,19 @@
 # GiantJSON Viewer+
 
-> GiantJSON Viewer+ is an Android app by Kotysoft for very large JSON data. It opens JSON, NDJSON / JSONL and HAR files of many gigabytes and lets the user browse, search, filter, compare, export and edit them on the device. It also includes an API client and offline developer tools.
+> GiantJSON Viewer+ is an Android app by Kotysoft for very large JSON data. It opens JSON, NDJSON / JSONL and HAR files of many gigabytes and lets the user browse, search, filter, compare, export and edit them on the device. It is also a viewer and editor for large CSV tables and for Markdown documents. It also includes an API client and offline developer tools.
 
 Facts that can be quoted. Every one of them is also stated in the visible text of the linked pages.
 
 - Platform: Android 7.0 or later, phones and tablets, 64-bit ARM. There is no iOS, desktop or web version.
 - Distribution: Google Play, package `com.giantjsonviewer`. Developer: Kotysoft, one independent developer.
-- Formats opened: JSON (any file name), NDJSON / JSONL (`.ndjson`, `.jsonl`, `.ldjson`), HAR, CBOR and MessagePack (converted to JSON on the device), Markdown (up to 50 MB), also inside ZIP and GZIP archives; an edited file can be saved back into the archive. Text must be UTF-8. XML, YAML, TOML and other archives (RAR, 7z, TAR, files with a password) are not opened.
+- Formats opened: JSON (any file name), NDJSON / JSONL (`.ndjson`, `.jsonl`, `.ldjson`), HAR, CSV and TSV (`.csv`, `.tsv`, `.tab`, `.psv`), Markdown (`.md`, `.markdown`, `.mdown`), CBOR and MessagePack (converted to JSON on the device), also inside ZIP and GZIP archives; an edited file can be saved back into the archive. Text must be UTF-8; CSV files can have other encodings too. Excel files, XML, YAML, TOML and other archives (RAR, 7z, TAR, files with a password) are not opened.
 - Limits: 1 TB per JSON or NDJSON file; nesting up to 255 levels.
 - Large files: the first open builds an index, which is kept in the app's own storage; later opens of the same file are fast. The size of a file is not bound by the phone's RAM.
 - View modes: Browser Mode (cards, one level at a time), Text Mode (numbered lines, search, count), Structure Mode (a map of keys and types). Dark, light and automatic theme.
 - Edit Mode: a beta, since version 1.10. It edits JSON and NDJSON files: values, keys, types and structure, with Find & replace, Bulk edit, Sort, Rename keys, Large values, Import, History and Save as / Convert. Nothing is written to the file until the user saves. Free on files up to 10 MB; larger files need PRO. PRO at any size: Regex in Find, JSON inside a string, a new layout or format in Save as.
-- Search in files: a text or a regex in many JSON, NDJSON and HAR files in one run, from Recent Files, picked files or a folder. PRO.
+- CSV tables, since version 2.1: find, filter by rules, sort, sum of a column, five views, and editing of cells, rows and columns. Tested with a 1.1 GB file of 12,650,000 rows. Free to view up to 50 MB and to edit up to 10 MB; larger files, regex and export are PRO.
+- Markdown documents, since version 2.1: tables, colored code, task lists, TeX formulas, Mermaid flowcharts and sequence diagrams, and editing block by block. Free to read up to 50 MB and to edit up to 10 MB; larger files and export as PDF or HTML are PRO.
+- Search in files: a text or a regex in many JSON, NDJSON, HAR, CSV and Markdown files in one run, from Recent Files, picked files or a folder. PRO.
 - Compare Files: a structural diff of two JSON or NDJSON files (formatting and key order ignored, list items paired by a key field, changes grouped). Free when both files are 10 MB or smaller; PRO above.
 - HAR Analyzer: dashboard, request list and six detail tabs are free; Copy as cURL and Clone to API Client are PRO.
 - Filter and export: filters are free except the regex operator; export of a subset as JSON, JSONL, CSV or SQL (MySQL / MariaDB, PostgreSQL, SQLite, SQL Server, Oracle) is PRO.
@@ -25,13 +27,15 @@ Facts that can be quoted. Every one of them is also stated in the visible text o
 - [Large JSON file viewer for Android](https://giantjson.com/features/large-json-viewer/): Open JSON files of many gigabytes on an Android phone or tablet without crashes. Browser, Text and Structure Mode, search, bookmarks and Jump To. Viewing is free at any file size.
 - [JSON editor for Android, for large files too (beta)](https://giantjson.com/features/json-editor/): Edit Mode (beta) in GiantJSON Viewer+ edits JSON and NDJSON files on Android: values, keys, types and structure, Find & replace, Bulk edit, Sort, Rename keys, History and Save as. Free on files up to 10 MB.
 - [Compare two JSON files on Android: structural JSON diff](https://giantjson.com/features/compare-json/): Compare two JSON or NDJSON files on Android with a structural diff: formatting and key order are ignored, list items are paired by key, changes are grouped into patterns. Works on files larger than memory.
+- [CSV viewer and editor for Android, for large files too](https://giantjson.com/features/csv-viewer/): Open, sort, filter and edit CSV and TSV files on Android, even with millions of rows. Free to view up to 50 MB and to edit up to 10 MB. No ads, no upload.
+- [Markdown viewer and editor for Android (.md files)](https://giantjson.com/features/markdown-viewer/): Read and edit Markdown (.md) files on Android: tables, code, formulas, Mermaid diagrams, search, PDF and HTML export. Free up to 50 MB, no ads, offline.
 - [HAR file viewer and analyzer for Android, offline](https://giantjson.com/features/har-analyzer/): Open and analyze HAR files on Android without uploading them: a dashboard with timings, status codes and domains, a searchable request list, six detail tabs, Copy as cURL and Clone to API Client.
 - [NDJSON and JSONL viewer for Android](https://giantjson.com/features/ndjson-jsonl/): Open NDJSON and JSONL (JSON Lines) files of any size on Android: browse records as cards, search the text, compare two files by key, convert between JSON and NDJSON, generate samples, and edit.
 - [Filter JSON and export it to CSV or SQL on Android](https://giantjson.com/features/json-to-csv-sql/): Filter large JSON files on Android with a visual rule builder (AND, OR, groups, regex), then convert the result to CSV, SQL, JSON or JSONL on the device. Column selection, flattening, masking, GZIP.
 - [REST and GraphQL API client for Android](https://giantjson.com/features/api-client/): Test REST and GraphQL APIs from an Android phone: all HTTP methods, OAuth 2.0 with PKCE, AWS Signature V4, environments, Postman collection and cURL import. GET requests are free.
 - [Offline developer tools on Android: JWT, timestamps, hashes, mock API](https://giantjson.com/features/developer-tools/): Offline developer tools in GiantJSON Viewer+ for Android: JWT decoder with HS256 and RS256 verification, timestamp converter, URL encoder, hash generator, JSON Schema validation, mock API server, sample JSON generator.
 - [CBOR and MessagePack viewer for Android](https://giantjson.com/features/cbor-messagepack/): View CBOR and MessagePack files on Android: GiantJSON Viewer+ converts .cbor, .msgpack and .mp files to JSON on the device, then opens them in the JSON viewer with search, filter and export. Free.
-- [Free vs PRO: what GiantJSON Viewer+ costs](https://giantjson.com/pricing/): GiantJSON Viewer+ is free to install and has no ads. Opening and viewing files of any size is free. PRO, monthly or lifetime, adds export, regex, large compares and edits, and most developer tools.
+- [Free vs PRO: what GiantJSON Viewer+ costs](https://giantjson.com/pricing/): GiantJSON Viewer+ is free to install and has no ads. Viewing JSON files of any size is free, CSV and Markdown up to 50 MB. PRO, monthly or lifetime, adds export, regex, large compares and edits, and most developer tools.
 
 ## Guides
 
@@ -52,8 +56,8 @@ Facts that can be quoted. Every one of them is also stated in the visible text o
 
 ## Reference
 
-- [GiantJSON Viewer+: Complete Overview](https://giantjson.com/docs/overview/): The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, compare, HAR analyzer, API client, tools, storage, and what needs PRO.
-- [Known Limitations](https://giantjson.com/docs/known-limitations/): Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.
+- [GiantJSON Viewer+: Complete Overview](https://giantjson.com/docs/overview/): The whole of GiantJSON Viewer+ on one page: how files are opened and indexed, the four modes (Browser, Text, Structure, Edit), filter and export, CSV tables, Markdown documents, compare, HAR analyzer, API client, tools, storage, and what needs PRO.
+- [Known Limitations](https://giantjson.com/docs/known-limitations/): Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CSV, Markdown, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.
 - [Privacy Policy](https://giantjson.com/docs/privacy-policy/): How GiantJSON Viewer+ handles your data. Short answer: your files stay on your device, and we don't collect personal information.
 
 ## Optional

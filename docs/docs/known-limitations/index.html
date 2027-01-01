@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Known Limitations | GiantJSON Viewer+</title>
-<meta name="description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
+<meta name="description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CSV, Markdown, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
 <meta name="author" content="Kotysoft">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://giantjson.com/docs/known-limitations/">
@@ -15,20 +15,20 @@
 <meta property="og:site_name" content="GiantJSON Viewer+">
 <meta property="og:url" content="https://giantjson.com/docs/known-limitations/">
 <meta property="og:title" content="Known Limitations">
-<meta property="og:description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
+<meta property="og:description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CSV, Markdown, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
 <meta property="og:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Known Limitations">
-<meta name="twitter:description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
+<meta name="twitter:description" content="Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CSV, Markdown, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn&#x27;t do.">
 <meta name="twitter:image" content="https://giantjson.com/assets/img/og-card.png">
 <meta property="article:published_time" content="2026-01-13T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-27T00:00:00Z">
+<meta property="article:modified_time" content="2027-01-01T00:00:00Z">
 <script>document.documentElement.className = 'js';</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://giantjson.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides and docs", "item": "https://giantjson.com/docs/"}, {"@type": "ListItem", "position": 3, "name": "Known limitations", "item": "https://giantjson.com/docs/known-limitations/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Known Limitations", "description": "Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-13", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/known-limitations/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Known Limitations", "description": "Architectural limits of GiantJSON Viewer+ — file size caps, nesting depth, supported formats (JSON, CSV, Markdown, CBOR, MsgPack, HAR), structure mode analysis, and what the app doesn't do.", "image": "https://giantjson.com/assets/img/og-card.png", "datePublished": "2026-01-13", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "Kotysoft", "url": "https://giantjson.com/"}, "publisher": {"@type": "Organization", "name": "Kotysoft", "logo": {"@type": "ImageObject", "url": "https://giantjson.com/icon.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://giantjson.com/docs/known-limitations/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NNVRGYSSNQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NNVRGYSSNQ');</script>
 </head>
@@ -41,7 +41,7 @@
 <nav id="site-nav" class="site-nav" aria-label="Main">
 <ul>
 <li class="has-sub"><a href="/features/">Features</a>
-<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
+<ul class="sub"><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor <span class="tag tag-beta">Beta</span></a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/csv-viewer/">CSV viewer and editor <span class="tag tag-new">New</span></a></li><li><a href="/features/markdown-viewer/">Markdown viewer and editor <span class="tag tag-new">New</span></a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li><li><a href="/features/">All features</a></li></ul></li>
 <li><a href="/docs/" aria-current="page">Guides and docs</a></li>
 <li><a href="/pricing/">Free vs PRO</a></li>
 <li class="nav-cta"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=header&amp;utm_campaign=known_limitations&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dheader%26utm_campaign%3Dknown_limitations" target="_blank" rel="noopener" data-play="header">Get the app</a></li>
@@ -54,10 +54,10 @@
 <article class="wrap article">
 <header class="article-head">
 <h1>Known Limitations</h1>
-<p class="byline">Updated <time datetime="2026-12-27">Dec 27, 2026</time> · 7 min read</p>
+<p class="byline">Updated <time datetime="2027-01-01">Jan 1, 2027</time> · 8 min read</p>
 </header>
 <div class="article-grid">
-<aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#architectural-limits">Architectural Limits</a></li><li><a href="#structure-mode">Structure Mode: Configurable Analysis</a></li><li><a href="#long-lines-large-values">Long Lines and Large Values</a></li><li><a href="#binary-format-support">Binary Format Support (CBOR &amp; MessagePack)</a></li><li><a href="#index-storage">Index Storage</a></li><li><a href="#edit-mode">Edit Mode (Beta)</a></li><li><a href="#what-we-dont-do">What GiantJSON Viewer+ Doesn&#x27;t Do</a></li><li><a href="#hitting-a-limitation">Hitting a Limitation?</a></li><li><a href="#summary">Summary</a></li><li><a href="#questions">Questions and answers</a></li></ol></nav></aside>
+<aside class="toc-col"><nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#architectural-limits">Architectural Limits</a></li><li><a href="#structure-mode">Structure Mode: Configurable Analysis</a></li><li><a href="#long-lines-large-values">Long Lines and Large Values</a></li><li><a href="#binary-format-support">Binary Format Support (CBOR &amp; MessagePack)</a></li><li><a href="#index-storage">Index Storage</a></li><li><a href="#edit-mode">Edit Mode (Beta)</a></li><li><a href="#csv-and-markdown">CSV Tables and Markdown Documents</a></li><li><a href="#what-we-dont-do">What GiantJSON Viewer+ Doesn&#x27;t Do</a></li><li><a href="#hitting-a-limitation">Hitting a Limitation?</a></li><li><a href="#summary">Summary</a></li><li><a href="#questions">Questions and answers</a></li></ol></nav></aside>
 <div class="prose">
 <p>GiantJSON Viewer+ is built to handle files that crash other apps: JSON files of many
     gigabytes, on a phone.</p>
@@ -281,7 +281,7 @@
     <li><strong>Free up to 10 MB</strong>: larger files are edited, and imported into a document, with PRO.</li>
     <li><strong>PRO at any size</strong>: Regex in Find, opening JSON that sits inside a string, and a new
         layout or format in Save as.</li>
-    <li><strong>Portrait on phones</strong>: like the whole app, the editor is used in portrait on phones and small
+    <li><strong>Portrait on phones</strong>: the editor is used in portrait on phones and small
         tablets; tablets of about 10 inches or more work in both orientations.</li>
     <li><strong>History</strong>: the last 25 steps are kept by default; the number is set in Options,
         under Edit Mode.</li>
@@ -290,13 +290,31 @@
     <li>The three view modes never modify a file.</li>
 </ul>
 
+<h2 id="csv-and-markdown">CSV Tables and Markdown Documents</h2>
+
+<p>Since version 2.1 the app opens and edits <a href="/features/csv-viewer/">CSV tables</a> and
+    <a href="/features/markdown-viewer/">Markdown documents</a>. The limits above are those of JSON; these two have
+    their own:</p>
+
+<ul>
+    <li><strong>Size</strong>: viewing is free up to 50 MB and editing up to 10 MB; larger files need PRO. Both were
+        tested with files of about 1 GB.</li>
+    <li><strong>CSV encodings</strong>: UTF-8, UTF-16, UTF-32 and the usual Windows and ISO-8859 encodings. The older
+        East Asian encodings, such as Shift_JIS and GBK, are not read.</li>
+    <li><strong>Sorting a CSV table</strong> uses one column at a time and does not change the file.</li>
+    <li><strong>Markdown</strong> has to be UTF-8 text.</li>
+    <li><strong>Pictures in Markdown</strong> are shown when they lie beside the document and you allowed its folder.
+        Pictures on the web are not loaded.</li>
+    <li><strong>Mermaid</strong>: flowcharts and sequence diagrams are drawn. Other types stay as their source.</li>
+</ul>
+
 <h2 id="what-we-dont-do">What GiantJSON Viewer+ Doesn't Do</h2>
 
 <p>To set expectations clearly:</p>
 
 <ul>
-    <li><strong>No XML, YAML, or TOML</strong>: Supported formats are JSON, NDJSON/JSONL, HAR,
-        CBOR, MessagePack, and Markdown.</li>
+    <li><strong>No XML, YAML, TOML or Excel files</strong>: Supported formats are JSON, NDJSON/JSONL, HAR,
+        CSV, Markdown, CBOR and MessagePack.</li>
     <li><strong>No RAR, 7z or TAR</strong>: ZIP and GZIP archives open in the app. Other kinds, split archives and
         files with a password have to be extracted in another app first. The app works on an unpacked copy, so
         there has to be free space for it.</li>
@@ -366,8 +384,8 @@
             <td>4 KB</td>
         </tr>
         <tr>
-            <td>Markdown files</td>
-            <td>50 MB</td>
+            <td>CSV and Markdown files without PRO</td>
+            <td>50 MB to view, 10 MB to edit</td>
         </tr>
         <tr>
             <td>Compare Files without PRO</td>
@@ -392,7 +410,7 @@
 <p>Yes. GiantJSON Viewer+ automatically detects CBOR and MessagePack files and converts them to JSON on first open. The converted JSON is stored locally, so subsequent opens skip the conversion.</p>
 
 <h3>What file formats does GiantJSON Viewer+ NOT support?</h3>
-<p>GiantJSON Viewer+ does not support XML, YAML, or TOML. Supported formats are JSON, NDJSON/JSONL, HAR, CBOR, MessagePack, and Markdown, also inside ZIP and GZIP archives. RAR, 7z and TAR archives are not opened. The API client does not support WebSocket connections or Swagger/OpenAPI spec import.</p>
+<p>GiantJSON Viewer+ does not support XML, YAML, TOML or Excel files. Supported formats are JSON, NDJSON/JSONL, HAR, CSV, Markdown, CBOR and MessagePack, also inside ZIP and GZIP archives. RAR, 7z and TAR archives are not opened. The API client does not support WebSocket connections or Swagger/OpenAPI spec import.</p>
 
 <h3>Can GiantJSON Viewer+ open JSON files larger than available RAM?</h3>
 <p>Yes. Available RAM does not limit which files can be opened. Indexing a 100 MB file and a 50 GB file takes about the same memory, approximately 150 MB at its peak.</p>
@@ -408,14 +426,14 @@
 </main>
 <footer class="site-footer">
 <div class="wrap footer-grid">
-<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
+<div><h2>Features</h2><ul><li><a href="/features/large-json-viewer/">Large JSON viewer</a></li><li><a href="/features/json-editor/">JSON editor</a></li><li><a href="/features/compare-json/">Compare JSON files</a></li><li><a href="/features/csv-viewer/">CSV viewer and editor</a></li><li><a href="/features/markdown-viewer/">Markdown viewer and editor</a></li><li><a href="/features/har-analyzer/">HAR analyzer</a></li><li><a href="/features/ndjson-jsonl/">NDJSON / JSONL</a></li><li><a href="/features/json-to-csv-sql/">Filter and export</a></li><li><a href="/features/api-client/">API client</a></li><li><a href="/features/developer-tools/">Developer tools</a></li><li><a href="/features/cbor-messagepack/">CBOR and MessagePack</a></li></ul></div>
 <div><h2>Guides</h2><ul><li><a href="/docs/viewing-large-files/">View large JSON files on Android</a></li><li><a href="/docs/compare-json-files-android/">Compare two JSON files on Android</a></li><li><a href="/docs/har-file-analyzer/">Analyze HAR files on Android</a></li><li><a href="/docs/json-to-csv-export/">Convert JSON to CSV on Android</a></li><li><a href="/docs/api-client-android/">Test REST and GraphQL APIs on Android</a></li><li><a href="/docs/format-beautify-json/">Format and beautify minified JSON</a></li><li><a href="/docs/sample-json-generator/">Generate sample JSON test data</a></li></ul></div>
 <div><h2>gjxdiff, the Linux CLI</h2><ul><li><a href="/docs/diff-large-json-files-linux/">Diff large JSON files on Linux</a></li><li><a href="/docs/compare-ndjson-files/">Compare NDJSON files when the order changed</a></li><li><a href="/docs/json-diff-out-of-memory/">JSON diff out of memory</a></li><li><a href="/docs/json-patch-large-files/">RFC 6902 JSON Patch from large files</a></li><li><a href="https://github.com/kotysoft/gjxdiff" rel="noopener">gjxdiff on GitHub</a></li></ul>
 <h2>Reference</h2><ul><li><a href="/pricing/">Free vs PRO</a></li><li><a href="/docs/overview/">Complete overview</a></li><li><a href="/docs/known-limitations/">Known limitations</a></li><li><a href="/docs/privacy-policy/">Privacy policy</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
 <div><h2>Get the app</h2><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.giantjsonviewer&amp;utm_source=docs&amp;utm_medium=footer&amp;utm_campaign=known_limitations&amp;referrer=utm_source%3Ddocs%26utm_medium%3Dfooter%26utm_campaign%3Dknown_limitations" target="_blank" rel="noopener" data-play="footer"><img src="/assets/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" loading="lazy"></a>
 <ul><li><a href="https://github.com/kotysoft/GiantJSON/issues" rel="noopener">Report a bug on GitHub</a></li><li><a href="mailto:support@giantjson.com">support@giantjson.com</a></li></ul></div>
 </div>
-<div class="wrap legal"><p>&copy; 2026 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
+<div class="wrap legal"><p>&copy; 2027 Kotysoft. GiantJSON Viewer+ is an Android app made by one independent developer. Google Play and the Google Play logo are trademarks of Google LLC.</p></div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
